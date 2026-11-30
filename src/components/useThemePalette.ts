@@ -11,6 +11,12 @@ export interface ThemePalette {
   electric: string;
   amber: string;
   danger: string;
+  /** Chart series — keep in sync with --series-* in global.css */
+  closed: string;
+  open: string;
+  accent: string;
+  /** Ordinal ramp, low → high threshold (validated per mode) */
+  ramp: [string, string, string];
 }
 
 const DARK_PALETTE: ThemePalette = {
@@ -24,6 +30,10 @@ const DARK_PALETTE: ThemePalette = {
   electric: "#4c8dff",
   amber: "#ffb547",
   danger: "#ff5c5c",
+  closed: "#4c8dff",
+  open: "#d98a1c",
+  accent: "#24b075",
+  ramp: ["#1f8a5c", "#3fbf86", "#9be3c0"],
 };
 
 const LIGHT_PALETTE: ThemePalette = {
@@ -37,6 +47,10 @@ const LIGHT_PALETTE: ThemePalette = {
   electric: "#2f6fe0",
   amber: "#c47a10",
   danger: "#d93a3a",
+  closed: "#2f6fe0",
+  open: "#c47a10",
+  accent: "#0f9f6e",
+  ramp: ["#5cbf91", "#16935f", "#0b5e3c"],
 };
 
 function readMode(): "dark" | "light" {

@@ -1,0 +1,154 @@
+---
+import type { Model, SiteMeta } from "../lib/schema";
+import { fmtDate, usd } from "../lib/data";
+
+interface Props {
+  models: Model[];
+  meta: SiteMeta;
+}
+
+const { models, meta } = Astro.props;
+const top = models[0];
+const weights = (o: boolean | null) => (o === true ? "Open" : o === false ? "Closed" : "—");
+const arenaCols = [{ field: "arenaCoding" }, { field: "arenaMath" }, { field: "arenaHardPrompts" }] as const;
+type ArenaField = (typeof arenaCols)[number]["field"];
+const maxOf = (vals: (number | null | undefined)[]) => Math.max(...vals.filter((v): v is number => v != null));
+const best = Object.fromEntries(arenaCols.map((c) => [c.field, maxOf(models.map((m) => m[c.field]))])) as Record<
+  ArenaField,
+  number
+>;
+const isBest = (field: ArenaField, v: number | null) => v != null && v === best[field];
+const bestAgent = maxOf(models.map((m) => m.agent?.score));
+---
+
+<details id="numbers" class="group space-y-4">
+  <summary class="flex cursor-pointer list-none flex-wrap items-end justify-between gap-2 border border-[var(--grid)] bg-[var(--surface)] px-5 py-4">
+    <h2 id="table-title" class="m-0 text-base font-semibold tracking-[-0.01em]">
+      <span class="font-mono mr-2 inline-block text-[var(--muted)] transition-transform group-open:rotate-90">›</span>All the numbers · {models.length} models
+    </h2>
+    <p class="font-mono m-0 text-[11px] text-[var(--muted)]">
+      <span class="text-[var(--signal)]">●</span> on the cost frontier: nothing is both smarter and cheaper
+    </p>
+  </summary>
+  <div class="chart-panel overflow-x-auto">
+    <table class="w-full min-w-[1040px] border-collapse text-sm">
+      <thead class="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+        <tr>
+          <th rowspan="2" class="px-4 py-3 text-left align-bottom font-medium">Model</th>
+          <th rowspan="2" class="px-3 py-3 text-left align-bottom font-medium">Weights</th>
+          <th colspan="2" class="border-b border-l border-[var(--grid)] px-3 pt-3 pb-1.5 text-left font-medium text-[var(--text)]">
+            Artificial Analysis
+          </th>
+          <th colspan="3" class="border-b border-l border-[var(--grid)] px-3 pt-3 pb-1.5 text-left font-medium text-[var(--text)]">
+            arena.ai · text
+          </th>
+          <th colspan="2" class="border-b border-l border-[var(--grid)] px-3 pt-3 pb-1.5 text-left font-medium text-[var(--text)]">
+            arena.ai · agent
+          </th>
+          <th rowspan="2" class="border-l border-[var(--grid)] px-3 py-3 text-right align-bottom font-medium">Tok / s</th>
+          <th rowspan="2" class="px-4 py-3 text-right align-bottom font-medium">Released</th>
+        </tr>
+        <tr>
+          <th class="border-l border-[var(--grid)] px-3 pt-1.5 pb-3 text-left font-medium">Intelligence</th>
+          <th class="px-3 pt-1.5 pb-3 text-right font-medium">Cost / task</th>
+          <th class="border-l border-[var(--grid)] px-3 pt-1.5 pb-3 text-right font-medium">Coding</th>
+          <th class="px-3 pt-1.5 pb-3 text-right font-medium">Math</th>
+          <th class="px-3 pt-1.5 pb-3 text-right font-medium">Hard</th>
+          <th class="border-l border-[var(--grid)] px-3 pt-1.5 pb-3 text-right font-medium">Score</th>
+          <th class="px-3 pt-1.5 pb-3 text-right font-medium">Cost / task</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          models.map((m) => (
+            <tr class="border-t border-[var(--grid)]">
+              <td class="px-4 py-2.5">
+                <div class="flex items-baseline gap-2">
+                  <span class="inline-block w-3 text-[var(--signal)]">
+                    {m.onFrontier && <span title="On the cost frontier" aria-label="On the cost frontier">●</span>}
+                  </span>
+                  <span>
+                    <span class="font-medium text-[var(--text)]">{m.name}</span>
+                    <span class="text-[var(--muted)]"> · {m.creator}</span>
+                  </span>
+                </div>
+              </td>
+              <td
+                class:list={[
+                  "font-mono px-3 py-2.5 text-xs",
+                  m.openWeights ? "text-[var(--electric)]" : "text-[var(--muted)]",
+                ]}
+              >
+                {weights(m.openWeights)}
+              </td>
+              <td class="border-l border-[var(--grid)] px-3 py-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="font-mono w-9 tabular text-[var(--text)]">{m.intelligence}</span>
+                  <span class="hidden h-1.5 w-16 bg-[var(--grid)] sm:block" aria-hidden="true">
+                    <span
+                      class="block h-full bg-[var(--signal)]"
+                      style={`width:${(m.intelligence / top.intelligence) * 100}%`}
+                    />
+                  </span>
+                  {m.effort && <span class="font-mono text-[10px] text-[var(--muted)]">{m.effort}</span>}
+                </div>
+              </td>
+              <td class="font-mono px-3 py-2.5 text-right tabular text-[var(--text)]">{usd(m.costPerTask)}</td>
+              {arenaCols.map((c, i) => (
+                <td
+                  class:list={[
+                    "font-mono px-3 py-2.5 text-right tabular",
+                    i === 0 && "border-l border-[var(--grid)]",
+                    isBest(c.field, m[c.field])
+                      ? "font-bold text-[var(--signal)]"
+                      : m[c.field] == null
+                        ? "text-[var(--muted)] opacity-50"
+                        : "text-[var(--muted)]",
+                  ]}
+                >
+                  {m[c.field] ?? "—"}
+                </td>
+              ))}
+              <td
+                class:list={[
+                  "font-mono border-l border-[var(--grid)] px-3 py-2.5 text-right tabular",
+                  m.agent && m.agent.score === bestAgent
+                    ? "font-bold text-[var(--signal)]"
+                    : m.agent
+                      ? "text-[var(--text)]"
+                      : "text-[var(--muted)] opacity-50",
+                ]}
+                title={m.agent?.effort ? `${m.name} (${m.agent.effort})` : undefined}
+              >
+                {m.agent ? m.agent.score.toFixed(3) : "—"}
+              </td>
+              <td
+                class:list={[
+                  "font-mono px-3 py-2.5 text-right tabular",
+                  m.agent?.costPerTask != null ? "text-[var(--text)]" : "text-[var(--muted)] opacity-50",
+                ]}
+              >
+                {usd(m.agent?.costPerTask)}
+              </td>
+              <td class="font-mono border-l border-[var(--grid)] px-3 py-2.5 text-right tabular text-[var(--muted)]">
+                {m.tokensPerSecond ?? "—"}
+              </td>
+              <td class="font-mono px-4 py-2.5 text-right text-xs whitespace-nowrap text-[var(--muted)]">
+                {fmtDate(m.releaseDate)}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="source-line m-0">
+    <a href={meta.sources.intelligence.url} rel="noopener noreferrer" target="_blank">Artificial Analysis</a>:
+    Intelligence Index v{meta.aaIntelligenceIndexVersion} and the cost to run one of its tasks, median output speed.
+    <a href={meta.sources.arena.url} rel="noopener noreferrer" target="_blank">arena.ai</a> (CC BY 4.0): text
+    arena ratings (style control) for coding, math and hard prompts, board of {fmtDate(meta.arenaPublishDate)};
+    Agent Arena aggregate score from real agent sessions and median cost per task, board of
+    {fmtDate(meta.agentPublishDate)}. Each number is the model's best effort setting on that board; the top value
+    in each arena column is highlighted. Open-weights status: arena.ai licence, else OpenRouter.
+  </p>
+</details>

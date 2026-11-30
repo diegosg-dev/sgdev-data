@@ -7,6 +7,7 @@ import { fetchArenaAgentLatest, fetchLmArenaHistory, fetchLmArenaLatest } from "
 import { fetchOpenRouterModels } from "./fetch-openrouter.mjs";
 import { enrichFamilies, groupFamilies, selectShowcase } from "./families.mjs";
 import { buildOpenGap, summarizeOpenGap } from "./open-gap.mjs";
+import { buildFrontierHistory, buildPoints, COST_THRESHOLDS } from "./charts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -110,6 +111,13 @@ export async function runEtl(options = {}) {
   const showcase = selectShowcase(families).map(publicModel);
   if (showcase.length === 0) throw new Error("No models with both an Intelligence Index and a cost per task.");
 
+  const charts = {
+    snapshotDate: opts.snapshotDate,
+    thresholds: COST_THRESHOLDS,
+    points: buildPoints(families, new Set(showcase.map((m) => m.key))),
+    frontierHistory: buildFrontierHistory(families, { endDate: opts.snapshotDate }),
+  };
+
   const series = buildOpenGap(arenaHistory);
   const openGap = { summary: summarizeOpenGap(series), series };
 
@@ -130,6 +138,7 @@ export async function runEtl(options = {}) {
   writeJson(path.join(opts.outDir, "meta.json"), meta);
   writeJson(path.join(opts.outDir, "models.json"), { snapshotDate: opts.snapshotDate, models: showcase });
   writeJson(path.join(opts.outDir, "open-gap.json"), openGap);
+  writeJson(path.join(opts.outDir, "charts.json"), charts);
   // History of exactly what the site shows (repo is public: never commit the full AA catalog).
   if (opts.snapshotDir) {
     writeJson(path.join(opts.snapshotDir, `${opts.snapshotDate}.json`), {
@@ -138,7 +147,7 @@ export async function runEtl(options = {}) {
     });
   }
 
-  return { meta, showcase, openGap, families };
+  return { meta, showcase, openGap, charts, families };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

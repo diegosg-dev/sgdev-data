@@ -8,7 +8,8 @@
 4. Group AA effort variants (Low / High / Max …) into one row per model family (`families.mjs`).
 5. Curate the short list: top 15 by intelligence ∪ top 5 open-weights ∪ any family with an effort setting on the cost/intelligence frontier (intelligence ≥ 20).
 6. Build the open-vs-closed arena.ai text series (`open-gap.mjs`).
-7. Write `public/data/{meta,models,open-gap}.json` and `data/snapshots/<date>.json`.
+7. Build chart series (`charts.mjs`): every effort setting with intelligence ≥ 20 for the frontier scatter, and a weekly frontier history rebuilt from release dates.
+8. Write `public/data/{meta,models,open-gap,charts}.json` and `data/snapshots/<date>.json`.
 
 Snapshots contain only the curated list, never the full AA or OpenRouter catalog, because the repo is public.
 

@@ -1,4 +1,5 @@
 # Example edge Caddy for a VPS (TLS + reverse proxy to the compose `web` service).
+# The container must be reverse-proxied (not served as files): /api/refresh runs in it.
 # Place this on the host Caddy (or merge into your main Caddyfile), then:
 #   docker compose up -d --build
 
@@ -15,11 +16,3 @@ llm.sgdev.es {
 	}
 }
 
-# Optional: serve the built dist/ directly from the host instead of reverse_proxy:
-#
-# llm.sgdev.es {
-# 	root * /var/www/sgdev-llm/dist
-# 	encode gzip zstd
-# 	file_server
-# 	try_files {path} {path}/ /index.html
-# }

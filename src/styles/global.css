@@ -32,6 +32,10 @@
   --electric: #4c8dff;
   --amber: #ffb547;
   --danger: #ff5c5c;
+  /* Chart series (validated with the dataviz palette checker against --surface) */
+  --series-closed: #4c8dff;
+  --series-open: #d98a1c;
+  --series-accent: #24b075;
 }
 
 [data-theme="light"] {
@@ -45,6 +49,9 @@
   --electric: #2f6fe0;
   --amber: #c47a10;
   --danger: #d93a3a;
+  --series-closed: #2f6fe0;
+  --series-open: #c47a10;
+  --series-accent: #0f9f6e;
 }
 
 @layer base {
@@ -131,6 +138,19 @@
   font-size: 0.72rem;
   color: var(--muted);
   letter-spacing: 0.02em;
+}
+
+/* Observable Plot: recessive axes, text-token tooltips */
+.plot-figure [aria-label$="tick label"],
+.plot-figure [aria-label$="axis label"] {
+  fill: var(--muted);
+}
+.plot-figure [aria-label$="tick"] {
+  stroke: var(--grid);
+}
+.plot-figure [aria-label="tip"] {
+  font-family: var(--font-mono);
+  font-size: 11px;
 }
 
 @keyframes fade-up {

@@ -185,7 +185,7 @@ test("fixture ETL writes only curated files and no raw catalog fields", async ()
   const snapshotDir = path.join(tmp, "snapshots");
   const { meta } = await runEtl({ fixture: true, outDir, snapshotDir, snapshotDate: "2026-01-01" });
 
-  assert.deepEqual(fs.readdirSync(outDir).sort(), ["meta.json", "models.json", "open-gap.json"]);
+  assert.deepEqual(fs.readdirSync(outDir).sort(), ["charts.json", "meta.json", "models.json", "open-gap.json"]);
   assert.deepEqual(fs.readdirSync(snapshotDir), ["2026-01-01.json"]);
 
   const models = JSON.parse(fs.readFileSync(path.join(outDir, "models.json"), "utf8")).models;
@@ -203,4 +203,43 @@ test("fixture ETL writes only curated files and no raw catalog fields", async ()
   const gap = JSON.parse(fs.readFileSync(path.join(outDir, "open-gap.json"), "utf8"));
   assert.ok(gap.series.length >= 3);
   assert.equal(meta.sources.arena.license, "CC BY 4.0");
+});
+
+test("buildPoints and buildFrontierHistory derive chart data from release dates", async () => {
+  const { buildPoints, buildFrontierHistory } = await import("../charts.mjs");
+  const mk = (name, slug, i, cost, date) => ({ ...aa(name, slug, i, cost), release_date: date });
+  const fams = enrichFamilies(
+    groupFamilies([
+      mk("Old Closed", "old-closed", 45, 10, "2026-01-01"),
+      mk("New Cheap (Low)", "new-cheap-low", 42, 0.5, "2026-01-15"),
+      mk("New Cheap (Max)", "new-cheap-max", 55, 2, "2026-01-15"),
+      mk("Open One", "open-one", 30, 1, "2026-01-08"),
+      mk("Tiny", "tiny", 5, 0.01, "2026-01-01"),
+    ]),
+    {
+      arenaLatest: [
+        { model_name: "Open One", license: "MIT", rating: 1300 },
+        { model_name: "Old Closed", license: "Proprietary", rating: 1300 },
+        { model_name: "New Cheap", license: "Proprietary", rating: 1300 },
+      ],
+    },
+  );
+  const points = buildPoints(fams, new Set(["old-closed"]));
+  assert.ok(!points.some((p) => p.key === "tiny"), "points below the floor are dropped");
+  assert.equal(points.find((p) => p.key === "old-closed").shown, true);
+  assert.deepEqual(
+    points.filter((p) => p.frontier).map((p) => `${p.key}|${p.effort}`).sort(),
+    ["new-cheap|Low", "new-cheap|Max"],
+  );
+
+  const hist = buildFrontierHistory(fams, { endDate: "2026-01-22", minFamilies: 1 });
+  assert.equal(hist[0].date, "2026-01-01");
+  assert.equal(hist.at(-1).date, "2026-01-22");
+  assert.equal(hist[0].cheapest[40].cost, 10); // only Old Closed exists
+  assert.equal(hist[0].open, null);
+  const last = hist.at(-1);
+  assert.equal(last.cheapest[40].cost, 0.5); // the new cheap model arrived
+  assert.equal(last.cheapest[50].name, "New Cheap");
+  assert.equal(last.closed.intelligence, 55);
+  assert.equal(last.open.name, "Open One");
 });

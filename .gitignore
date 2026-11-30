@@ -23,6 +23,9 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+# Refresh server builds
+.builds/
+
 # ETL artefacts
 data/logs/
 

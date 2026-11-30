@@ -1,42 +1,15 @@
 services:
+  # Static site + refresh endpoint. With AA_API_KEY set it refreshes data automatically
+  # when it is older than AUTO_REFRESH_HOURS, and on demand via the header button
+  # (protected by REFRESH_TOKEN).
   web:
     build:
       context: .
       target: web
     ports:
       - "8080:8080"
-    restart: unless-stopped
-
-  # Weekly ETL: fetch Artificial Analysis + LMArena + OpenRouter, write public/data JSON + data/snapshots.
-  etl:
-    build:
-      context: .
-      target: etl
     environment:
       - AA_API_KEY=${AA_API_KEY:-}
-    volumes:
-      - ./data:/app/data
-      - ./public/data:/app/public/data
-    profiles: ["etl"]
-    command: ["npm", "run", "etl"]
-    restart: "no"
-
-  etl-cron:
-    build:
-      context: .
-      target: etl
-    volumes:
-      - ./data:/app/data
-      - ./public/data:/app/public/data
-    environment:
-      - ETL_INTERVAL_SECONDS=604800
-      - AA_API_KEY=${AA_API_KEY:-}
-    entrypoint: ["/bin/sh", "-c"]
-    command:
-      - |
-        echo "ETL cron container up. Running weekly snapshot every $${ETL_INTERVAL_SECONDS:-604800}s."
-        while true; do
-          npm run etl || echo "ETL run failed at $$(date -u)"
-          sleep "$${ETL_INTERVAL_SECONDS:-604800}"
-        done
+      - REFRESH_TOKEN=${REFRESH_TOKEN:-}
+      - AUTO_REFRESH_HOURS=${AUTO_REFRESH_HOURS:-24}
     restart: unless-stopped

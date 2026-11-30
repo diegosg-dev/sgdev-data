@@ -27,7 +27,7 @@
       "inputPrice": 8,
       "outputPrice": 40,
       "tokensPerSecond": 92,
-      "ttftSeconds": 211.8,
+      "ttftSeconds": 193.8,
       "onFrontier": true,
       "variants": [
         {
@@ -88,7 +88,7 @@
       "inputPrice": 8,
       "outputPrice": 40,
       "tokensPerSecond": 53,
-      "ttftSeconds": 313.2,
+      "ttftSeconds": 321.2,
       "onFrontier": true,
       "variants": [
         {
@@ -204,7 +204,7 @@
       "inputPrice": 4,
       "outputPrice": 20,
       "tokensPerSecond": 77,
-      "ttftSeconds": 130.7,
+      "ttftSeconds": 122.1,
       "onFrontier": false,
       "variants": [
         {
@@ -253,7 +253,7 @@
       "inputPrice": 4,
       "outputPrice": 20,
       "tokensPerSecond": 97,
-      "ttftSeconds": 609.2,
+      "ttftSeconds": 610.2,
       "onFrontier": false,
       "variants": [
         {
@@ -612,8 +612,8 @@
       "costPerTask": 0.9611,
       "inputPrice": 1,
       "outputPrice": 5,
-      "tokensPerSecond": 105,
-      "ttftSeconds": 354,
+      "tokensPerSecond": 102,
+      "ttftSeconds": 342.8,
       "onFrontier": true,
       "variants": [
         {
@@ -680,7 +680,7 @@
       "inputPrice": 4,
       "outputPrice": 20,
       "tokensPerSecond": 100,
-      "ttftSeconds": 51.4,
+      "ttftSeconds": 51.6,
       "onFrontier": false,
       "variants": [
         {
@@ -784,7 +784,7 @@
       "inputPrice": 2,
       "outputPrice": 10,
       "tokensPerSecond": 32,
-      "ttftSeconds": 65.9,
+      "ttftSeconds": 66.6,
       "onFrontier": false,
       "variants": [
         {

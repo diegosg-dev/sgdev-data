@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Model, ModelsData, OpenGapData, SiteMeta, Variant } from "./schema";
+import type { ChartsData, Model, ModelsData, OpenGapData, SiteMeta, Variant } from "./schema";
 
 const DATA_DIR = path.resolve(process.cwd(), "public", "data");
 
@@ -11,6 +11,7 @@ function readJson<T>(filename: string): T {
 export const loadMeta = () => readJson<SiteMeta>("meta.json");
 export const loadModels = () => readJson<ModelsData>("models.json");
 export const loadOpenGap = () => readJson<OpenGapData>("open-gap.json");
+export const loadCharts = () => readJson<ChartsData>("charts.json");
 
 export interface ValuePick {
   model: Model;

@@ -6,23 +6,21 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# --- build site from the committed public/data JSON ---
+# --- first build from the committed public/data JSON (served until the first refresh) ---
 FROM deps AS build
 WORKDIR /app
+ENV ASTRO_TELEMETRY_DISABLED=1
 COPY . .
 RUN npm run build
 
-# --- ETL runner (needs AA_API_KEY) ---
-FROM deps AS etl
+# --- runtime: static site + refresh endpoint (server/index.mjs) ---
+# The server re-runs the ETL and rebuilds the site in place, so node_modules stay in the image.
+FROM node:22-bookworm-slim AS web
+ENV NODE_ENV=production \
+    PORT=8080 \
+    ASTRO_TELEMETRY_DISABLED=1
 WORKDIR /app
-COPY . .
-CMD ["npm", "run", "etl"]
-
-# --- production static site (default target for plain `docker build`) ---
-FROM caddy:2.10-alpine AS web
-# Clear file capabilities so Caddy executes cleanly under cap_drop: ALL (binds unprivileged :8080)
-RUN setcap -r /usr/bin/caddy
-COPY Caddyfile /etc/caddy/Caddyfile
-COPY --from=build /app/dist /srv
+COPY --from=build --chown=node:node /app /app
+USER node
 EXPOSE 8080
-CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+CMD ["node", "server/index.mjs"]

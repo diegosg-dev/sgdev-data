@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "start": "node server/index.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "etl": "node etl/run.mjs",

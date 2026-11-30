@@ -1,5 +1,11 @@
 ---
 import ThemeToggle from "./ThemeToggle";
+import RefreshButton from "./RefreshButton";
+
+interface Props {
+  lastUpdated: string | null;
+}
+const { lastUpdated } = Astro.props;
 ---
 
 <header class="sticky top-0 z-40 border-b border-[var(--grid)] bg-[color-mix(in_srgb,var(--bg)_88%,transparent)] backdrop-blur-md">
@@ -12,6 +18,9 @@ import ThemeToggle from "./ThemeToggle";
         Data
       </span>
     </a>
-    <ThemeToggle client:load />
+    <div class="flex items-center gap-2">
+      <RefreshButton client:load initialUpdated={lastUpdated} />
+      <ThemeToggle client:load />
+    </div>
   </div>
 </header>

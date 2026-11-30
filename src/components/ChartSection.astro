@@ -1,0 +1,22 @@
+---
+interface Props {
+  id: string;
+  eyebrow: string;
+  /** One-sentence takeaway, built from the data */
+  title: string;
+  lede?: string;
+  source: string;
+}
+
+const { id, eyebrow, title, lede, source } = Astro.props;
+---
+
+<section id={id} aria-labelledby={`${id}-title`} class="chart-panel space-y-5 p-5 md:p-7">
+  <header class="space-y-2">
+    <p class="font-mono m-0 text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">{eyebrow}</p>
+    <h2 id={`${id}-title`} class="chart-takeaway m-0 max-w-4xl">{title}</h2>
+    {lede && <p class="m-0 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">{lede}</p>}
+  </header>
+  <slot />
+  <p class="source-line m-0" set:html={source} />
+</section>

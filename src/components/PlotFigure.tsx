@@ -42,7 +42,9 @@ export default function PlotFigure({
       width,
       style: {
         background: "transparent",
-        color: palette.muted,
+        // Tip text uses currentColor; axes are muted via .plot-figure CSS.
+        color: palette.text,
+        ["--plot-background" as string]: palette.surface,
         fontFamily: '"JetBrains Mono", ui-monospace, monospace',
         fontSize: "11px",
         overflow: "visible",
@@ -64,7 +66,7 @@ export default function PlotFigure({
       ref={containerRef}
       role="img"
       aria-label={ariaLabel}
-      className="w-full overflow-x-auto"
+      className="plot-figure w-full overflow-x-auto"
       style={{ minHeight }}
     />
   );

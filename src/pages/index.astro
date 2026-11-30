@@ -1,46 +1,103 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { bestValue, fmtDate, loadMeta, loadModels, loadOpenGap, usd } from "../lib/data";
+import ChartSection from "../components/ChartSection.astro";
+import ModelTable from "../components/ModelTable.astro";
+import FrontierChart from "../components/charts/FrontierChart";
+import DollarChart from "../components/charts/DollarChart";
+import CostCompareChart from "../components/charts/CostCompareChart";
+import FrontierHistoryChart from "../components/charts/FrontierHistoryChart";
+import OpenGapChart from "../components/charts/OpenGapChart";
+import { bestValue, fmtDate, loadCharts, loadMeta, loadModels, loadOpenGap, usd } from "../lib/data";
 
 const meta = loadMeta();
 const { models } = loadModels();
-const { summary: gap } = loadOpenGap();
+const openGap = loadOpenGap();
+const charts = loadCharts();
+const gap = openGap.summary;
 
 const top = models[0];
 const value = bestValue(models, 0.9);
 const lagMonths = gap?.lagDays != null ? Math.round(gap.lagDays / 30.44) : null;
 const pct = (x: number) => `${Math.round(x * 100)}%`;
+const times = (x: number) => (x >= 10 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
 const effortLabel = (e: string | null) => (e ? ` (${e})` : "");
-const weights = (o: boolean | null) => (o === true ? "Open" : o === false ? "Closed" : "—");
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
 
-const arenaCols = [{ field: "arenaCoding" }, { field: "arenaMath" }, { field: "arenaHardPrompts" }] as const;
-type ArenaField = (typeof arenaCols)[number]["field"];
-const maxOf = (vals: (number | null | undefined)[]) => Math.max(...vals.filter((v): v is number => v != null));
-const best = Object.fromEntries(arenaCols.map((c) => [c.field, maxOf(models.map((m) => m[c.field]))])) as Record<
-  ArenaField,
-  number
->;
-const isBest = (field: ArenaField, v: number | null) => v != null && v === best[field];
-const bestAgent = maxOf(models.map((m) => m.agent?.score));
+// 1 · Frontier
+const frontierPts = charts.points.filter((p) => p.frontier);
+const frontierFamilies = new Set(frontierPts.map((p) => p.key)).size;
+const frontierTitle = value
+  ? `Past ${usd(value.variant.costPerTask)} a task, the frontier goes flat.`
+  : "The price–performance frontier.";
+const frontierLede = value
+  ? `${value.model.name}${effortLabel(value.variant.effort)} reaches ${value.variant.intelligence}. The last ${(top.intelligence - value.variant.intelligence).toFixed(1)} points, up to ${top.name}${effortLabel(top.effort)} at ${top.intelligence}, cost ${times(top.costPerTask / value.variant.costPerTask)} more per task. ${frontierPts.length} effort settings from ${frontierFamilies} models form the frontier; every other point is beaten on both price and score. Lines join each model's effort settings, low to max.`
+  : undefined;
+
+// 2 · What $1 buys
+const byValue = [...models].sort((a, b) => a.costPerTask - b.costPerTask);
+const cheapest = byValue[0];
+const dollarTitle = `$1 buys ${(1 / cheapest.costPerTask).toFixed(1)} tasks from ${cheapest.name}, ${(1 / top.costPerTask).toFixed(2)} from ${top.name}.`;
+
+// 3 · Benchmark vs agent cost
+const both = models.filter((m) => m.agent?.costPerTask != null && m.agent.costPerTask > 0);
+const ratios = both.map((m) => m.agent!.costPerTask! / m.costPerTask);
+const medRatio = ratios.length ? median(ratios) : null;
+const costTitle =
+  medRatio == null
+    ? "Benchmark cost vs real agent cost."
+    : medRatio < 1
+      ? `A real agent session costs a median ${times(1 / medRatio)} less than a benchmark task.`
+      : `A real agent session costs a median ${times(medRatio)} more than a benchmark task.`;
+
+// 4 · Frontier over time
+const hist = charts.frontierHistory;
+const midT = charts.thresholds[Math.floor(charts.thresholds.length / 2)];
+const firstMid = hist.find((h) => h.cheapest[midT]);
+const lastMid = hist.at(-1)?.cheapest[midT];
+const histFirst = hist[0];
+const histLast = hist.at(-1);
+const historyTitle =
+  firstMid && lastMid
+    ? `Reaching intelligence ${midT} got ${times(firstMid.cheapest[midT]!.cost / lastMid.cost)} cheaper since ${fmtDate(firstMid.date)}.`
+    : "How the frontier moved.";
+const historyLede =
+  histFirst?.closed && histLast?.closed
+    ? `The best closed score went from ${histFirst.closed.intelligence} to ${histLast.closed.intelligence}, the best open score from ${histFirst.open?.intelligence ?? "—"} to ${histLast.open?.intelligence ?? "—"}. Rebuilt from release dates: each week counts only models released by then, at today's scores and prices. It starts on ${fmtDate(histFirst.date)} because the Intelligence Index v${meta.aaIntelligenceIndexVersion} scores few older models.`
+    : undefined;
+
+// 5 · Open vs closed
+const gapTitle = gap
+  ? `Open weights trail by ${gap.gap} points, down from ${gap.gapYearAgo} a year ago.`
+  : "Open vs closed.";
+const gapLede = gap
+  ? `Best open-weights vs best closed model on each published arena.ai text leaderboard. The gap is measured within one board, so it is on one rating scale.${gap.lagSince ? ` Closed models first scored today's best open rating on ${fmtDate(gap.lagSince)}, about ${lagMonths} months ago (that comparison spans boards, which can drift).` : ""}`
+  : undefined;
+
+const AA = `<a href="${meta.sources.intelligence.url}" rel="noopener noreferrer" target="_blank">Artificial Analysis</a>`;
+const ARENA = `<a href="${meta.sources.arena.url}" rel="noopener noreferrer" target="_blank">arena.ai</a> leaderboard dataset (CC BY 4.0)`;
+const OR = `<a href="${meta.sources.openRouter.url}" rel="noopener noreferrer" target="_blank">OpenRouter</a>`;
 ---
 
 <BaseLayout
   title="SGDev LLM Data — what LLM intelligence costs"
-  description="The models that matter, what they score, and what a task actually costs to run. Artificial Analysis + arena.ai data, refreshed weekly."
+  description="Price–performance frontier, what $1 buys, and how fast the frontier and the open-vs-closed gap move. Artificial Analysis + arena.ai data."
   meta={meta}
 >
-  <div class="grid gap-12">
+  <div class="grid gap-10">
     <header class="space-y-4">
       <p class="font-mono m-0 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
-        {meta.counts.shown} models · snapshot {fmtDate(meta.snapshotDate)}
+        {meta.counts.familiesScored} scored models · {meta.counts.shown} highlighted · data {fmtDate(meta.snapshotDate)}
       </p>
       <h1 class="m-0 max-w-3xl text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
         What LLM intelligence <span class="text-[var(--signal)]">actually costs.</span>
       </h1>
       <p class="m-0 max-w-2xl leading-relaxed text-[var(--muted)]">
-        Cost here is what Artificial Analysis paid to run one task of its Intelligence Index, so reasoning
-        tokens are counted, not just the list price per token. Only the top models, the best open-weights
-        models, and anything on the price/performance frontier are listed.
+        Cost is what Artificial Analysis paid to run one task of its Intelligence Index, reasoning tokens included,
+        not the list price per token. Real agent costs and human-preference ratings come from arena.ai.
       </p>
     </header>
 
@@ -70,149 +127,67 @@ const bestAgent = maxOf(models.map((m) => m.agent?.score));
       {
         gap && (
           <div class="space-y-2 bg-[var(--surface)] p-5">
-            <p class="font-mono m-0 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
-              Open weights are behind by
-            </p>
-            <p class="chart-key-number m-0">{lagMonths != null ? `~${lagMonths} mo` : `${gap.gap} pts`}</p>
-            <p class="m-0 text-sm text-[var(--text)]">
-              Closed models hit today's best open score on {fmtDate(gap.lagSince)}
-            </p>
+            <p class="font-mono m-0 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Open vs closed gap</p>
+            <p class="chart-key-number m-0">{gap.gap} pts</p>
+            <p class="m-0 text-sm text-[var(--text)]">arena.ai text, down from {gap.gapYearAgo} a year ago</p>
             <p class="m-0 text-sm text-[var(--muted)]">
-              arena.ai text gap {gap.gap} pts, down from {gap.gapYearAgo} a year ago
+              {lagMonths != null ? `Open is ~${lagMonths} months behind` : ""}
             </p>
           </div>
         )
       }
     </section>
 
-    <section aria-labelledby="table-title" class="space-y-4">
-      <div class="flex flex-wrap items-end justify-between gap-2">
-        <h2 id="table-title" class="m-0 text-xl font-semibold tracking-[-0.01em]">The models that matter</h2>
-        <p class="font-mono m-0 text-[11px] text-[var(--muted)]">
-          <span class="text-[var(--signal)]">●</span> on the cost frontier: nothing is both smarter and cheaper
-        </p>
-      </div>
-      <div class="chart-panel overflow-x-auto">
-        <table class="w-full min-w-[1040px] border-collapse text-sm">
-          <thead class="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
-            <tr>
-              <th rowspan="2" class="px-4 py-3 text-left align-bottom font-medium">Model</th>
-              <th rowspan="2" class="px-3 py-3 text-left align-bottom font-medium">Weights</th>
-              <th colspan="2" class="border-b border-l border-[var(--grid)] px-3 pt-3 pb-1.5 text-left font-medium text-[var(--text)]">
-                Artificial Analysis
-              </th>
-              <th colspan="3" class="border-b border-l border-[var(--grid)] px-3 pt-3 pb-1.5 text-left font-medium text-[var(--text)]">
-                arena.ai · text
-              </th>
-              <th colspan="2" class="border-b border-l border-[var(--grid)] px-3 pt-3 pb-1.5 text-left font-medium text-[var(--text)]">
-                arena.ai · agent
-              </th>
-              <th rowspan="2" class="border-l border-[var(--grid)] px-3 py-3 text-right align-bottom font-medium">Tok / s</th>
-              <th rowspan="2" class="px-4 py-3 text-right align-bottom font-medium">Released</th>
-            </tr>
-            <tr>
-              <th class="border-l border-[var(--grid)] px-3 pt-1.5 pb-3 text-left font-medium">Intelligence</th>
-              <th class="px-3 pt-1.5 pb-3 text-right font-medium">Cost / task</th>
-              <th class="border-l border-[var(--grid)] px-3 pt-1.5 pb-3 text-right font-medium">Coding</th>
-              <th class="px-3 pt-1.5 pb-3 text-right font-medium">Math</th>
-              <th class="px-3 pt-1.5 pb-3 text-right font-medium">Hard</th>
-              <th class="border-l border-[var(--grid)] px-3 pt-1.5 pb-3 text-right font-medium">Score</th>
-              <th class="px-3 pt-1.5 pb-3 text-right font-medium">Cost / task</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              models.map((m) => (
-                <tr class="border-t border-[var(--grid)]">
-                  <td class="px-4 py-2.5">
-                    <div class="flex items-baseline gap-2">
-                      <span class="inline-block w-3 text-[var(--signal)]">
-                        {m.onFrontier && <span title="On the cost frontier" aria-label="On the cost frontier">●</span>}
-                      </span>
-                      <span>
-                        <span class="font-medium text-[var(--text)]">{m.name}</span>
-                        <span class="text-[var(--muted)]"> · {m.creator}</span>
-                      </span>
-                    </div>
-                  </td>
-                  <td
-                    class:list={[
-                      "font-mono px-3 py-2.5 text-xs",
-                      m.openWeights ? "text-[var(--electric)]" : "text-[var(--muted)]",
-                    ]}
-                  >
-                    {weights(m.openWeights)}
-                  </td>
-                  <td class="border-l border-[var(--grid)] px-3 py-2.5">
-                    <div class="flex items-center gap-2.5">
-                      <span class="font-mono w-9 tabular text-[var(--text)]">{m.intelligence}</span>
-                      <span class="hidden h-1.5 w-16 bg-[var(--grid)] sm:block" aria-hidden="true">
-                        <span
-                          class="block h-full bg-[var(--signal)]"
-                          style={`width:${(m.intelligence / top.intelligence) * 100}%`}
-                        />
-                      </span>
-                      {m.effort && <span class="font-mono text-[10px] text-[var(--muted)]">{m.effort}</span>}
-                    </div>
-                  </td>
-                  <td class="font-mono px-3 py-2.5 text-right tabular text-[var(--text)]">{usd(m.costPerTask)}</td>
-                  {arenaCols.map((c, i) => (
-                    <td
-                      class:list={[
-                        "font-mono px-3 py-2.5 text-right tabular",
-                        i === 0 && "border-l border-[var(--grid)]",
-                        isBest(c.field, m[c.field])
-                          ? "font-bold text-[var(--signal)]"
-                          : m[c.field] == null
-                            ? "text-[var(--muted)] opacity-50"
-                            : "text-[var(--muted)]",
-                      ]}
-                    >
-                      {m[c.field] ?? "—"}
-                    </td>
-                  ))}
-                  <td
-                    class:list={[
-                      "font-mono border-l border-[var(--grid)] px-3 py-2.5 text-right tabular",
-                      m.agent && m.agent.score === bestAgent
-                        ? "font-bold text-[var(--signal)]"
-                        : m.agent
-                          ? "text-[var(--text)]"
-                          : "text-[var(--muted)] opacity-50",
-                    ]}
-                    title={m.agent?.effort ? `${m.name} (${m.agent.effort})` : undefined}
-                  >
-                    {m.agent ? m.agent.score.toFixed(3) : "—"}
-                  </td>
-                  <td
-                    class:list={[
-                      "font-mono px-3 py-2.5 text-right tabular",
-                      m.agent?.costPerTask != null ? "text-[var(--text)]" : "text-[var(--muted)] opacity-50",
-                    ]}
-                  >
-                    {usd(m.agent?.costPerTask)}
-                  </td>
-                  <td class="font-mono border-l border-[var(--grid)] px-3 py-2.5 text-right tabular text-[var(--muted)]">
-                    {m.tokensPerSecond ?? "—"}
-                  </td>
-                  <td class="font-mono px-4 py-2.5 text-right text-xs whitespace-nowrap text-[var(--muted)]">
-                    {fmtDate(m.releaseDate)}
-                  </td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-      <p class="source-line m-0">
-        <a href={meta.sources.intelligence.url} rel="noopener noreferrer" target="_blank">Artificial Analysis</a>:
-        Intelligence Index v{meta.aaIntelligenceIndexVersion} and the cost to run one of its tasks, median output speed.
-        <a href={meta.sources.arena.url} rel="noopener noreferrer" target="_blank">arena.ai</a> (CC BY 4.0): text
-        arena ratings (style control) for coding, math and hard prompts, board of {fmtDate(meta.arenaPublishDate)};
-        Agent Arena aggregate score from real agent sessions and median cost per task, board of
-        {fmtDate(meta.agentPublishDate)}. Each number is the model's best effort setting on that board; the top value
-        in each arena column is highlighted. Open-weights status: arena.ai licence, else OpenRouter.
-      </p>
-    </section>
+    <ChartSection
+      id="frontier"
+      eyebrow="01 · Price–performance frontier"
+      title={frontierTitle}
+      lede={frontierLede}
+      source={`Source: ${AA}: Intelligence Index v${meta.aaIntelligenceIndexVersion} and cost to run one index task, every measured effort setting (${charts.points.length} points, intelligence ≥ 20). Open-weights status: arena.ai licence, else ${OR}.`}
+    >
+      <FrontierChart client:visible points={charts.points} />
+    </ChartSection>
+
+    <ChartSection
+      id="dollar"
+      eyebrow="02 · What $1 buys"
+      title={dollarTitle}
+      lede="Tasks per dollar at each model's best-scoring effort setting. Switch to real agent sessions to see what $1 buys in actual use."
+      source={`Source: ${AA} cost per Intelligence Index task · ${ARENA}: Agent Arena median cost per session.`}
+    >
+      <DollarChart client:visible models={models} />
+    </ChartSection>
+
+    <ChartSection
+      id="cost"
+      eyebrow="03 · Benchmark vs real use"
+      title={costTitle}
+      lede={`${both.length} models have both numbers. A benchmark task is a fixed eval question; an agent session is real use, with the model's own effort setting on arena.ai.`}
+      source={`Source: ${AA} cost per Intelligence Index task · ${ARENA}: Agent Arena median cost per session, board of ${fmtDate(meta.agentPublishDate)}.`}
+    >
+      <CostCompareChart client:visible models={models} />
+    </ChartSection>
+
+    <ChartSection
+      id="history"
+      eyebrow="04 · How the frontier moved"
+      title={historyTitle}
+      lede={historyLede}
+      source={`Source: ${AA}: Intelligence Index v${meta.aaIntelligenceIndexVersion}, cost per task and release dates of ${meta.counts.familiesScored} scored models. Weekly, ${fmtDate(histFirst?.date)} – ${fmtDate(histLast?.date)}.`}
+    >
+      <FrontierHistoryChart client:visible history={charts.frontierHistory} thresholds={charts.thresholds} />
+    </ChartSection>
+
+    <ChartSection
+      id="open-gap"
+      eyebrow="05 · Open vs closed"
+      title={gapTitle}
+      lede={gapLede}
+      source={`Source: ${ARENA}: text arena, style control, overall rating. ${openGap.series.length} published boards, ${fmtDate(openGap.series[0]?.date)} – ${fmtDate(openGap.series.at(-1)?.date)}. Open = licence is not proprietary.`}
+    >
+      <OpenGapChart client:visible series={openGap.series} />
+    </ChartSection>
+
+    <ModelTable models={models} meta={meta} />
   </div>
 </BaseLayout>
