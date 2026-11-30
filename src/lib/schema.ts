@@ -13,7 +13,7 @@ export interface SiteMeta {
   arenaPublishDate: string | null;
   agentPublishDate: string | null;
   aaIntelligenceIndexVersion: number | null;
-  counts: { aaVariantsFetched: number; familiesScored: number; shown: number };
+  counts: { aaVariantsFetched: number; familiesScored: number };
   sources: { intelligence: Source; arena: Source; openRouter: Source };
 }
 
@@ -21,7 +21,7 @@ export interface Variant {
   effort: string | null;
   intelligence: number;
   costPerTask: number;
-  onFrontier: boolean;
+  tokensPerSecond: number | null;
 }
 
 export interface AgentArena {
@@ -63,7 +63,6 @@ export interface Model {
   outputPrice: number | null;
   tokensPerSecond: number | null;
   ttftSeconds: number | null;
-  onFrontier: boolean;
   /** All measured effort settings, cheapest first. */
   variants: Variant[];
 }
@@ -92,33 +91,4 @@ export interface OpenGapData {
     lagSince: string | null;
   } | null;
   series: OpenGapPoint[];
-}
-
-export interface ChartPoint {
-  key: string;
-  name: string;
-  creator: string;
-  open: boolean | null;
-  effort: string | null;
-  intelligence: number;
-  cost: number;
-  release: string | null;
-  /** In the curated table */
-  shown: boolean;
-  /** On the cost/intelligence frontier */
-  frontier: boolean;
-}
-
-export interface FrontierHistoryPoint {
-  date: string;
-  closed: { intelligence: number; name: string } | null;
-  open: { intelligence: number; name: string } | null;
-  cheapest: Record<string, { cost: number; name: string; effort: string | null } | null>;
-}
-
-export interface ChartsData {
-  snapshotDate: string;
-  thresholds: number[];
-  points: ChartPoint[];
-  frontierHistory: FrontierHistoryPoint[];
 }

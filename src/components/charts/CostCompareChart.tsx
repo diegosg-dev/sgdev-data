@@ -1,6 +1,6 @@
 import * as Plot from "@observablehq/plot";
 import PlotFigure from "../PlotFigure";
-import type { Model } from "../../lib/schema";
+import type { View } from "../../lib/analysis";
 import { fitLabel, Legend, logTicks, usd, usdTick, withEffort } from "./shared";
 import { useThemePalette } from "../useThemePalette";
 
@@ -13,15 +13,15 @@ interface Row {
 }
 
 /** Dumbbell: AA benchmark cost per task vs arena.ai median agent-session cost, per model. */
-export default function CostCompareChart({ models }: { models: Model[] }) {
+export default function CostCompareChart({ views }: { views: View[] }) {
   const palette = useThemePalette();
-  const rows: Row[] = models
-    .filter((m) => m.agent?.costPerTask != null && m.agent.costPerTask > 0)
-    .map((m) => ({
+  const rows: Row[] = views
+    .filter(({ model: m }) => m.agent?.costPerTask != null && m.agent.costPerTask > 0)
+    .map(({ model: m, rep }) => ({
       name: m.name,
-      bench: m.costPerTask,
+      bench: rep.costPerTask,
       agent: m.agent!.costPerTask!,
-      benchEffort: m.effort,
+      benchEffort: rep.effort,
       agentEffort: m.agent!.effort,
     }))
     .sort((a, b) => b.bench - a.bench);
@@ -42,7 +42,7 @@ export default function CostCompareChart({ models }: { models: Model[] }) {
       <PlotFigure
         ariaLabel="Dumbbell chart comparing each model's benchmark cost per task with its median real agent-session cost, log scale."
         minHeight={rows.length * 24 + 60}
-        deps={[models]}
+        deps={[views]}
         build={(width, p) => {
           const ml = Math.min(180, width * 0.36);
           const all = rows.flatMap((r) => [r.bench, r.agent]);

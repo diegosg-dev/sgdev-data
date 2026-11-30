@@ -118,3 +118,15 @@ export function effortRank(effort: string | null): number {
   const i = order.findIndex((o) => e === o || e.startsWith(o));
   return i < 0 ? 4 : i;
 }
+
+export const times = (x: number) => (x >= 10 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
+
+export const fmtDate = (iso: string | null | undefined) =>
+  iso
+    ? new Date(`${iso.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+      })
+    : "—";

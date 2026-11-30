@@ -90,7 +90,12 @@ export function groupFamilies(aaModels) {
       tokensPerSecond: top.tokensPerSecond,
       ttftSeconds: top.ttftSeconds,
       variants: variants
-        .map((v) => ({ effort: v.effort, intelligence: v.intelligence, costPerTask: v.costPerTask }))
+        .map((v) => ({
+          effort: v.effort,
+          intelligence: v.intelligence,
+          costPerTask: v.costPerTask,
+          tokensPerSecond: v.tokensPerSecond,
+        }))
         .sort((a, b) => a.costPerTask - b.costPerTask),
     });
   }
@@ -176,47 +181,4 @@ export function enrichFamilies(
       openRouterId: or ? or.id.replace(/:.*$/, "") : null,
     };
   });
-}
-
-/**
- * Cost/intelligence Pareto frontier over every (family, effort) point: walking from
- * cheapest to most expensive, keep each point that beats every cheaper one.
- * Points below `minIntelligence` are ignored so near-zero models can't win on price alone.
- * Returns a Set of "familyKey|effort" ids.
- */
-export function paretoPoints(families, { minIntelligence = 0 } = {}) {
-  const points = families.flatMap((f) =>
-    f.variants.map((v) => ({ id: `${f.key}|${v.effort ?? ""}`, ...v })),
-  );
-  points.sort((a, b) => a.costPerTask - b.costPerTask || b.intelligence - a.intelligence);
-  const ids = new Set();
-  let best = -Infinity;
-  for (const p of points) {
-    if (p.intelligence < minIntelligence) continue;
-    if (p.intelligence > best) {
-      ids.add(p.id);
-      best = p.intelligence;
-    }
-  }
-  return ids;
-}
-
-/**
- * Curate the short list shown on the site:
- * top N by intelligence ∪ top M open-weights ∪ any family with a variant on the cost frontier.
- */
-export function selectShowcase(families, { top = 15, topOpen = 5, minIntelligence = 20 } = {}) {
-  const frontier = paretoPoints(families, { minIntelligence });
-  const byIntel = [...families].sort((a, b) => b.intelligence - a.intelligence);
-  const keep = new Set(byIntel.slice(0, top).map((f) => f.key));
-  for (const f of byIntel.filter((f) => f.openWeights === true).slice(0, topOpen)) keep.add(f.key);
-  for (const f of families) {
-    if (f.variants.some((v) => frontier.has(`${f.key}|${v.effort ?? ""}`))) keep.add(f.key);
-  }
-  return byIntel
-    .filter((f) => keep.has(f.key))
-    .map((f) => {
-      const variants = f.variants.map((v) => ({ ...v, onFrontier: frontier.has(`${f.key}|${v.effort ?? ""}`) }));
-      return { ...f, variants, onFrontier: variants.some((v) => v.onFrontier) };
-    });
 }

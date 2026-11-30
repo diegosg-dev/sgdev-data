@@ -1,7 +1,7 @@
 import { useState } from "react";
 import * as Plot from "@observablehq/plot";
 import PlotFigure from "../PlotFigure";
-import type { Model } from "../../lib/schema";
+import type { View } from "../../lib/analysis";
 import { fitLabel, Legend, Toggle, usd, weightsColor, weightsLabel, withEffort } from "./shared";
 import { useThemePalette } from "../useThemePalette";
 
@@ -20,27 +20,29 @@ interface Row {
 const fmtCount = (n: number) => (n >= 10 ? n.toFixed(0) : n >= 1 ? n.toFixed(1) : n.toFixed(2));
 
 /** How many tasks one dollar pays for, per model. Bars from zero, sorted. */
-export default function DollarChart({ models }: { models: Model[] }) {
+export default function DollarChart({ views }: { views: View[] }) {
   const palette = useThemePalette();
   const [basis, setBasis] = useState<Basis>("benchmark");
 
-  const rows: Row[] = models
-    .map((m) => {
-      const cost = basis === "benchmark" ? m.costPerTask : m.agent?.costPerTask ?? null;
+  const rows: Row[] = views
+    .map(({ model: m, rep }) => {
+      const cost = basis === "benchmark" ? rep.costPerTask : m.agent?.costPerTask ?? null;
       if (cost == null || cost <= 0) return null;
-      const effort = basis === "benchmark" ? m.effort : m.agent?.effort ?? null;
+      const effort = basis === "benchmark" ? rep.effort : m.agent?.effort ?? null;
       return {
         name: m.name,
-        label: `${m.name} · ${m.intelligence}`,
+        label: `${m.name} · ${rep.intelligence}`,
         open: m.openWeights,
         perDollar: 1 / cost,
         cost,
-        intelligence: m.intelligence,
+        intelligence: rep.intelligence,
         effort,
       };
     })
     .filter((r): r is Row => r !== null)
     .sort((a, b) => b.perDollar - a.perDollar);
+
+  const rowH = rows.length > 25 ? 18 : 24;
 
   return (
     <div className="space-y-3">
@@ -63,12 +65,12 @@ export default function DollarChart({ models }: { models: Model[] }) {
       </div>
       <PlotFigure
         ariaLabel={`Bar chart of how many ${basis === "benchmark" ? "Intelligence Index tasks" : "agent sessions"} one dollar buys for each model.`}
-        minHeight={rows.length * 24 + 60}
-        deps={[basis, models]}
+        minHeight={rows.length * rowH + 60}
+        deps={[basis, views]}
         build={(width, p) => {
           const ml = Math.min(230, width * 0.42);
           return {
-          height: rows.length * 24 + 50,
+          height: rows.length * rowH + 50,
           marginLeft: ml,
           marginRight: 56,
           marginTop: 8,
@@ -84,8 +86,8 @@ export default function DollarChart({ models }: { models: Model[] }) {
               x: "perDollar",
               y: "label",
               fill: (d: Row) => weightsColor(d.open, p),
-              insetTop: 5,
-              insetBottom: 5,
+              insetTop: rowH > 20 ? 5 : 3,
+              insetBottom: rowH > 20 ? 5 : 3,
               // rounded data end, square at the baseline
               rx2: 4,
             }),
@@ -115,7 +117,7 @@ export default function DollarChart({ models }: { models: Model[] }) {
         }}
       />
       <p className="m-0 font-mono text-[11px] text-[var(--muted)]">
-        The number after each name is its Intelligence Index score.
+        The number after each name is its Intelligence Index score at the best allowed effort setting.
         {basis === "agent" ? " Models without a measured agent cost are omitted." : ""}
       </p>
     </div>

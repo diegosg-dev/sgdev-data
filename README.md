@@ -6,7 +6,9 @@ Astro site + a small Node server that can pull fresh data and rebuild itself. Ru
 
 ## What it shows
 
-One page of charts, each headed by a one-sentence takeaway computed from the data:
+One page of charts, each headed by a one-sentence takeaway computed from the data.
+
+**Model selector** (sticky under the header): the top 50 of the ~67 scored models are selected by default. Add or remove single models (searchable), whole providers, effort levels (Default, Non-reasoning, Reasoning, Low, Medium, High, Xhigh, Max) and licences (closed / open weights / unknown). Every model chart, the headline numbers, the takeaways and the table follow the selection. It is saved in the browser, and **Copy link** shares it as `?sel=…`. The open-vs-closed chart uses the whole arena.ai leaderboard and ignores the selector.
 
 1. **Price–performance frontier**: Intelligence Index vs cost per task for every measured effort setting, with the frontier as a step line.
 2. **What $1 buys**: tasks per dollar per model, as benchmark tasks (Artificial Analysis) or real agent sessions (arena.ai).
@@ -14,7 +16,7 @@ One page of charts, each headed by a one-sentence takeaway computed from the dat
 4. **How the frontier moved**: smartest model available over time (closed vs open), and the cheapest way to reach intelligence 40 / 50 / 60.
 5. **Open vs closed**: best closed vs best open arena.ai text rating since Aug 2024, plus the gap itself.
 
-The full table (about 20 curated models) is in a collapsible section at the bottom.
+The full table for the selected models is in a collapsible section at the bottom.
 
 Cost is Artificial Analysis's measured **cost to run one Intelligence Index task**, reasoning tokens included. A cheap per-token model that thinks for a long time is not cheap.
 
@@ -38,7 +40,7 @@ Refreshed data lives in the container. To keep a snapshot in git, run the ETL lo
 ## Stack
 
 - **Astro** (static) + TypeScript + Tailwind + React islands, charts with Observable Plot
-- **Data:** ETL → static JSON in `public/data/` + weekly snapshots of the curated list in `data/snapshots/`
+- **Data:** ETL → static JSON in `public/data/` (all scored model families with every effort setting) + weekly snapshots in `data/snapshots/`. Frontier, $1, history and table are computed in the browser from the selection (`src/lib/analysis.ts`).
 - **Sources:** [Artificial Analysis](https://artificialanalysis.ai) API v2 (`AA_API_KEY`) · [arena.ai leaderboard dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) (formerly LMArena, CC BY 4.0) · [OpenRouter](https://openrouter.ai) models API
 
 ## Develop

@@ -5,9 +5,8 @@ import { fileURLToPath } from "node:url";
 import { fetchArtificialAnalysisModels } from "./fetch-aa.mjs";
 import { fetchArenaAgentLatest, fetchLmArenaHistory, fetchLmArenaLatest } from "./fetch-lmarena.mjs";
 import { fetchOpenRouterModels } from "./fetch-openrouter.mjs";
-import { enrichFamilies, groupFamilies, selectShowcase } from "./families.mjs";
+import { enrichFamilies, groupFamilies } from "./families.mjs";
 import { buildOpenGap, summarizeOpenGap } from "./open-gap.mjs";
-import { buildFrontierHistory, buildPoints, COST_THRESHOLDS } from "./charts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -41,7 +40,7 @@ function writeJson(file, payload) {
 
 const round = (n, d) => (n == null ? null : Math.round(n * 10 ** d) / 10 ** d);
 
-/** Shape a showcase family for the public JSON (rounded, no internal keys). */
+/** Shape a model family for the public JSON (rounded, no internal keys). */
 function publicModel(f) {
   return {
     key: f.key,
@@ -61,12 +60,11 @@ function publicModel(f) {
     outputPrice: round(f.outputPrice, 4),
     tokensPerSecond: round(f.tokensPerSecond, 0),
     ttftSeconds: round(f.ttftSeconds, 1),
-    onFrontier: f.onFrontier,
     variants: f.variants.map((v) => ({
       effort: v.effort,
       intelligence: round(v.intelligence, 1),
       costPerTask: round(v.costPerTask, 4),
-      onFrontier: v.onFrontier,
+      tokensPerSecond: round(v.tokensPerSecond, 0),
     })),
   };
 }
@@ -108,15 +106,9 @@ export async function runEtl(options = {}) {
 
   const openOverrides = readJson(opts.openOverridesPath, { overrides: {} }).overrides ?? {};
   const families = enrichFamilies(groupFamilies(aaModels), { arenaLatest, arenaAgent, openRouterModels, openOverrides });
-  const showcase = selectShowcase(families).map(publicModel);
-  if (showcase.length === 0) throw new Error("No models with both an Intelligence Index and a cost per task.");
-
-  const charts = {
-    snapshotDate: opts.snapshotDate,
-    thresholds: COST_THRESHOLDS,
-    points: buildPoints(families, new Set(showcase.map((m) => m.key))),
-    frontierHistory: buildFrontierHistory(families, { endDate: opts.snapshotDate }),
-  };
+  // Every scored family goes out; the page's model selector picks what to show.
+  const models = families.map(publicModel);
+  if (models.length === 0) throw new Error("No models with both an Intelligence Index and a cost per task.");
 
   const series = buildOpenGap(arenaHistory);
   const openGap = { summary: summarizeOpenGap(series), series };
@@ -130,24 +122,20 @@ export async function runEtl(options = {}) {
     counts: {
       aaVariantsFetched: aaModels.length,
       familiesScored: families.length,
-      shown: showcase.length,
     },
     sources: SOURCES,
   };
 
   writeJson(path.join(opts.outDir, "meta.json"), meta);
-  writeJson(path.join(opts.outDir, "models.json"), { snapshotDate: opts.snapshotDate, models: showcase });
+  writeJson(path.join(opts.outDir, "models.json"), { snapshotDate: opts.snapshotDate, models });
   writeJson(path.join(opts.outDir, "open-gap.json"), openGap);
-  writeJson(path.join(opts.outDir, "charts.json"), charts);
-  // History of exactly what the site shows (repo is public: never commit the full AA catalog).
+  fs.rmSync(path.join(opts.outDir, "charts.json"), { force: true }); // superseded: charts derive from models.json
+  // Weekly history of the scored families the site publishes (never the raw AA / OpenRouter catalog).
   if (opts.snapshotDir) {
-    writeJson(path.join(opts.snapshotDir, `${opts.snapshotDate}.json`), {
-      snapshotDate: opts.snapshotDate,
-      models: showcase.map(({ variants, ...m }) => m),
-    });
+    writeJson(path.join(opts.snapshotDir, `${opts.snapshotDate}.json`), { snapshotDate: opts.snapshotDate, models });
   }
 
-  return { meta, showcase, openGap, charts, families };
+  return { meta, models, openGap, families };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

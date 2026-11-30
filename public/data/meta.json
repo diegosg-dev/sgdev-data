@@ -1,13 +1,12 @@
 {
-  "lastUpdated": "2026-11-30T03:51:14.226Z",
+  "lastUpdated": "2026-11-30T04:05:26.135Z",
   "snapshotDate": "2026-11-30",
   "arenaPublishDate": "2026-11-22",
   "agentPublishDate": "2026-11-22",
   "aaIntelligenceIndexVersion": 5,
   "counts": {
     "aaVariantsFetched": 769,
-    "familiesScored": 67,
-    "shown": 20
+    "familiesScored": 67
   },
   "sources": {
     "intelligence": {

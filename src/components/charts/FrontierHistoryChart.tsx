@@ -1,11 +1,11 @@
 import * as Plot from "@observablehq/plot";
 import PlotFigure from "../PlotFigure";
-import type { FrontierHistoryPoint } from "../../lib/schema";
+import type { HistoryPoint } from "../../lib/analysis";
 import { Legend, logTicks, usd, usdTick, withEffort } from "./shared";
 import { useThemePalette } from "../useThemePalette";
 
 interface Props {
-  history: FrontierHistoryPoint[];
+  history: HistoryPoint[];
   thresholds: number[];
 }
 

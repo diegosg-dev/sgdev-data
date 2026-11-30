@@ -4,14 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { canonicalizeModelKey, isOpenWeights } from "../normalize.mjs";
-import {
-  enrichFamilies,
-  familyKey,
-  groupFamilies,
-  paretoPoints,
-  selectShowcase,
-  splitVariantName,
-} from "../families.mjs";
+import { enrichFamilies, familyKey, groupFamilies, splitVariantName } from "../families.mjs";
 import { buildOpenGap, summarizeOpenGap } from "../open-gap.mjs";
 import { runEtl } from "../run.mjs";
 
@@ -126,37 +119,6 @@ test("enrichFamilies attaches best arena.ai category ratings and Agent Arena row
   assert.equal(b.arenaCoding, null);
 });
 
-test("paretoPoints works across effort variants and respects the intelligence floor", () => {
-  const fams = groupFamilies([
-    aa("Cheap Junk", "cheap-junk", 5, 0.01),
-    aa("Big (Low)", "big-low", 40, 1),
-    aa("Big (Max)", "big-max", 60, 10),
-    aa("Mid", "mid", 50, 0.5),
-    aa("Bad Deal", "bad-deal", 45, 5),
-  ]);
-  const ids = paretoPoints(fams, { minIntelligence: 20 });
-  assert.deepEqual([...ids].sort(), ["big|Max", "mid|"].sort());
-});
-
-test("selectShowcase = top N ∪ top open ∪ frontier families, sorted by intelligence", () => {
-  const fams = enrichFamilies(
-    groupFamilies([
-      aa("A", "a", 60, 10),
-      aa("B", "b", 39, 9),
-      aa("C", "c", 38, 8),
-      aa("Open D", "open-d", 30, 7),
-      aa("Cheap E", "cheap-e", 40, 0.1),
-    ]),
-    { arenaLatest: [{ model_name: "Open D", license: "MIT", rating: 1300 }] },
-  );
-  const shown = selectShowcase(fams, { top: 1, topOpen: 1 });
-  assert.deepEqual(
-    shown.map((f) => f.key),
-    ["a", "cheap-e", "open-d"],
-  );
-  assert.equal(shown.find((f) => f.key === "cheap-e").onFrontier, true);
-});
-
 test("buildOpenGap compares open and closed leaders within each leaderboard", () => {
   const rows = [
     { leaderboard_publish_date: "2025-01-01", model_name: "c1", license: "Proprietary", rating: 1300 },
@@ -179,21 +141,21 @@ test("buildOpenGap compares open and closed leaders within each leaderboard", ()
   assert.equal(s.lagSince, "2026-01-10"); // closed first reached 1380 on the latest board
 });
 
-test("fixture ETL writes only curated files and no raw catalog fields", async () => {
+test("fixture ETL writes only the published files and no raw catalog fields", async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "sgdev-etl-"));
   const outDir = path.join(tmp, "public");
   const snapshotDir = path.join(tmp, "snapshots");
   const { meta } = await runEtl({ fixture: true, outDir, snapshotDir, snapshotDate: "2026-01-01" });
 
-  assert.deepEqual(fs.readdirSync(outDir).sort(), ["charts.json", "meta.json", "models.json", "open-gap.json"]);
+  assert.deepEqual(fs.readdirSync(outDir).sort(), ["meta.json", "models.json", "open-gap.json"]);
   assert.deepEqual(fs.readdirSync(snapshotDir), ["2026-01-01.json"]);
 
   const models = JSON.parse(fs.readFileSync(path.join(outDir, "models.json"), "utf8")).models;
-  assert.ok(models.length > 0 && models.length <= 30, `expected a short list, got ${models.length}`);
-  assert.equal(meta.counts.shown, models.length);
+  assert.equal(models.length, meta.counts.familiesScored);
   for (const m of models) {
     assert.ok(m.intelligence > 0 && m.costPerTask > 0);
     assert.ok(m.openWeights === null || typeof m.openWeights === "boolean");
+    assert.ok(m.variants.length > 0 && m.variants.every((v) => v.costPerTask > 0 && "tokensPerSecond" in v));
     for (const raw of ["slug", "pricing", "evaluations", "description", "hugging_face_id"]) {
       assert.ok(!(raw in m), `raw field ${raw} leaked`);
     }
@@ -205,41 +167,3 @@ test("fixture ETL writes only curated files and no raw catalog fields", async ()
   assert.equal(meta.sources.arena.license, "CC BY 4.0");
 });
 
-test("buildPoints and buildFrontierHistory derive chart data from release dates", async () => {
-  const { buildPoints, buildFrontierHistory } = await import("../charts.mjs");
-  const mk = (name, slug, i, cost, date) => ({ ...aa(name, slug, i, cost), release_date: date });
-  const fams = enrichFamilies(
-    groupFamilies([
-      mk("Old Closed", "old-closed", 45, 10, "2026-01-01"),
-      mk("New Cheap (Low)", "new-cheap-low", 42, 0.5, "2026-01-15"),
-      mk("New Cheap (Max)", "new-cheap-max", 55, 2, "2026-01-15"),
-      mk("Open One", "open-one", 30, 1, "2026-01-08"),
-      mk("Tiny", "tiny", 5, 0.01, "2026-01-01"),
-    ]),
-    {
-      arenaLatest: [
-        { model_name: "Open One", license: "MIT", rating: 1300 },
-        { model_name: "Old Closed", license: "Proprietary", rating: 1300 },
-        { model_name: "New Cheap", license: "Proprietary", rating: 1300 },
-      ],
-    },
-  );
-  const points = buildPoints(fams, new Set(["old-closed"]));
-  assert.ok(!points.some((p) => p.key === "tiny"), "points below the floor are dropped");
-  assert.equal(points.find((p) => p.key === "old-closed").shown, true);
-  assert.deepEqual(
-    points.filter((p) => p.frontier).map((p) => `${p.key}|${p.effort}`).sort(),
-    ["new-cheap|Low", "new-cheap|Max"],
-  );
-
-  const hist = buildFrontierHistory(fams, { endDate: "2026-01-22", minFamilies: 1 });
-  assert.equal(hist[0].date, "2026-01-01");
-  assert.equal(hist.at(-1).date, "2026-01-22");
-  assert.equal(hist[0].cheapest[40].cost, 10); // only Old Closed exists
-  assert.equal(hist[0].open, null);
-  const last = hist.at(-1);
-  assert.equal(last.cheapest[40].cost, 0.5); // the new cheap model arrived
-  assert.equal(last.cheapest[50].name, "New Cheap");
-  assert.equal(last.closed.intelligence, 55);
-  assert.equal(last.open.name, "Open One");
-});

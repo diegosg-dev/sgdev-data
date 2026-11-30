@@ -2,19 +2,23 @@
 interface Props {
   id: string;
   eyebrow: string;
-  /** One-sentence takeaway, built from the data */
-  title: string;
+  /** Static takeaway. Omit when the section's island renders its own (selection-driven) heading. */
+  title?: string;
   lede?: string;
   source: string;
+  /** Small note shown next to the eyebrow, e.g. that the selection doesn't apply */
+  note?: string;
 }
 
-const { id, eyebrow, title, lede, source } = Astro.props;
+const { id, eyebrow, title, lede, source, note } = Astro.props;
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class="chart-panel space-y-5 p-5 md:p-7">
+<section id={id} aria-label={title ? undefined : eyebrow} aria-labelledby={title ? `${id}-title` : undefined} class="chart-panel space-y-5 p-5 md:p-7">
   <header class="space-y-2">
-    <p class="font-mono m-0 text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">{eyebrow}</p>
-    <h2 id={`${id}-title`} class="chart-takeaway m-0 max-w-4xl">{title}</h2>
+    <p class="font-mono m-0 text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">
+      {eyebrow}{note && <span class="ml-2 normal-case tracking-normal">· {note}</span>}
+    </p>
+    {title && <h2 id={`${id}-title`} class="chart-takeaway m-0 max-w-4xl">{title}</h2>}
     {lede && <p class="m-0 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">{lede}</p>}
   </header>
   <slot />

@@ -1,78 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ChartSection from "../components/ChartSection.astro";
-import ModelTable from "../components/ModelTable.astro";
-import FrontierChart from "../components/charts/FrontierChart";
-import DollarChart from "../components/charts/DollarChart";
-import CostCompareChart from "../components/charts/CostCompareChart";
-import FrontierHistoryChart from "../components/charts/FrontierHistoryChart";
+import ModelSelector from "../components/ModelSelector";
+import ModelTable from "../components/ModelTable";
 import OpenGapChart from "../components/charts/OpenGapChart";
-import { bestValue, fmtDate, loadCharts, loadMeta, loadModels, loadOpenGap, usd } from "../lib/data";
+import { CostSection, DollarSection, FrontierSection, HeadlineTiles, HistorySection } from "../components/sections";
+import { fmtDate, loadMeta, loadOpenGap } from "../lib/data";
+import { DEFAULT_TOP_N } from "../lib/analysis";
 
 const meta = loadMeta();
-const { models } = loadModels();
 const openGap = loadOpenGap();
-const charts = loadCharts();
 const gap = openGap.summary;
-
-const top = models[0];
-const value = bestValue(models, 0.9);
 const lagMonths = gap?.lagDays != null ? Math.round(gap.lagDays / 30.44) : null;
-const pct = (x: number) => `${Math.round(x * 100)}%`;
-const times = (x: number) => (x >= 10 ? `${Math.round(x)}×` : `${x.toFixed(1)}×`);
-const effortLabel = (e: string | null) => (e ? ` (${e})` : "");
-const median = (xs: number[]) => {
-  const s = [...xs].sort((a, b) => a - b);
-  const m = Math.floor(s.length / 2);
-  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
-};
 
-// 1 · Frontier
-const frontierPts = charts.points.filter((p) => p.frontier);
-const frontierFamilies = new Set(frontierPts.map((p) => p.key)).size;
-const frontierTitle = value
-  ? `Past ${usd(value.variant.costPerTask)} a task, the frontier goes flat.`
-  : "The price–performance frontier.";
-const frontierLede = value
-  ? `${value.model.name}${effortLabel(value.variant.effort)} reaches ${value.variant.intelligence}. The last ${(top.intelligence - value.variant.intelligence).toFixed(1)} points, up to ${top.name}${effortLabel(top.effort)} at ${top.intelligence}, cost ${times(top.costPerTask / value.variant.costPerTask)} more per task. ${frontierPts.length} effort settings from ${frontierFamilies} models form the frontier; every other point is beaten on both price and score. Lines join each model's effort settings, low to max.`
-  : undefined;
-
-// 2 · What $1 buys
-const byValue = [...models].sort((a, b) => a.costPerTask - b.costPerTask);
-const cheapest = byValue[0];
-const dollarTitle = `$1 buys ${(1 / cheapest.costPerTask).toFixed(1)} tasks from ${cheapest.name}, ${(1 / top.costPerTask).toFixed(2)} from ${top.name}.`;
-
-// 3 · Benchmark vs agent cost
-const both = models.filter((m) => m.agent?.costPerTask != null && m.agent.costPerTask > 0);
-const ratios = both.map((m) => m.agent!.costPerTask! / m.costPerTask);
-const medRatio = ratios.length ? median(ratios) : null;
-const costTitle =
-  medRatio == null
-    ? "Benchmark cost vs real agent cost."
-    : medRatio < 1
-      ? `A real agent session costs a median ${times(1 / medRatio)} less than a benchmark task.`
-      : `A real agent session costs a median ${times(medRatio)} more than a benchmark task.`;
-
-// 4 · Frontier over time
-const hist = charts.frontierHistory;
-const midT = charts.thresholds[Math.floor(charts.thresholds.length / 2)];
-const firstMid = hist.find((h) => h.cheapest[midT]);
-const lastMid = hist.at(-1)?.cheapest[midT];
-const histFirst = hist[0];
-const histLast = hist.at(-1);
-const historyTitle =
-  firstMid && lastMid
-    ? `Reaching intelligence ${midT} got ${times(firstMid.cheapest[midT]!.cost / lastMid.cost)} cheaper since ${fmtDate(firstMid.date)}.`
-    : "How the frontier moved.";
-const historyLede =
-  histFirst?.closed && histLast?.closed
-    ? `The best closed score went from ${histFirst.closed.intelligence} to ${histLast.closed.intelligence}, the best open score from ${histFirst.open?.intelligence ?? "—"} to ${histLast.open?.intelligence ?? "—"}. Rebuilt from release dates: each week counts only models released by then, at today's scores and prices. It starts on ${fmtDate(histFirst.date)} because the Intelligence Index v${meta.aaIntelligenceIndexVersion} scores few older models.`
-    : undefined;
-
-// 5 · Open vs closed
-const gapTitle = gap
-  ? `Open weights trail by ${gap.gap} points, down from ${gap.gapYearAgo} a year ago.`
-  : "Open vs closed.";
+const gapTitle = gap ? `Open weights trail by ${gap.gap} points, down from ${gap.gapYearAgo} a year ago.` : "Open vs closed.";
 const gapLede = gap
   ? `Best open-weights vs best closed model on each published arena.ai text leaderboard. The gap is measured within one board, so it is on one rating scale.${gap.lagSince ? ` Closed models first scored today's best open rating on ${fmtDate(gap.lagSince)}, about ${lagMonths} months ago (that comparison spans boards, which can drift).` : ""}`
   : undefined;
@@ -80,107 +21,76 @@ const gapLede = gap
 const AA = `<a href="${meta.sources.intelligence.url}" rel="noopener noreferrer" target="_blank">Artificial Analysis</a>`;
 const ARENA = `<a href="${meta.sources.arena.url}" rel="noopener noreferrer" target="_blank">arena.ai</a> leaderboard dataset (CC BY 4.0)`;
 const OR = `<a href="${meta.sources.openRouter.url}" rel="noopener noreferrer" target="_blank">OpenRouter</a>`;
+const tableMeta = {
+  sources: meta.sources,
+  aaIntelligenceIndexVersion: meta.aaIntelligenceIndexVersion,
+  arenaPublishDate: meta.arenaPublishDate,
+  agentPublishDate: meta.agentPublishDate,
+};
 ---
 
 <BaseLayout
   title="SGDev LLM Data — what LLM intelligence costs"
-  description="Price–performance frontier, what $1 buys, and how fast the frontier and the open-vs-closed gap move. Artificial Analysis + arena.ai data."
+  description="Price–performance frontier, what $1 buys, and how fast the frontier and the open-vs-closed gap move. Pick the models and effort levels you care about. Artificial Analysis + arena.ai data."
   meta={meta}
 >
   <div class="grid gap-10">
     <header class="space-y-4">
       <p class="font-mono m-0 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
-        {meta.counts.familiesScored} scored models · {meta.counts.shown} highlighted · data {fmtDate(meta.snapshotDate)}
+        {meta.counts.familiesScored} scored models · top {DEFAULT_TOP_N} selected by default · data {fmtDate(meta.snapshotDate)}
       </p>
       <h1 class="m-0 max-w-3xl text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
         What LLM intelligence <span class="text-[var(--signal)]">actually costs.</span>
       </h1>
       <p class="m-0 max-w-2xl leading-relaxed text-[var(--muted)]">
-        Cost is what Artificial Analysis paid to run one task of its Intelligence Index, reasoning tokens included,
-        not the list price per token. Real agent costs and human-preference ratings come from arena.ai.
+        Cost is what Artificial Analysis paid to run one task of its Intelligence Index, reasoning tokens included, not
+        the list price per token. Real agent costs and human-preference ratings come from arena.ai. Use the model selector
+        to add or drop models, providers and effort levels; every chart below follows it.
       </p>
     </header>
 
-    <section aria-label="Headline numbers" class="grid gap-px border border-[var(--grid)] bg-[var(--grid)] md:grid-cols-3">
-      <div class="space-y-2 bg-[var(--surface)] p-5">
-        <p class="font-mono m-0 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Smartest model</p>
-        <p class="chart-key-number m-0">{top.intelligence}</p>
-        <p class="m-0 text-sm text-[var(--text)]">{top.name}{effortLabel(top.effort)}</p>
-        <p class="m-0 text-sm text-[var(--muted)]">{usd(top.costPerTask)} per task</p>
-      </div>
-      {
-        value && (
-          <div class="space-y-2 bg-[var(--surface)] p-5">
-            <p class="font-mono m-0 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
-              Best value at 90% of the top
-            </p>
-            <p class="chart-key-number m-0">{usd(value.variant.costPerTask)}</p>
-            <p class="m-0 text-sm text-[var(--text)]">
-              {value.model.name}{effortLabel(value.variant.effort)} · {value.variant.intelligence}
-            </p>
-            <p class="m-0 text-sm text-[var(--muted)]">
-              {pct(value.shareOfTop)} of the score for {pct(value.shareOfCost)} of the cost
-            </p>
-          </div>
-        )
-      }
-      {
-        gap && (
-          <div class="space-y-2 bg-[var(--surface)] p-5">
-            <p class="font-mono m-0 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Open vs closed gap</p>
-            <p class="chart-key-number m-0">{gap.gap} pts</p>
-            <p class="m-0 text-sm text-[var(--text)]">arena.ai text, down from {gap.gapYearAgo} a year ago</p>
-            <p class="m-0 text-sm text-[var(--muted)]">
-              {lagMonths != null ? `Open is ~${lagMonths} months behind` : ""}
-            </p>
-          </div>
-        )
-      }
-    </section>
+    <div class="sticky top-[57px] z-30 -mx-1 px-1">
+      <ModelSelector client:load />
+    </div>
+
+    <HeadlineTiles client:load gap={gap} />
 
     <ChartSection
       id="frontier"
       eyebrow="01 · Price–performance frontier"
-      title={frontierTitle}
-      lede={frontierLede}
-      source={`Source: ${AA}: Intelligence Index v${meta.aaIntelligenceIndexVersion} and cost to run one index task, every measured effort setting (${charts.points.length} points, intelligence ≥ 20). Open-weights status: arena.ai licence, else ${OR}.`}
+      source={`Source: ${AA}: Intelligence Index v${meta.aaIntelligenceIndexVersion} and cost to run one index task, every measured effort setting of the selected models. Open-weights status: arena.ai licence, else ${OR}.`}
     >
-      <FrontierChart client:visible points={charts.points} />
+      <FrontierSection client:load />
     </ChartSection>
 
     <ChartSection
       id="dollar"
       eyebrow="02 · What $1 buys"
-      title={dollarTitle}
-      lede="Tasks per dollar at each model's best-scoring effort setting. Switch to real agent sessions to see what $1 buys in actual use."
       source={`Source: ${AA} cost per Intelligence Index task · ${ARENA}: Agent Arena median cost per session.`}
     >
-      <DollarChart client:visible models={models} />
+      <DollarSection client:visible />
     </ChartSection>
 
     <ChartSection
       id="cost"
       eyebrow="03 · Benchmark vs real use"
-      title={costTitle}
-      lede={`${both.length} models have both numbers. A benchmark task is a fixed eval question; an agent session is real use, with the model's own effort setting on arena.ai.`}
       source={`Source: ${AA} cost per Intelligence Index task · ${ARENA}: Agent Arena median cost per session, board of ${fmtDate(meta.agentPublishDate)}.`}
     >
-      <CostCompareChart client:visible models={models} />
+      <CostSection client:visible />
     </ChartSection>
 
     <ChartSection
       id="history"
       eyebrow="04 · How the frontier moved"
-      title={historyTitle}
-      lede={historyLede}
-      source={`Source: ${AA}: Intelligence Index v${meta.aaIntelligenceIndexVersion}, cost per task and release dates of ${meta.counts.familiesScored} scored models. Weekly, ${fmtDate(histFirst?.date)} – ${fmtDate(histLast?.date)}.`}
+      source={`Source: ${AA}: Intelligence Index v${meta.aaIntelligenceIndexVersion}, cost per task and release dates of the selected models. Weekly.`}
     >
-      <FrontierHistoryChart client:visible history={charts.frontierHistory} thresholds={charts.thresholds} />
+      <HistorySection client:visible indexVersion={meta.aaIntelligenceIndexVersion} />
     </ChartSection>
 
     <ChartSection
       id="open-gap"
       eyebrow="05 · Open vs closed"
+      note="whole arena.ai leaderboard, not affected by the model selector"
       title={gapTitle}
       lede={gapLede}
       source={`Source: ${ARENA}: text arena, style control, overall rating. ${openGap.series.length} published boards, ${fmtDate(openGap.series[0]?.date)} – ${fmtDate(openGap.series.at(-1)?.date)}. Open = licence is not proprietary.`}
@@ -188,6 +98,6 @@ const OR = `<a href="${meta.sources.openRouter.url}" rel="noopener noreferrer" t
       <OpenGapChart client:visible series={openGap.series} />
     </ChartSection>
 
-    <ModelTable models={models} meta={meta} />
+    <ModelTable client:visible meta={tableMeta} />
   </div>
 </BaseLayout>
