@@ -1,4 +1,4 @@
-import { parquetReadObjects } from "hyparquet";
+import { parquetMetadata, parquetReadObjects } from "hyparquet";
 import { compressors } from "hyparquet-compressors";
 
 // arena.ai (formerly LMArena) leaderboard dataset, CC BY 4.0.
@@ -15,10 +15,38 @@ const TEXT_COLUMNS = ["model_name", "organization", "license", "rating", "vote_c
 const num = (v) => (v != null && Number.isFinite(Number(v)) ? Number(v) : null);
 const str = (v) => (v ? String(v).trim() : null);
 
-async function readParquet(url, columns) {
+async function fetchBuffer(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`arena.ai parquet fetch failed (${url}): HTTP ${res.status}`);
-  return parquetReadObjects({ file: await res.arrayBuffer(), compressors, columns });
+  return res.arrayBuffer();
+}
+
+async function readParquet(url, columns) {
+  return parquetReadObjects({ file: await fetchBuffer(url), compressors, columns });
+}
+
+/**
+ * Read a large parquet file in row slices, keeping only rows that pass `keep`.
+ * The full text history is ~1.2M rows; materialising it at once needs ~300 MB of heap,
+ * too much for the 512 MB container.
+ */
+async function readParquetFiltered(url, columns, keep, { slice = 200_000 } = {}) {
+  const file = await fetchBuffer(url);
+  const metadata = parquetMetadata(file);
+  const total = Number(metadata.num_rows);
+  const out = [];
+  for (let rowStart = 0; rowStart < total; rowStart += slice) {
+    const rows = await parquetReadObjects({
+      file,
+      metadata,
+      compressors,
+      columns,
+      rowStart,
+      rowEnd: Math.min(rowStart + slice, total),
+    });
+    for (const r of rows) if (keep(r)) out.push(r);
+  }
+  return out;
 }
 
 function textRow(r) {
@@ -56,9 +84,8 @@ export async function fetchLmArenaLatest() {
 
 /** Every published text (style control) overall board — for the open-vs-closed history. */
 export async function fetchLmArenaHistory() {
-  return (await readParquet(ARENA_TEXT_FULL_URL, TEXT_COLUMNS))
-    .filter((r) => r.category === "overall" && validText(r))
-    .map(textRow);
+  const keep = (r) => r.category === "overall" && validText(r);
+  return (await readParquetFiltered(ARENA_TEXT_FULL_URL, TEXT_COLUMNS, keep)).map(textRow);
 }
 
 /** Latest Agent Arena board: aggregate score from real agent sessions + measured cost per task. */
