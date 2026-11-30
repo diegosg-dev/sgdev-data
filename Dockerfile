@@ -21,6 +21,9 @@ ENV NODE_ENV=production \
     ASTRO_TELEMETRY_DISABLED=1
 WORKDIR /app
 COPY --from=build --chown=node:node /app /app
+# WORKDIR creates /app as root and COPY --chown only covers its contents; the refresh
+# job writes new builds to /app/.builds, so the directory itself must be node-owned.
+RUN chown node:node /app && install -d -o node -g node /app/.builds
 USER node
 EXPOSE 8080
 CMD ["node", "server/index.mjs"]
