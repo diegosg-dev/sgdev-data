@@ -2,7 +2,7 @@ const PROPRIETARY_LICENSES = new Set(["proprietary", "closed", "commercial", "un
 
 /**
  * Determine if a model has open weights.
- * Prefers LMArena licence when available; falls back to OpenRouter hugging_face_id.
+ * Prefers arena.ai licence when available; falls back to OpenRouter hugging_face_id.
  */
 export function isOpenWeights({ license, huggingFaceId } = {}) {
   if (typeof license === "string" && license.trim().length > 0) {

@@ -3,7 +3,7 @@ import { isOpenWeights } from "./normalize.mjs";
 const DAY = 86_400_000;
 
 /**
- * From LMArena's full leaderboard history, build the best-closed vs best-open series.
+ * From arena.ai's full text leaderboard history, build the best-closed vs best-open series.
  * `gap` compares the two leaders inside the same published leaderboard (same rating scale).
  */
 export function buildOpenGap(arenaHistory) {

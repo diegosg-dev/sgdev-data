@@ -100,6 +100,32 @@ test("enrichFamilies: override > Arena licence > OpenRouter HF id > unknown", ()
   assert.equal(by["forced"].openWeights, true);
 });
 
+test("enrichFamilies attaches best arena.ai category ratings and Agent Arena row per family", () => {
+  const fams = groupFamilies([aa("Model A (High)", "model-a-high", 50, 2), aa("Model B", "model-b", 40, 1)]);
+  const out = enrichFamilies(fams, {
+    arenaLatest: [
+      { model_name: "Model A (High)", license: "Proprietary", rating: 1500, categories: { coding: 1510.4, math: 1490 } },
+      { model_name: "Model A (Max)", license: "Proprietary", rating: 1495, categories: { coding: 1520.6, hardPrompts: 1480 } },
+    ],
+    arenaAgent: [
+      { model_name: "Model A (High)", score: 0.1, cost_per_task_p50: 1.5, rank: 3 },
+      { model_name: "Model A (Max)", score: 0.2345, score_ci_lower: 0.2, cost_per_task_p50: 4.56789, rank: 1, output_tokens_per_task_p50: 1200.5 },
+    ],
+  });
+  const a = out.find((f) => f.key === "model-a");
+  assert.equal(a.arenaScore, 1500);
+  assert.equal(a.arenaCoding, 1521); // best effort setting per board
+  assert.equal(a.arenaMath, 1490);
+  assert.equal(a.arenaHardPrompts, 1480);
+  assert.equal(a.agent.score, 0.235);
+  assert.equal(a.agent.effort, "Max");
+  assert.equal(a.agent.costPerTask, 4.5679);
+  assert.equal(a.agent.outputTokensPerTask, 1201);
+  const b = out.find((f) => f.key === "model-b");
+  assert.equal(b.agent, null);
+  assert.equal(b.arenaCoding, null);
+});
+
 test("paretoPoints works across effort variants and respects the intelligence floor", () => {
   const fams = groupFamilies([
     aa("Cheap Junk", "cheap-junk", 5, 0.01),
@@ -172,6 +198,8 @@ test("fixture ETL writes only curated files and no raw catalog fields", async ()
       assert.ok(!(raw in m), `raw field ${raw} leaked`);
     }
   }
+  assert.ok(models.some((m) => m.agent && m.agent.score != null), "expected Agent Arena data");
+  assert.ok(models.some((m) => m.arenaCoding != null), "expected arena.ai coding ratings");
   const gap = JSON.parse(fs.readFileSync(path.join(outDir, "open-gap.json"), "utf8"));
   assert.ok(gap.series.length >= 3);
   assert.equal(meta.sources.arena.license, "CC BY 4.0");

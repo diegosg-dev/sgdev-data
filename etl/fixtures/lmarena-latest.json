@@ -9,7 +9,11 @@
     "vote_count": 4255,
     "rank": 1,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1567.4024653104748,
+      "hardPrompts": 1546.5417951759025
+    }
   },
   {
     "model_name": "Gemini 4 Argon (High)",
@@ -21,7 +25,12 @@
     "vote_count": 28856,
     "rank": 2,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1553.6294955823007,
+      "hardPrompts": 1545.4669010284074,
+      "math": 1537.229662485744
+    }
   },
   {
     "model_name": "Gemini 4 Neon (High)",
@@ -33,7 +42,12 @@
     "vote_count": 5611,
     "rank": 3,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1558.3365303201324,
+      "hardPrompts": 1541.101637026417,
+      "math": 1530.1972734819315
+    }
   },
   {
     "model_name": "Muse Wonder (Max)",
@@ -45,7 +59,12 @@
     "vote_count": 17102,
     "rank": 4,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1549.1542373682787,
+      "hardPrompts": 1531.2238183051431,
+      "math": 1503.5530291592213
+    }
   },
   {
     "model_name": "Claude Opus 5.5 (High)",
@@ -57,7 +76,12 @@
     "vote_count": 18959,
     "rank": 5,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1547.0810707459523,
+      "hardPrompts": 1530.4338656784405,
+      "math": 1518.4632638794728
+    }
   },
   {
     "model_name": "Claude Fable 5 (High)",
@@ -69,7 +93,12 @@
     "vote_count": 45277,
     "rank": 6,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1551.3378438905074,
+      "hardPrompts": 1529.517998641726,
+      "math": 1520.4289113051045
+    }
   },
   {
     "model_name": "Claude Opus 4.6 (High)",
@@ -81,7 +110,12 @@
     "vote_count": 84109,
     "rank": 7,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1547.4711207985904,
+      "hardPrompts": 1530.2824349667633,
+      "math": 1516.2246564654965
+    }
   },
   {
     "model_name": "Claude Fable 5.2 (Max)",
@@ -93,7 +127,12 @@
     "vote_count": 5842,
     "rank": 8,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1525.4078095603832,
+      "hardPrompts": 1516.0350264154383,
+      "math": 1508.9069201358075
+    }
   },
   {
     "model_name": "Claude Fable 5.1 (Max)",
@@ -105,7 +144,12 @@
     "vote_count": 22920,
     "rank": 9,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1534.1486770019533,
+      "hardPrompts": 1521.6993824230021,
+      "math": 1530.2496131399116
+    }
   },
   {
     "model_name": "Claude Opus 4.7 (High)",
@@ -117,7 +161,12 @@
     "vote_count": 64030,
     "rank": 10,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1551.1257042090426,
+      "hardPrompts": 1525.4697766901054,
+      "math": 1503.538144083649
+    }
   },
   {
     "model_name": "Gemini 3.8 Flash (High)",
@@ -129,7 +178,12 @@
     "vote_count": 76031,
     "rank": 11,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1529.8933554961282,
+      "hardPrompts": 1518.4227538372484,
+      "math": 1518.180388766787
+    }
   },
   {
     "model_name": "Muse Spark 1.3 (Max)",
@@ -141,7 +195,12 @@
     "vote_count": 31093,
     "rank": 12,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1534.654953937374,
+      "hardPrompts": 1517.732646062747,
+      "math": 1498.1458181743565
+    }
   },
   {
     "model_name": "Claude Opus 4.6",
@@ -153,7 +212,12 @@
     "vote_count": 88895,
     "rank": 13,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1546.8016681170445,
+      "hardPrompts": 1526.3362398813792,
+      "math": 1503.177515477057
+    }
   },
   {
     "model_name": "Claude Opus 4.7",
@@ -165,7 +229,12 @@
     "vote_count": 65114,
     "rank": 14,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1546.2677907369145,
+      "hardPrompts": 1519.0962801527635,
+      "math": 1490.6026282226453
+    }
   },
   {
     "model_name": "Muse Spark 1.2 (xHigh)",
@@ -177,7 +246,12 @@
     "vote_count": 18973,
     "rank": 15,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1540.753390412396,
+      "hardPrompts": 1513.780274825946,
+      "math": 1482.250032184189
+    }
   },
   {
     "model_name": "Muse Spark 1.1",
@@ -189,7 +263,12 @@
     "vote_count": 45294,
     "rank": 16,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1533.4839717675743,
+      "hardPrompts": 1511.1225930175683,
+      "math": 1493.43582417701
+    }
   },
   {
     "model_name": "Gemini 4 Hydrogen (High)",
@@ -201,7 +280,12 @@
     "vote_count": 4737,
     "rank": 17,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1514.11985341913,
+      "hardPrompts": 1511.6643637124205,
+      "math": 1506.7253849038557
+    }
   },
   {
     "model_name": "Gemini 3.7 Flash (High)",
@@ -213,7 +297,12 @@
     "vote_count": 33059,
     "rank": 18,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1520.7343124340255,
+      "hardPrompts": 1510.3354235040995,
+      "math": 1501.5820257191776
+    }
   },
   {
     "model_name": "Claude Opus 5 (High)",
@@ -225,7 +314,12 @@
     "vote_count": 73350,
     "rank": 19,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1532.1450155000673,
+      "hardPrompts": 1515.1335598276555,
+      "math": 1520.8337604641729
+    }
   },
   {
     "model_name": "Muse Spark",
@@ -237,7 +331,12 @@
     "vote_count": 13959,
     "rank": 20,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1528.915797294021,
+      "hardPrompts": 1506.1402718547213,
+      "math": 1468.0951952142814
+    }
   },
   {
     "model_name": "Claude Opus 5 (Max)",
@@ -249,7 +348,12 @@
     "vote_count": 35495,
     "rank": 21,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1528.3548726961005,
+      "hardPrompts": 1512.935699696121,
+      "math": 1514.876337858088
+    }
   },
   {
     "model_name": "Kimi K3 (Max)",
@@ -261,7 +365,12 @@
     "vote_count": 45111,
     "rank": 22,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1537.330572199458,
+      "hardPrompts": 1515.9803189914123,
+      "math": 1500.8698383395722
+    }
   },
   {
     "model_name": "Gemini 3.1 Pro Preview",
@@ -273,7 +382,12 @@
     "vote_count": 131773,
     "rank": 23,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1520.4046463211025,
+      "hardPrompts": 1507.3989467957983,
+      "math": 1487.7317311212332
+    }
   },
   {
     "model_name": "Gemini 3 Pro",
@@ -285,7 +399,12 @@
     "vote_count": 41794,
     "rank": 24,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1517.224581386463,
+      "hardPrompts": 1502.5916515095314,
+      "math": 1475.5975222948482
+    }
   },
   {
     "model_name": "GPT-5.6 Sol (xHigh)",
@@ -297,7 +416,12 @@
     "vote_count": 43730,
     "rank": 25,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1532.9563349711275,
+      "hardPrompts": 1510.950260287915,
+      "math": 1494.0347285189846
+    }
   },
   {
     "model_name": "Qwen3.8-Max",
@@ -309,7 +433,12 @@
     "vote_count": 41147,
     "rank": 26,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1523.8273456616007,
+      "hardPrompts": 1506.779093642099,
+      "math": 1501.669671060573
+    }
   },
   {
     "model_name": "Kimi K3.1 Pro (Max)",
@@ -321,7 +450,12 @@
     "vote_count": 7378,
     "rank": 27,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1534.8557829445963,
+      "hardPrompts": 1499.8509106027552,
+      "math": 1485.1152043510983
+    }
   },
   {
     "model_name": "Gemini 3.6 Flash (High)",
@@ -333,7 +467,12 @@
     "vote_count": 35239,
     "rank": 28,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1517.9684962568183,
+      "hardPrompts": 1500.864418384831,
+      "math": 1501.2265768949933
+    }
   },
   {
     "model_name": "GPT-6.1 Sol (Max)",
@@ -345,7 +484,12 @@
     "vote_count": 16525,
     "rank": 29,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1544.4133057406095,
+      "hardPrompts": 1506.49573998564,
+      "math": 1499.6648661899135
+    }
   },
   {
     "model_name": "Claude Opus 4.8 (High)",
@@ -357,6 +501,11 @@
     "vote_count": 62886,
     "rank": 30,
     "category": "overall",
-    "leaderboard_publish_date": "2026-11-22"
+    "leaderboard_publish_date": "2026-11-22",
+    "categories": {
+      "coding": 1533.4589065458185,
+      "hardPrompts": 1513.3291926706702,
+      "math": 1492.5696649891524
+    }
   }
 ]

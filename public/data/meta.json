@@ -1,7 +1,8 @@
 {
-  "lastUpdated": "2026-11-30T02:50:15.118Z",
+  "lastUpdated": "2026-11-30T03:05:31.425Z",
   "snapshotDate": "2026-11-30",
   "arenaPublishDate": "2026-11-22",
+  "agentPublishDate": "2026-11-22",
   "aaIntelligenceIndexVersion": 5,
   "counts": {
     "aaVariantsFetched": 769,
@@ -15,10 +16,10 @@
       "note": "Intelligence Index, cost to run the index, list prices, output speed"
     },
     "arena": {
-      "name": "LMArena leaderboard dataset",
+      "name": "arena.ai leaderboard dataset",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
       "license": "CC BY 4.0",
-      "note": "Text arena (style control) ratings and licences"
+      "note": "Text arena (style control) coding, math and hard-prompt ratings, Agent Arena score and cost per task, licences"
     },
     "openRouter": {
       "name": "OpenRouter",

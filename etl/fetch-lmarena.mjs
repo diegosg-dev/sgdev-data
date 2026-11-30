@@ -1,34 +1,82 @@
 import { parquetReadObjects } from "hyparquet";
 import { compressors } from "hyparquet-compressors";
 
-const BASE = "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/parquet/text_style_control";
-export const LMARENA_LATEST_URL = `${BASE}/latest/0.parquet`;
-export const LMARENA_FULL_URL = `${BASE}/full/0.parquet`;
+// arena.ai (formerly LMArena) leaderboard dataset, CC BY 4.0.
+const BASE = "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/parquet";
+export const ARENA_TEXT_LATEST_URL = `${BASE}/text_style_control/latest/0.parquet`;
+export const ARENA_TEXT_FULL_URL = `${BASE}/text_style_control/full/0.parquet`;
+export const ARENA_AGENT_LATEST_URL = `${BASE}/agent/latest/0.parquet`;
 
-const COLUMNS = ["model_name", "organization", "license", "rating", "vote_count", "category", "leaderboard_publish_date"];
+/** Text-arena categories shown on the site (key in dataset → our field name). */
+export const TEXT_CATEGORIES = { coding: "coding", math: "math", hard_prompts: "hardPrompts" };
 
-async function fetchOverallRows(url) {
+const TEXT_COLUMNS = ["model_name", "organization", "license", "rating", "vote_count", "category", "leaderboard_publish_date"];
+
+const num = (v) => (v != null && Number.isFinite(Number(v)) ? Number(v) : null);
+const str = (v) => (v ? String(v).trim() : null);
+
+async function readParquet(url, columns) {
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`LMArena parquet fetch failed (${url}): HTTP ${res.status}`);
-  const rows = await parquetReadObjects({ file: await res.arrayBuffer(), compressors, columns: COLUMNS });
+  if (!res.ok) throw new Error(`arena.ai parquet fetch failed (${url}): HTTP ${res.status}`);
+  return parquetReadObjects({ file: await res.arrayBuffer(), compressors, columns });
+}
+
+function textRow(r) {
+  return {
+    model_name: String(r.model_name).trim(),
+    organization: str(r.organization),
+    license: str(r.license),
+    rating: Number(r.rating),
+    vote_count: num(r.vote_count),
+    leaderboard_publish_date: r.leaderboard_publish_date ? String(r.leaderboard_publish_date).slice(0, 10) : null,
+  };
+}
+
+const validText = (r) => r.model_name && Number.isFinite(Number(r.rating));
+
+/**
+ * Latest text (style control) board: one row per model for `overall`, with the
+ * selected category ratings attached as `categories: { coding, math, hardPrompts }`.
+ */
+export async function fetchLmArenaLatest() {
+  const rows = (await readParquet(ARENA_TEXT_LATEST_URL, TEXT_COLUMNS)).filter(validText);
+  const cats = new Map();
+  for (const r of rows) {
+    const field = TEXT_CATEGORIES[r.category];
+    if (!field) continue;
+    const name = String(r.model_name).trim();
+    if (!cats.has(name)) cats.set(name, {});
+    cats.get(name)[field] = Number(r.rating);
+  }
   return rows
-    .filter((r) => r.category === "overall" && r.model_name && Number.isFinite(Number(r.rating)))
+    .filter((r) => r.category === "overall")
+    .map((r) => ({ ...textRow(r), categories: cats.get(String(r.model_name).trim()) ?? {} }))
+    .sort((a, b) => b.rating - a.rating);
+}
+
+/** Every published text (style control) overall board — for the open-vs-closed history. */
+export async function fetchLmArenaHistory() {
+  return (await readParquet(ARENA_TEXT_FULL_URL, TEXT_COLUMNS))
+    .filter((r) => r.category === "overall" && validText(r))
+    .map(textRow);
+}
+
+/** Latest Agent Arena board: aggregate score from real agent sessions + measured cost per task. */
+export async function fetchArenaAgentLatest() {
+  const rows = await readParquet(ARENA_AGENT_LATEST_URL);
+  return rows
+    .filter((r) => r.model_name && num(r.score) != null)
     .map((r) => ({
       model_name: String(r.model_name).trim(),
-      organization: r.organization ? String(r.organization).trim() : null,
-      license: r.license ? String(r.license).trim() : null,
-      rating: Number(r.rating),
-      vote_count: r.vote_count != null ? Number(r.vote_count) : null,
+      license: str(r.license),
+      score: num(r.score),
+      score_ci_lower: num(r.score_ci_lower),
+      score_ci_upper: num(r.score_ci_upper),
+      session_count: num(r.session_count),
+      rank: num(r.rank),
+      cost_per_task_p50: num(r.cost_per_task_p50),
+      output_tokens_per_task_p50: num(r.output_tokens_per_task_p50),
       leaderboard_publish_date: r.leaderboard_publish_date ? String(r.leaderboard_publish_date).slice(0, 10) : null,
-    }));
-}
-
-/** Latest LMArena text (style control) overall leaderboard. */
-export async function fetchLmArenaLatest() {
-  return (await fetchOverallRows(LMARENA_LATEST_URL)).sort((a, b) => b.rating - a.rating);
-}
-
-/** Every published LMArena text (style control) overall leaderboard. */
-export async function fetchLmArenaHistory() {
-  return fetchOverallRows(LMARENA_FULL_URL);
+    }))
+    .sort((a, b) => b.score - a.score);
 }

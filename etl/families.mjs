@@ -97,17 +97,47 @@ export function groupFamilies(aaModels) {
   return families.sort((a, b) => b.intelligence - a.intelligence);
 }
 
-/**
- * Attach open-weights status and an LMArena score to each family.
- * Open weights: manual override > LMArena licence > OpenRouter Hugging Face id. Otherwise null (unknown).
- */
-export function enrichFamilies(families, { arenaLatest = [], openRouterModels = [], openOverrides = {} } = {}) {
-  const arenaByKey = new Map();
+/** Keep, per family key, the row with the highest `score(row)`. */
+function bestByFamily(rows, score) {
+  const out = new Map();
+  for (const r of rows) {
+    const s = score(r);
+    if (s == null || !Number.isFinite(s)) continue;
+    const k = familyKey(r.model_name);
+    const prev = out.get(k);
+    if (!prev || s > score(prev)) out.set(k, r);
+  }
+  return out;
+}
+
+/** Best arena.ai text-category rating per family, e.g. { coding: 1510, math: 1480, hardPrompts: 1495 }. */
+function categoryBest(arenaLatest) {
+  const out = new Map();
   for (const r of arenaLatest) {
     const k = familyKey(r.model_name);
-    const prev = arenaByKey.get(k);
-    if (!prev || r.rating > prev.rating) arenaByKey.set(k, r);
+    if (!out.has(k)) out.set(k, {});
+    const slot = out.get(k);
+    for (const [cat, v] of Object.entries(r.categories ?? {})) {
+      if (Number.isFinite(v) && (slot[cat] == null || v > slot[cat])) slot[cat] = v;
+    }
   }
+  return out;
+}
+
+const round3 = (n) => (n == null ? null : Math.round(n * 1000) / 1000);
+
+/**
+ * Attach open-weights status and arena.ai scores to each family.
+ * Each arena number is the family's best effort setting on that board.
+ * Open weights: manual override > arena.ai licence > OpenRouter Hugging Face id. Otherwise null (unknown).
+ */
+export function enrichFamilies(
+  families,
+  { arenaLatest = [], arenaAgent = [], openRouterModels = [], openOverrides = {} } = {},
+) {
+  const arenaByKey = bestByFamily(arenaLatest, (r) => r.rating);
+  const catsByKey = categoryBest(arenaLatest);
+  const agentByKey = bestByFamily(arenaAgent, (r) => r.score);
   const orByKey = new Map();
   for (const m of openRouterModels) {
     const k = familyKey(m.id);
@@ -121,10 +151,28 @@ export function enrichFamilies(families, { arenaLatest = [], openRouterModels = 
     if (typeof openOverrides[f.key] === "boolean") openWeights = openOverrides[f.key];
     else if (arena?.license) openWeights = isOpenWeights({ license: arena.license });
     else if (or) openWeights = Boolean(or.hugging_face_id);
+    const cats = catsByKey.get(f.key) ?? {};
+    const agent = agentByKey.get(f.key) || null;
+    const rounded = (v) => (v == null ? null : Math.round(v));
     return {
       ...f,
       openWeights,
       arenaScore: arena ? Math.round(arena.rating) : null,
+      arenaCoding: rounded(cats.coding),
+      arenaMath: rounded(cats.math),
+      arenaHardPrompts: rounded(cats.hardPrompts),
+      agent: agent
+        ? {
+            score: round3(agent.score),
+            ciLower: round3(agent.score_ci_lower),
+            ciUpper: round3(agent.score_ci_upper),
+            rank: agent.rank,
+            sessions: agent.session_count,
+            effort: splitVariantName(agent.model_name).effort,
+            costPerTask: agent.cost_per_task_p50 != null ? Math.round(agent.cost_per_task_p50 * 1e4) / 1e4 : null,
+            outputTokensPerTask: rounded(agent.output_tokens_per_task_p50),
+          }
+        : null,
       openRouterId: or ? or.id.replace(/:.*$/, "") : null,
     };
   });

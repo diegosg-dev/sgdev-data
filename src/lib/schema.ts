@@ -11,6 +11,7 @@ export interface SiteMeta {
   lastUpdated: string;
   snapshotDate: string;
   arenaPublishDate: string | null;
+  agentPublishDate: string | null;
   aaIntelligenceIndexVersion: number | null;
   counts: { aaVariantsFetched: number; familiesScored: number; shown: number };
   sources: { intelligence: Source; arena: Source; openRouter: Source };
@@ -21,6 +22,19 @@ export interface Variant {
   intelligence: number;
   costPerTask: number;
   onFrontier: boolean;
+}
+
+export interface AgentArena {
+  /** Aggregate score from real agent sessions (relative; can be negative) */
+  score: number;
+  ciLower: number | null;
+  ciUpper: number | null;
+  rank: number | null;
+  sessions: number | null;
+  effort: string | null;
+  /** Median USD per agent task in real sessions */
+  costPerTask: number | null;
+  outputTokensPerTask: number | null;
 }
 
 export interface Model {
@@ -34,8 +48,14 @@ export interface Model {
   effort: string | null;
   /** Artificial Analysis Intelligence Index */
   intelligence: number;
-  /** LMArena text (style control) rating */
+  /** arena.ai text (style control) overall rating */
   arenaScore: number | null;
+  /** arena.ai text (style control) category ratings, best effort setting */
+  arenaCoding: number | null;
+  arenaMath: number | null;
+  arenaHardPrompts: number | null;
+  /** arena.ai Agent Arena, best-scoring effort setting */
+  agent: AgentArena | null;
   /** USD to run one Intelligence Index task at that effort */
   costPerTask: number;
   /** USD per 1M tokens */

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchArtificialAnalysisModels } from "./fetch-aa.mjs";
-import { fetchLmArenaHistory, fetchLmArenaLatest } from "./fetch-lmarena.mjs";
+import { fetchArenaAgentLatest, fetchLmArenaHistory, fetchLmArenaLatest } from "./fetch-lmarena.mjs";
 import { fetchOpenRouterModels } from "./fetch-openrouter.mjs";
 import { enrichFamilies, groupFamilies, selectShowcase } from "./families.mjs";
 import { buildOpenGap, summarizeOpenGap } from "./open-gap.mjs";
@@ -19,10 +19,10 @@ export const SOURCES = {
     note: "Intelligence Index, cost to run the index, list prices, output speed",
   },
   arena: {
-    name: "LMArena leaderboard dataset",
+    name: "arena.ai leaderboard dataset",
     url: "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
     license: "CC BY 4.0",
-    note: "Text arena (style control) ratings and licences",
+    note: "Text arena (style control) coding, math and hard-prompt ratings, Agent Arena score and cost per task, licences",
   },
   openRouter: {
     name: "OpenRouter",
@@ -51,6 +51,10 @@ function publicModel(f) {
     effort: f.effort,
     intelligence: round(f.intelligence, 1),
     arenaScore: f.arenaScore,
+    arenaCoding: f.arenaCoding,
+    arenaMath: f.arenaMath,
+    arenaHardPrompts: f.arenaHardPrompts,
+    agent: f.agent,
     costPerTask: round(f.costPerTask, 4),
     inputPrice: round(f.inputPrice, 4),
     outputPrice: round(f.outputPrice, 4),
@@ -76,30 +80,33 @@ export async function runEtl(options = {}) {
     ...options,
   };
 
-  let aaModels, aaVersion, arenaLatest, arenaHistory, openRouterModels;
+  let aaModels, aaVersion, arenaLatest, arenaHistory, arenaAgent, openRouterModels;
   if (opts.fixture) {
     aaModels = readJson(path.join(FIXTURES, "aa-models.json"), []);
     aaVersion = 5;
     arenaLatest = readJson(path.join(FIXTURES, "lmarena-latest.json"), []);
     arenaHistory = readJson(path.join(FIXTURES, "lmarena-history.json"), []);
+    arenaAgent = readJson(path.join(FIXTURES, "arena-agent.json"), []);
     openRouterModels = readJson(path.join(FIXTURES, "openrouter-models.json"), []);
   } else {
-    console.log("Fetching Artificial Analysis, LMArena (latest + history) and OpenRouter…");
-    const [aa, latest, history, or] = await Promise.all([
+    console.log("Fetching Artificial Analysis, arena.ai (text latest + history, agent) and OpenRouter…");
+    const [aa, latest, history, agent, or] = await Promise.all([
       fetchArtificialAnalysisModels({ apiKey: opts.aaApiKey }),
       fetchLmArenaLatest(),
       fetchLmArenaHistory(),
+      fetchArenaAgentLatest(),
       fetchOpenRouterModels(),
     ]);
     if (aa.skipped) throw new Error("AA_API_KEY is required: Artificial Analysis is the primary data source.");
     ({ models: aaModels, intelligenceIndexVersion: aaVersion } = aa);
     arenaLatest = latest;
     arenaHistory = history;
+    arenaAgent = agent;
     openRouterModels = or;
   }
 
   const openOverrides = readJson(opts.openOverridesPath, { overrides: {} }).overrides ?? {};
-  const families = enrichFamilies(groupFamilies(aaModels), { arenaLatest, openRouterModels, openOverrides });
+  const families = enrichFamilies(groupFamilies(aaModels), { arenaLatest, arenaAgent, openRouterModels, openOverrides });
   const showcase = selectShowcase(families).map(publicModel);
   if (showcase.length === 0) throw new Error("No models with both an Intelligence Index and a cost per task.");
 
@@ -110,6 +117,7 @@ export async function runEtl(options = {}) {
     lastUpdated: new Date().toISOString(),
     snapshotDate: opts.snapshotDate,
     arenaPublishDate: arenaLatest[0]?.leaderboard_publish_date ?? series.at(-1)?.date ?? null,
+    agentPublishDate: arenaAgent[0]?.leaderboard_publish_date ?? null,
     aaIntelligenceIndexVersion: aaVersion ?? null,
     counts: {
       aaVariantsFetched: aaModels.length,
