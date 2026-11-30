@@ -23,11 +23,7 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# ETL artefacts (regenerated)
-data/sgdev.sqlite
-data/sgdev.sqlite-*
-data/unmatched-models.jsonl
-data/unmatched-report.json
+# ETL artefacts
 data/logs/
 
 # Optional local snapshot dumps

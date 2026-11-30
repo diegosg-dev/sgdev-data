@@ -1,47 +1,155 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import FrontierDashboard from "../components/FrontierDashboard";
-import { loadFrontier, loadMeta, loadPricesHistory } from "../lib/data";
+import { bestValue, fmtDate, loadMeta, loadModels, loadOpenGap, usd } from "../lib/data";
 
 const meta = loadMeta();
-const frontierData = loadFrontier();
-const pricesHistory = loadPricesHistory();
+const { models } = loadModels();
+const { summary: gap } = loadOpenGap();
+
+const top = models[0];
+const value = bestValue(models, 0.9);
+const lagMonths = gap?.lagDays != null ? Math.round(gap.lagDays / 30.44) : null;
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const effortLabel = (e: string | null) => (e ? ` (${e})` : "");
+const weights = (o: boolean | null) => (o === true ? "Open" : o === false ? "Closed" : "—");
 ---
 
 <BaseLayout
-  title="SGDev LLM Data"
-  description="Price vs quality frontier for LLMs — find the good-enough model for your budget."
-  lastUpdated={meta.lastUpdated}
+  title="SGDev LLM Data — what LLM intelligence costs"
+  description="The models that matter, what they score, and what a task actually costs to run. Artificial Analysis + LMArena data, refreshed weekly."
+  meta={meta}
 >
-  <div class="grid gap-10">
-    <header class="grid gap-4 md:grid-cols-12 md:items-end">
-      <div class="md:col-span-8 space-y-3">
-        <p class="font-mono m-0 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
-          Terminal Editorial · LLM market scan
-        </p>
-        <h1 class="m-0 text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
-          Price vs quality.<br />
-          <span class="text-[var(--signal)]">Find the frontier.</span>
-        </h1>
-        <p class="m-0 max-w-xl text-[var(--muted)] leading-relaxed">
-          Weekly snapshots of OpenRouter prices joined to LMArena style-control
-          scores and Artificial Analysis speed &amp; intelligence benchmarks.
-        </p>
-      </div>
-      <div class="md:col-span-4 md:text-right space-y-1">
-        <p class="font-mono m-0 text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
-          Latest snapshot
-        </p>
-        <p class="font-mono m-0 text-sm text-[var(--signal)]">
-          {meta.snapshotDate} · {meta.matchedCount} matched models
-        </p>
-      </div>
+  <div class="grid gap-12">
+    <header class="space-y-4">
+      <p class="font-mono m-0 text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
+        {meta.counts.shown} models · snapshot {fmtDate(meta.snapshotDate)}
+      </p>
+      <h1 class="m-0 max-w-3xl text-[clamp(2rem,4.5vw,3.25rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+        What LLM intelligence <span class="text-[var(--signal)]">actually costs.</span>
+      </h1>
+      <p class="m-0 max-w-2xl leading-relaxed text-[var(--muted)]">
+        Cost here is what Artificial Analysis paid to run one task of its Intelligence Index, so reasoning
+        tokens are counted, not just the list price per token. Only the top models, the best open-weights
+        models, and anything on the price/performance frontier are listed.
+      </p>
     </header>
 
-    <FrontierDashboard
-      client:load
-      frontierData={frontierData}
-      pricesHistory={pricesHistory}
-    />
+    <section aria-label="Headline numbers" class="grid gap-px border border-[var(--grid)] bg-[var(--grid)] md:grid-cols-3">
+      <div class="space-y-2 bg-[var(--surface)] p-5">
+        <p class="font-mono m-0 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">Smartest model</p>
+        <p class="chart-key-number m-0">{top.intelligence}</p>
+        <p class="m-0 text-sm text-[var(--text)]">{top.name}{effortLabel(top.effort)}</p>
+        <p class="m-0 text-sm text-[var(--muted)]">{usd(top.costPerTask)} per task</p>
+      </div>
+      {
+        value && (
+          <div class="space-y-2 bg-[var(--surface)] p-5">
+            <p class="font-mono m-0 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
+              Best value at 90% of the top
+            </p>
+            <p class="chart-key-number m-0">{usd(value.variant.costPerTask)}</p>
+            <p class="m-0 text-sm text-[var(--text)]">
+              {value.model.name}{effortLabel(value.variant.effort)} · {value.variant.intelligence}
+            </p>
+            <p class="m-0 text-sm text-[var(--muted)]">
+              {pct(value.shareOfTop)} of the score for {pct(value.shareOfCost)} of the cost
+            </p>
+          </div>
+        )
+      }
+      {
+        gap && (
+          <div class="space-y-2 bg-[var(--surface)] p-5">
+            <p class="font-mono m-0 text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">
+              Open weights are behind by
+            </p>
+            <p class="chart-key-number m-0">{lagMonths != null ? `~${lagMonths} mo` : `${gap.gap} pts`}</p>
+            <p class="m-0 text-sm text-[var(--text)]">
+              Closed models hit today's best open score on {fmtDate(gap.lagSince)}
+            </p>
+            <p class="m-0 text-sm text-[var(--muted)]">
+              LMArena gap {gap.gap} pts, down from {gap.gapYearAgo} a year ago
+            </p>
+          </div>
+        )
+      }
+    </section>
+
+    <section aria-labelledby="table-title" class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <h2 id="table-title" class="m-0 text-xl font-semibold tracking-[-0.01em]">The models that matter</h2>
+        <p class="font-mono m-0 text-[11px] text-[var(--muted)]">
+          <span class="text-[var(--signal)]">●</span> on the cost frontier: nothing is both smarter and cheaper
+        </p>
+      </div>
+      <div class="chart-panel overflow-x-auto">
+        <table class="w-full min-w-[820px] border-collapse text-sm">
+          <thead>
+            <tr class="font-mono text-left text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
+              <th class="px-4 py-3 font-medium">Model</th>
+              <th class="px-3 py-3 font-medium">Weights</th>
+              <th class="px-3 py-3 font-medium">Intelligence</th>
+              <th class="px-3 py-3 text-right font-medium">Cost / task</th>
+              <th class="px-3 py-3 text-right font-medium">$ / 1M in · out</th>
+              <th class="px-3 py-3 text-right font-medium">Arena</th>
+              <th class="px-3 py-3 text-right font-medium">Tok / s</th>
+              <th class="px-4 py-3 text-right font-medium">Released</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              models.map((m) => (
+                <tr class="border-t border-[var(--grid)]">
+                  <td class="px-4 py-2.5">
+                    <div class="flex items-baseline gap-2">
+                      <span class="inline-block w-3 text-[var(--signal)]">
+                        {m.onFrontier && <span title="On the cost frontier" aria-label="On the cost frontier">●</span>}
+                      </span>
+                      <span>
+                        <span class="font-medium text-[var(--text)]">{m.name}</span>
+                        <span class="text-[var(--muted)]"> · {m.creator}</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td
+                    class:list={[
+                      "font-mono px-3 py-2.5 text-xs",
+                      m.openWeights ? "text-[var(--electric)]" : "text-[var(--muted)]",
+                    ]}
+                  >
+                    {weights(m.openWeights)}
+                  </td>
+                  <td class="px-3 py-2.5">
+                    <div class="flex items-center gap-3">
+                      <span class="font-mono w-9 tabular text-[var(--text)]">{m.intelligence}</span>
+                      <span class="hidden h-1.5 w-24 bg-[var(--grid)] sm:block" aria-hidden="true">
+                        <span
+                          class="block h-full bg-[var(--signal)]"
+                          style={`width:${(m.intelligence / top.intelligence) * 100}%`}
+                        />
+                      </span>
+                      {m.effort && <span class="font-mono text-[10px] text-[var(--muted)]">{m.effort}</span>}
+                    </div>
+                  </td>
+                  <td class="font-mono px-3 py-2.5 text-right tabular text-[var(--text)]">{usd(m.costPerTask)}</td>
+                  <td class="font-mono px-3 py-2.5 text-right tabular text-[var(--muted)]">
+                    {usd(m.inputPrice)} · {usd(m.outputPrice)}
+                  </td>
+                  <td class="font-mono px-3 py-2.5 text-right tabular text-[var(--muted)]">{m.arenaScore ?? "—"}</td>
+                  <td class="font-mono px-3 py-2.5 text-right tabular text-[var(--muted)]">{m.tokensPerSecond ?? "—"}</td>
+                  <td class="font-mono px-4 py-2.5 text-right text-xs text-[var(--muted)]">{fmtDate(m.releaseDate)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="source-line m-0">
+        Source: <a href={meta.sources.intelligence.url} rel="noopener noreferrer" target="_blank">Artificial Analysis</a>
+        Intelligence Index v{meta.aaIntelligenceIndexVersion}, cost to run the index, list prices, median output speed ·
+        Arena: <a href={meta.sources.arena.url} rel="noopener noreferrer" target="_blank">LMArena</a> (CC BY 4.0) ·
+        Open-weights status: LMArena licence / OpenRouter. Scores and costs are for the best-scoring effort setting shown.
+      </p>
+    </section>
   </div>
 </BaseLayout>

@@ -1,0 +1,4 @@
+{
+  "_comment": "Manual open-weights classification by family key, only when LMArena and OpenRouter both lack it. true = open weights, false = closed.",
+  "overrides": {}
+}

@@ -7,7 +7,7 @@ services:
       - "8080:8080"
     restart: unless-stopped
 
-  # Weekly ETL: fetch OpenRouter + LMArena + Artificial Analysis, write SQLite + JSON.
+  # Weekly ETL: fetch Artificial Analysis + LMArena + OpenRouter, write public/data JSON + data/snapshots.
   etl:
     build:
       context: .

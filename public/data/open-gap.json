@@ -1,0 +1,1612 @@
+{
+  "summary": {
+    "date": "2026-11-22",
+    "gap": 39,
+    "gapYearAgo": 65,
+    "yearAgoDate": "2025-11-20",
+    "lagDays": 371,
+    "lagSince": "2025-11-16"
+  },
+  "series": [
+    {
+      "date": "2024-08-28",
+      "closedScore": 1289,
+      "closedModel": "chatgpt-4o-latest",
+      "openScore": 1250,
+      "openModel": "llama-3.1-405b-instruct",
+      "gap": 39
+    },
+    {
+      "date": "2024-09-04",
+      "closedScore": 1289,
+      "closedModel": "chatgpt-4o-latest",
+      "openScore": 1250,
+      "openModel": "llama-3.1-405b-instruct",
+      "gap": 39
+    },
+    {
+      "date": "2024-09-15",
+      "closedScore": 1262,
+      "closedModel": "gpt-4o-2024-05-13",
+      "openScore": 1251,
+      "openModel": "llama-3.1-405b-instruct-bf16",
+      "gap": 11
+    },
+    {
+      "date": "2024-09-17",
+      "closedScore": 1326,
+      "closedModel": "o1-preview",
+      "openScore": 1250,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 76
+    },
+    {
+      "date": "2024-09-27",
+      "closedScore": 1309,
+      "closedModel": "o1-preview",
+      "openScore": 1254,
+      "openModel": "llama-3.1-405b-instruct-bf16",
+      "gap": 55
+    },
+    {
+      "date": "2024-10-07",
+      "closedScore": 1300,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-bf16",
+      "gap": 48
+    },
+    {
+      "date": "2024-10-15",
+      "closedScore": 1300,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 49
+    },
+    {
+      "date": "2024-10-23",
+      "closedScore": 1303,
+      "closedModel": "o1-preview",
+      "openScore": 1251,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 51
+    },
+    {
+      "date": "2024-10-28",
+      "closedScore": 1302,
+      "closedModel": "o1-preview",
+      "openScore": 1251,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 50
+    },
+    {
+      "date": "2024-11-04",
+      "closedScore": 1300,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 48
+    },
+    {
+      "date": "2024-11-12",
+      "closedScore": 1300,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 48
+    },
+    {
+      "date": "2024-11-13",
+      "closedScore": 1300,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 47
+    },
+    {
+      "date": "2024-11-20",
+      "closedScore": 1301,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 48
+    },
+    {
+      "date": "2024-11-21",
+      "closedScore": 1300,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 48
+    },
+    {
+      "date": "2024-11-22",
+      "closedScore": 1301,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 48
+    },
+    {
+      "date": "2024-12-01",
+      "closedScore": 1301,
+      "closedModel": "o1-preview",
+      "openScore": 1253,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 49
+    },
+    {
+      "date": "2024-12-05",
+      "closedScore": 1302,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 50
+    },
+    {
+      "date": "2024-12-10",
+      "closedScore": 1302,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 49
+    },
+    {
+      "date": "2024-12-15",
+      "closedScore": 1302,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 49
+    },
+    {
+      "date": "2024-12-18",
+      "closedScore": 1302,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 50
+    },
+    {
+      "date": "2024-12-22",
+      "closedScore": 1303,
+      "closedModel": "o1-preview",
+      "openScore": 1252,
+      "openModel": "llama-3.1-405b-instruct-fp8",
+      "gap": 50
+    },
+    {
+      "date": "2024-12-30",
+      "closedScore": 1328,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1274,
+      "openModel": "deepseek-v3",
+      "gap": 54
+    },
+    {
+      "date": "2025-01-05",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1278,
+      "openModel": "deepseek-v3",
+      "gap": 45
+    },
+    {
+      "date": "2025-01-15",
+      "closedScore": 1322,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1279,
+      "openModel": "deepseek-v3",
+      "gap": 43
+    },
+    {
+      "date": "2025-01-19",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1279,
+      "openModel": "deepseek-v3",
+      "gap": 44
+    },
+    {
+      "date": "2025-01-21",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1279,
+      "openModel": "deepseek-v3",
+      "gap": 44
+    },
+    {
+      "date": "2025-01-22",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1279,
+      "openModel": "deepseek-v3",
+      "gap": 44
+    },
+    {
+      "date": "2025-01-24",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1316,
+      "openModel": "deepseek-r1",
+      "gap": 7
+    },
+    {
+      "date": "2025-01-28",
+      "closedScore": 1322,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1316,
+      "openModel": "deepseek-r1",
+      "gap": 6
+    },
+    {
+      "date": "2025-02-03",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1319,
+      "openModel": "deepseek-r1",
+      "gap": 4
+    },
+    {
+      "date": "2025-02-05",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1320,
+      "openModel": "deepseek-r1",
+      "gap": 3
+    },
+    {
+      "date": "2025-02-06",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1320,
+      "openModel": "deepseek-r1",
+      "gap": 3
+    },
+    {
+      "date": "2025-02-09",
+      "closedScore": 1322,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1319,
+      "openModel": "deepseek-r1",
+      "gap": 3
+    },
+    {
+      "date": "2025-02-11",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1320,
+      "openModel": "deepseek-r1",
+      "gap": 3
+    },
+    {
+      "date": "2025-02-14",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1320,
+      "openModel": "deepseek-r1",
+      "gap": 3
+    },
+    {
+      "date": "2025-02-17",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1320,
+      "openModel": "deepseek-r1",
+      "gap": 3
+    },
+    {
+      "date": "2025-02-21",
+      "closedScore": 1322,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1320,
+      "openModel": "deepseek-r1",
+      "gap": 3
+    },
+    {
+      "date": "2025-02-27",
+      "closedScore": 1323,
+      "closedModel": "o1-2024-12-17",
+      "openScore": 1320,
+      "openModel": "deepseek-r1",
+      "gap": 3
+    },
+    {
+      "date": "2025-03-03",
+      "closedScore": 1370,
+      "closedModel": "gpt-4.5-preview-2025-02-27",
+      "openScore": 1320,
+      "openModel": "deepseek-r1",
+      "gap": 49
+    },
+    {
+      "date": "2025-03-11",
+      "closedScore": 1362,
+      "closedModel": "gpt-4.5-preview-2025-02-27",
+      "openScore": 1318,
+      "openModel": "deepseek-r1",
+      "gap": 44
+    },
+    {
+      "date": "2025-03-15",
+      "closedScore": 1358,
+      "closedModel": "gpt-4.5-preview-2025-02-27",
+      "openScore": 1317,
+      "openModel": "deepseek-r1",
+      "gap": 42
+    },
+    {
+      "date": "2025-03-17",
+      "closedScore": 1358,
+      "closedModel": "gpt-4.5-preview-2025-02-27",
+      "openScore": 1317,
+      "openModel": "deepseek-r1",
+      "gap": 41
+    },
+    {
+      "date": "2025-03-20",
+      "closedScore": 1357,
+      "closedModel": "gpt-4.5-preview-2025-02-27",
+      "openScore": 1317,
+      "openModel": "deepseek-r1",
+      "gap": 40
+    },
+    {
+      "date": "2025-03-25",
+      "closedScore": 1356,
+      "closedModel": "gpt-4.5-preview-2025-02-27",
+      "openScore": 1316,
+      "openModel": "deepseek-r1",
+      "gap": 40
+    },
+    {
+      "date": "2025-03-26",
+      "closedScore": 1359,
+      "closedModel": "chatgpt-4o-latest-20250326",
+      "openScore": 1316,
+      "openModel": "deepseek-r1",
+      "gap": 42
+    },
+    {
+      "date": "2025-03-30",
+      "closedScore": 1359,
+      "closedModel": "chatgpt-4o-latest-20250326",
+      "openScore": 1319,
+      "openModel": "deepseek-v3-0324",
+      "gap": 40
+    },
+    {
+      "date": "2025-04-05",
+      "closedScore": 1362,
+      "closedModel": "chatgpt-4o-latest-20250326",
+      "openScore": 1319,
+      "openModel": "deepseek-v3-0324",
+      "gap": 43
+    },
+    {
+      "date": "2025-04-08",
+      "closedScore": 1362,
+      "closedModel": "chatgpt-4o-latest-20250326",
+      "openScore": 1319,
+      "openModel": "deepseek-v3-0324",
+      "gap": 43
+    },
+    {
+      "date": "2025-04-09",
+      "closedScore": 1360,
+      "closedModel": "chatgpt-4o-latest-20250326",
+      "openScore": 1321,
+      "openModel": "deepseek-v3-0324",
+      "gap": 39
+    },
+    {
+      "date": "2025-04-16",
+      "closedScore": 1360,
+      "closedModel": "chatgpt-4o-latest-20250326",
+      "openScore": 1322,
+      "openModel": "deepseek-v3-0324",
+      "gap": 38
+    },
+    {
+      "date": "2025-04-23",
+      "closedScore": 1380,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1323,
+      "openModel": "deepseek-v3-0324",
+      "gap": 57
+    },
+    {
+      "date": "2025-05-05",
+      "closedScore": 1373,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1322,
+      "openModel": "deepseek-v3-0324",
+      "gap": 51
+    },
+    {
+      "date": "2025-05-06",
+      "closedScore": 1373,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1323,
+      "openModel": "deepseek-v3-0324",
+      "gap": 50
+    },
+    {
+      "date": "2025-05-11",
+      "closedScore": 1375,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1323,
+      "openModel": "deepseek-v3-0324",
+      "gap": 52
+    },
+    {
+      "date": "2025-05-19",
+      "closedScore": 1434,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1382,
+      "openModel": "deepseek-v3-0324",
+      "gap": 52
+    },
+    {
+      "date": "2025-05-20",
+      "closedScore": 1434,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1382,
+      "openModel": "deepseek-v3-0324",
+      "gap": 52
+    },
+    {
+      "date": "2025-05-22",
+      "closedScore": 1435,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1382,
+      "openModel": "deepseek-v3-0324",
+      "gap": 53
+    },
+    {
+      "date": "2025-06-01",
+      "closedScore": 1442,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1386,
+      "openModel": "deepseek-v3-0324",
+      "gap": 56
+    },
+    {
+      "date": "2025-06-03",
+      "closedScore": 1441,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1386,
+      "openModel": "deepseek-v3-0324",
+      "gap": 56
+    },
+    {
+      "date": "2025-06-05",
+      "closedScore": 1443,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1388,
+      "openModel": "deepseek-v3-0324",
+      "gap": 54
+    },
+    {
+      "date": "2025-06-11",
+      "closedScore": 1447,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1394,
+      "openModel": "deepseek-v3-0324",
+      "gap": 54
+    },
+    {
+      "date": "2025-06-17",
+      "closedScore": 1449,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1410,
+      "openModel": "deepseek-r1-0528",
+      "gap": 39
+    },
+    {
+      "date": "2025-06-18",
+      "closedScore": 1449,
+      "closedModel": "o3-2025-04-16",
+      "openScore": 1411,
+      "openModel": "deepseek-r1-0528",
+      "gap": 38
+    },
+    {
+      "date": "2025-06-24",
+      "closedScore": 1467,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1413,
+      "openModel": "deepseek-r1-0528",
+      "gap": 54
+    },
+    {
+      "date": "2025-07-01",
+      "closedScore": 1463,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1413,
+      "openModel": "deepseek-r1-0528",
+      "gap": 51
+    },
+    {
+      "date": "2025-07-07",
+      "closedScore": 1465,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1414,
+      "openModel": "deepseek-r1-0528",
+      "gap": 51
+    },
+    {
+      "date": "2025-07-15",
+      "closedScore": 1462,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1414,
+      "openModel": "deepseek-r1-0528",
+      "gap": 47
+    },
+    {
+      "date": "2025-07-17",
+      "closedScore": 1462,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1420,
+      "openModel": "kimi-k2-0711-preview",
+      "gap": 42
+    },
+    {
+      "date": "2025-07-25",
+      "closedScore": 1460,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1418,
+      "openModel": "kimi-k2-0711-preview",
+      "gap": 42
+    },
+    {
+      "date": "2025-07-28",
+      "closedScore": 1463,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1420,
+      "openModel": "kimi-k2-0711-preview",
+      "gap": 43
+    },
+    {
+      "date": "2025-08-01",
+      "closedScore": 1458,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1433,
+      "openModel": "qwen3-235b-a22b-instruct-2507",
+      "gap": 26
+    },
+    {
+      "date": "2025-08-04",
+      "closedScore": 1459,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1429,
+      "openModel": "qwen3-235b-a22b-instruct-2507",
+      "gap": 29
+    },
+    {
+      "date": "2025-08-07",
+      "closedScore": 1481,
+      "closedModel": "gpt-5-high",
+      "openScore": 1428,
+      "openModel": "qwen3-235b-a22b-instruct-2507",
+      "gap": 53
+    },
+    {
+      "date": "2025-08-14",
+      "closedScore": 1463,
+      "closedModel": "gpt-5-high",
+      "openScore": 1426,
+      "openModel": "qwen3-235b-a22b-instruct-2507",
+      "gap": 37
+    },
+    {
+      "date": "2025-08-18",
+      "closedScore": 1461,
+      "closedModel": "gpt-5-high",
+      "openScore": 1423,
+      "openModel": "qwen3-235b-a22b-instruct-2507",
+      "gap": 38
+    },
+    {
+      "date": "2025-08-21",
+      "closedScore": 1457,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1422,
+      "openModel": "qwen3-235b-a22b-instruct-2507",
+      "gap": 35
+    },
+    {
+      "date": "2025-08-27",
+      "closedScore": 1456,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1421,
+      "openModel": "kimi-k2-0711-preview",
+      "gap": 35
+    },
+    {
+      "date": "2025-08-28",
+      "closedScore": 1456,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1421,
+      "openModel": "kimi-k2-0711-preview",
+      "gap": 35
+    },
+    {
+      "date": "2025-09-08",
+      "closedScore": 1455,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1420,
+      "openModel": "kimi-k2-0711-preview",
+      "gap": 35
+    },
+    {
+      "date": "2025-09-17",
+      "closedScore": 1456,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1420,
+      "openModel": "qwen3-235b-a22b-instruct-2507",
+      "gap": 36
+    },
+    {
+      "date": "2025-09-18",
+      "closedScore": 1456,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1419,
+      "openModel": "qwen3-235b-a22b-instruct-2507",
+      "gap": 37
+    },
+    {
+      "date": "2025-09-30",
+      "closedScore": 1453,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1421,
+      "openModel": "qwen3-vl-235b-a22b-instruct",
+      "gap": 32
+    },
+    {
+      "date": "2025-10-01",
+      "closedScore": 1452,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1419,
+      "openModel": "qwen3-235b-a22b-instruct-2507",
+      "gap": 33
+    },
+    {
+      "date": "2025-10-03",
+      "closedScore": 1453,
+      "closedModel": "claude-sonnet-4-5-20250929-thinking-32k",
+      "openScore": 1426,
+      "openModel": "glm-4.6",
+      "gap": 27
+    },
+    {
+      "date": "2025-10-07",
+      "closedScore": 1452,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1421,
+      "openModel": "glm-4.6",
+      "gap": 30
+    },
+    {
+      "date": "2025-10-16",
+      "closedScore": 1451,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1422,
+      "openModel": "glm-4.6",
+      "gap": 29
+    },
+    {
+      "date": "2025-10-17",
+      "closedScore": 1451,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1422,
+      "openModel": "glm-4.6",
+      "gap": 29
+    },
+    {
+      "date": "2025-11-05",
+      "closedScore": 1452,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1428,
+      "openModel": "glm-4.6",
+      "gap": 24
+    },
+    {
+      "date": "2025-11-06",
+      "closedScore": 1452,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1429,
+      "openModel": "glm-4.6",
+      "gap": 23
+    },
+    {
+      "date": "2025-11-09",
+      "closedScore": 1452,
+      "closedModel": "gemini-2.5-pro",
+      "openScore": 1429,
+      "openModel": "glm-4.6",
+      "gap": 23
+    },
+    {
+      "date": "2025-11-16",
+      "closedScore": 1501,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1432,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 69
+    },
+    {
+      "date": "2025-11-17",
+      "closedScore": 1502,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1432,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 70
+    },
+    {
+      "date": "2025-11-18",
+      "closedScore": 1498,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1430,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 68
+    },
+    {
+      "date": "2025-11-20",
+      "closedScore": 1495,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1429,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 65
+    },
+    {
+      "date": "2025-11-26",
+      "closedScore": 1492,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1431,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 62
+    },
+    {
+      "date": "2025-12-01",
+      "closedScore": 1491,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1429,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 62
+    },
+    {
+      "date": "2025-12-04",
+      "closedScore": 1491,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1428,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 63
+    },
+    {
+      "date": "2025-12-05",
+      "closedScore": 1491,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1428,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 64
+    },
+    {
+      "date": "2025-12-08",
+      "closedScore": 1490,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1427,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 63
+    },
+    {
+      "date": "2025-12-11",
+      "closedScore": 1492,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1426,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 66
+    },
+    {
+      "date": "2025-12-15",
+      "closedScore": 1491,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1427,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 64
+    },
+    {
+      "date": "2025-12-16",
+      "closedScore": 1492,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1428,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 64
+    },
+    {
+      "date": "2025-12-18",
+      "closedScore": 1491,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1426,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 65
+    },
+    {
+      "date": "2025-12-19",
+      "closedScore": 1490,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1428,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 62
+    },
+    {
+      "date": "2025-12-21",
+      "closedScore": 1490,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1428,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 62
+    },
+    {
+      "date": "2025-12-23",
+      "closedScore": 1490,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1428,
+      "openModel": "kimi-k2-thinking-turbo",
+      "gap": 62
+    },
+    {
+      "date": "2025-12-30",
+      "closedScore": 1490,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1439,
+      "openModel": "glm-4.7",
+      "gap": 51
+    },
+    {
+      "date": "2026-01-09",
+      "closedScore": 1490,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1443,
+      "openModel": "glm-4.7",
+      "gap": 47
+    },
+    {
+      "date": "2026-01-27",
+      "closedScore": 1488,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1441,
+      "openModel": "glm-4.7",
+      "gap": 47
+    },
+    {
+      "date": "2026-01-29",
+      "closedScore": 1487,
+      "closedModel": "gemini-3-pro",
+      "openScore": 1450,
+      "openModel": "kimi-k2.5-thinking",
+      "gap": 38
+    },
+    {
+      "date": "2026-02-06",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1449,
+      "openModel": "kimi-k2.5-thinking",
+      "gap": 55
+    },
+    {
+      "date": "2026-02-09",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1447,
+      "openModel": "kimi-k2.5-thinking",
+      "gap": 58
+    },
+    {
+      "date": "2026-02-10",
+      "closedScore": 1505,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1470,
+      "openModel": "glm-5",
+      "gap": 35
+    },
+    {
+      "date": "2026-02-11",
+      "closedScore": 1506,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1452,
+      "openModel": "glm-5",
+      "gap": 54
+    },
+    {
+      "date": "2026-02-16",
+      "closedScore": 1507,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1455,
+      "openModel": "glm-5",
+      "gap": 52
+    },
+    {
+      "date": "2026-02-17",
+      "closedScore": 1506,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1455,
+      "openModel": "glm-5",
+      "gap": 51
+    },
+    {
+      "date": "2026-02-19",
+      "closedScore": 1505,
+      "closedModel": "claude-opus-4-6",
+      "openScore": 1455,
+      "openModel": "glm-5",
+      "gap": 51
+    },
+    {
+      "date": "2026-02-20",
+      "closedScore": 1505,
+      "closedModel": "claude-opus-4-6",
+      "openScore": 1455,
+      "openModel": "glm-5",
+      "gap": 50
+    },
+    {
+      "date": "2026-02-21",
+      "closedScore": 1505,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1452,
+      "openModel": "glm-5",
+      "gap": 53
+    },
+    {
+      "date": "2026-02-22",
+      "closedScore": 1505,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1452,
+      "openModel": "glm-5",
+      "gap": 53
+    },
+    {
+      "date": "2026-02-24",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6",
+      "openScore": 1453,
+      "openModel": "glm-5",
+      "gap": 51
+    },
+    {
+      "date": "2026-02-25",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6",
+      "openScore": 1454,
+      "openModel": "glm-5",
+      "gap": 50
+    },
+    {
+      "date": "2026-02-26",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1455,
+      "openModel": "glm-5",
+      "gap": 48
+    },
+    {
+      "date": "2026-03-03",
+      "closedScore": 1505,
+      "closedModel": "claude-opus-4-6",
+      "openScore": 1454,
+      "openModel": "glm-5",
+      "gap": 51
+    },
+    {
+      "date": "2026-03-04",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6",
+      "openScore": 1453,
+      "openModel": "glm-5",
+      "gap": 51
+    },
+    {
+      "date": "2026-03-05",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6",
+      "openScore": 1453,
+      "openModel": "glm-5",
+      "gap": 51
+    },
+    {
+      "date": "2026-03-06",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6",
+      "openScore": 1452,
+      "openModel": "glm-5",
+      "gap": 52
+    },
+    {
+      "date": "2026-03-11",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-6",
+      "openScore": 1454,
+      "openModel": "glm-5",
+      "gap": 49
+    },
+    {
+      "date": "2026-03-16",
+      "closedScore": 1501,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1453,
+      "openModel": "glm-5",
+      "gap": 48
+    },
+    {
+      "date": "2026-03-18",
+      "closedScore": 1502,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1457,
+      "openModel": "glm-5",
+      "gap": 46
+    },
+    {
+      "date": "2026-03-19",
+      "closedScore": 1502,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1456,
+      "openModel": "glm-5",
+      "gap": 46
+    },
+    {
+      "date": "2026-03-20",
+      "closedScore": 1502,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1455,
+      "openModel": "glm-5",
+      "gap": 47
+    },
+    {
+      "date": "2026-03-26",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1456,
+      "openModel": "glm-5",
+      "gap": 48
+    },
+    {
+      "date": "2026-03-31",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1456,
+      "openModel": "glm-5",
+      "gap": 49
+    },
+    {
+      "date": "2026-04-02",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1455,
+      "openModel": "glm-5",
+      "gap": 48
+    },
+    {
+      "date": "2026-04-07",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1467,
+      "openModel": "glm-5.1",
+      "gap": 35
+    },
+    {
+      "date": "2026-04-09",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1471,
+      "openModel": "glm-5.1",
+      "gap": 33
+    },
+    {
+      "date": "2026-04-10",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1471,
+      "openModel": "glm-5.1",
+      "gap": 33
+    },
+    {
+      "date": "2026-04-14",
+      "closedScore": 1502,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1471,
+      "openModel": "glm-5.1",
+      "gap": 31
+    },
+    {
+      "date": "2026-04-17",
+      "closedScore": 1505,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1472,
+      "openModel": "glm-5.1",
+      "gap": 33
+    },
+    {
+      "date": "2026-04-20",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1469,
+      "openModel": "glm-5.1",
+      "gap": 35
+    },
+    {
+      "date": "2026-04-22",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1468,
+      "openModel": "glm-5.1",
+      "gap": 34
+    },
+    {
+      "date": "2026-04-23",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1470,
+      "openModel": "glm-5.1",
+      "gap": 33
+    },
+    {
+      "date": "2026-04-27",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1470,
+      "openModel": "glm-5.1",
+      "gap": 33
+    },
+    {
+      "date": "2026-04-28",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1470,
+      "openModel": "glm-5.1",
+      "gap": 33
+    },
+    {
+      "date": "2026-04-29",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1469,
+      "openModel": "glm-5.1",
+      "gap": 34
+    },
+    {
+      "date": "2026-04-30",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1470,
+      "openModel": "glm-5.1",
+      "gap": 34
+    },
+    {
+      "date": "2026-05-01",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1471,
+      "openModel": "glm-5.1",
+      "gap": 32
+    },
+    {
+      "date": "2026-05-06",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1471,
+      "openModel": "glm-5.1",
+      "gap": 32
+    },
+    {
+      "date": "2026-05-07",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-7-thinking",
+      "openScore": 1471,
+      "openModel": "glm-5.1",
+      "gap": 32
+    },
+    {
+      "date": "2026-05-12",
+      "closedScore": 1502,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1471,
+      "openModel": "glm-5.1",
+      "gap": 31
+    },
+    {
+      "date": "2026-05-14",
+      "closedScore": 1502,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1472,
+      "openModel": "glm-5.1",
+      "gap": 29
+    },
+    {
+      "date": "2026-05-18",
+      "closedScore": 1502,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1472,
+      "openModel": "glm-5.1",
+      "gap": 30
+    },
+    {
+      "date": "2026-05-19",
+      "closedScore": 1502,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1472,
+      "openModel": "glm-5.1",
+      "gap": 30
+    },
+    {
+      "date": "2026-05-27",
+      "closedScore": 1502,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1474,
+      "openModel": "glm-5.1",
+      "gap": 28
+    },
+    {
+      "date": "2026-06-03",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1475,
+      "openModel": "glm-5.1",
+      "gap": 28
+    },
+    {
+      "date": "2026-06-04",
+      "closedScore": 1503,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1475,
+      "openModel": "glm-5.1",
+      "gap": 28
+    },
+    {
+      "date": "2026-06-05",
+      "closedScore": 1504,
+      "closedModel": "claude-opus-4-6-thinking",
+      "openScore": 1475,
+      "openModel": "glm-5.1",
+      "gap": 29
+    },
+    {
+      "date": "2026-06-10",
+      "closedScore": 1510,
+      "closedModel": "claude-fable-5",
+      "openScore": 1475,
+      "openModel": "glm-5.1",
+      "gap": 35
+    },
+    {
+      "date": "2026-06-16",
+      "closedScore": 1508,
+      "closedModel": "claude-fable-5",
+      "openScore": 1475,
+      "openModel": "glm-5.1",
+      "gap": 32
+    },
+    {
+      "date": "2026-06-25",
+      "closedScore": 1508,
+      "closedModel": "claude-fable-5",
+      "openScore": 1473,
+      "openModel": "glm-5.1",
+      "gap": 35
+    },
+    {
+      "date": "2026-07-02",
+      "closedScore": 1509,
+      "closedModel": "claude-fable-5",
+      "openScore": 1472,
+      "openModel": "glm-5.1",
+      "gap": 36
+    },
+    {
+      "date": "2026-07-10",
+      "closedScore": 1509,
+      "closedModel": "claude-fable-5",
+      "openScore": 1472,
+      "openModel": "glm-5.1",
+      "gap": 37
+    },
+    {
+      "date": "2026-07-12",
+      "closedScore": 1507,
+      "closedModel": "claude-fable-5",
+      "openScore": 1472,
+      "openModel": "glm-5.1",
+      "gap": 36
+    },
+    {
+      "date": "2026-07-14",
+      "closedScore": 1508,
+      "closedModel": "claude-fable-5",
+      "openScore": 1472,
+      "openModel": "glm-5.1",
+      "gap": 36
+    },
+    {
+      "date": "2026-07-16",
+      "closedScore": 1507,
+      "closedModel": "claude-fable-5",
+      "openScore": 1471,
+      "openModel": "glm-5.1",
+      "gap": 37
+    },
+    {
+      "date": "2026-07-20",
+      "closedScore": 1507,
+      "closedModel": "claude-fable-5",
+      "openScore": 1470,
+      "openModel": "glm-5.1",
+      "gap": 37
+    },
+    {
+      "date": "2026-07-21",
+      "closedScore": 1507,
+      "closedModel": "claude-fable-5",
+      "openScore": 1470,
+      "openModel": "glm-5.1",
+      "gap": 38
+    },
+    {
+      "date": "2026-07-26",
+      "closedScore": 1508,
+      "closedModel": "claude-fable-5",
+      "openScore": 1485,
+      "openModel": "kimi-k3-max",
+      "gap": 23
+    },
+    {
+      "date": "2026-07-27",
+      "closedScore": 1508,
+      "closedModel": "claude-fable-5",
+      "openScore": 1486,
+      "openModel": "kimi-k3-max",
+      "gap": 22
+    },
+    {
+      "date": "2026-07-30",
+      "closedScore": 1508,
+      "closedModel": "claude-fable-5",
+      "openScore": 1486,
+      "openModel": "kimi-k3-max",
+      "gap": 22
+    },
+    {
+      "date": "2026-08-02",
+      "closedScore": 1509,
+      "closedModel": "claude-fable-5",
+      "openScore": 1485,
+      "openModel": "kimi-k3-max",
+      "gap": 23
+    },
+    {
+      "date": "2026-08-03",
+      "closedScore": 1509,
+      "closedModel": "claude-fable-5",
+      "openScore": 1469,
+      "openModel": "glm-5.2-max",
+      "gap": 39
+    },
+    {
+      "date": "2026-08-06",
+      "closedScore": 1507,
+      "closedModel": "claude-fable-5",
+      "openScore": 1485,
+      "openModel": "kimi-k3-max",
+      "gap": 22
+    },
+    {
+      "date": "2026-08-10",
+      "closedScore": 1506,
+      "closedModel": "claude-fable-5",
+      "openScore": 1487,
+      "openModel": "kimi-k3-max",
+      "gap": 18
+    },
+    {
+      "date": "2026-08-11",
+      "closedScore": 1506,
+      "closedModel": "claude-fable-5",
+      "openScore": 1487,
+      "openModel": "kimi-k3-max",
+      "gap": 20
+    },
+    {
+      "date": "2026-08-12",
+      "closedScore": 1507,
+      "closedModel": "claude-fable-5",
+      "openScore": 1489,
+      "openModel": "kimi-k3-max",
+      "gap": 18
+    },
+    {
+      "date": "2026-08-19",
+      "closedScore": 1507,
+      "closedModel": "claude-fable-5",
+      "openScore": 1490,
+      "openModel": "kimi-k3-max",
+      "gap": 18
+    },
+    {
+      "date": "2026-08-21",
+      "closedScore": 1508,
+      "closedModel": "claude-fable-5",
+      "openScore": 1489,
+      "openModel": "kimi-k3-max",
+      "gap": 19
+    },
+    {
+      "date": "2026-08-27",
+      "closedScore": 1507,
+      "closedModel": "claude-fable-5",
+      "openScore": 1489,
+      "openModel": "kimi-k3-max",
+      "gap": 19
+    },
+    {
+      "date": "2026-09-01",
+      "closedScore": 1507,
+      "closedModel": "claude-fable-5",
+      "openScore": 1489,
+      "openModel": "kimi-k3-max",
+      "gap": 18
+    },
+    {
+      "date": "2026-09-02",
+      "closedScore": 1507,
+      "closedModel": "claude-fable-5",
+      "openScore": 1489,
+      "openModel": "kimi-k3-max",
+      "gap": 18
+    },
+    {
+      "date": "2026-09-11",
+      "closedScore": 1506,
+      "closedModel": "claude-fable-5",
+      "openScore": 1486,
+      "openModel": "glm-5.3-max",
+      "gap": 20
+    },
+    {
+      "date": "2026-09-13",
+      "closedScore": 1506,
+      "closedModel": "claude-fable-5",
+      "openScore": 1485,
+      "openModel": "kimi-k3-max",
+      "gap": 21
+    },
+    {
+      "date": "2026-09-25",
+      "closedScore": 1509,
+      "closedModel": "claude-opus-5.5-high",
+      "openScore": 1488,
+      "openModel": "kimi-k3-max",
+      "gap": 21
+    },
+    {
+      "date": "2026-09-30",
+      "closedScore": 1525,
+      "closedModel": "gemini-4-argon-high",
+      "openScore": 1488,
+      "openModel": "kimi-k3-max",
+      "gap": 37
+    },
+    {
+      "date": "2026-10-02",
+      "closedScore": 1525,
+      "closedModel": "gemini-4-argon-high",
+      "openScore": 1488,
+      "openModel": "kimi-k3-max",
+      "gap": 37
+    },
+    {
+      "date": "2026-10-08",
+      "closedScore": 1525,
+      "closedModel": "gemini-4-argon-high",
+      "openScore": 1488,
+      "openModel": "kimi-k3-max",
+      "gap": 37
+    },
+    {
+      "date": "2026-10-13",
+      "closedScore": 1525,
+      "closedModel": "gemini-4-argon-high",
+      "openScore": 1488,
+      "openModel": "kimi-k3-max",
+      "gap": 37
+    },
+    {
+      "date": "2026-10-15",
+      "closedScore": 1524,
+      "closedModel": "Gemini 4 Argon (High)",
+      "openScore": 1487,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 37
+    },
+    {
+      "date": "2026-10-20",
+      "closedScore": 1524,
+      "closedModel": "Gemini 4 Argon (High)",
+      "openScore": 1488,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 36
+    },
+    {
+      "date": "2026-10-22",
+      "closedScore": 1517,
+      "closedModel": "Gemini 4 Argon (High)",
+      "openScore": 1487,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 30
+    },
+    {
+      "date": "2026-10-28",
+      "closedScore": 1528,
+      "closedModel": "Gemini 4 Carbon (High)",
+      "openScore": 1488,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 39
+    },
+    {
+      "date": "2026-11-06",
+      "closedScore": 1526,
+      "closedModel": "Gemini 4 Carbon (High)",
+      "openScore": 1488,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 38
+    },
+    {
+      "date": "2026-11-08",
+      "closedScore": 1527,
+      "closedModel": "Gemini 4 Carbon (High)",
+      "openScore": 1487,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 39
+    },
+    {
+      "date": "2026-11-09",
+      "closedScore": 1526,
+      "closedModel": "Gemini 4 Carbon (High)",
+      "openScore": 1487,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 39
+    },
+    {
+      "date": "2026-11-11",
+      "closedScore": 1526,
+      "closedModel": "Gemini 4 Carbon (High)",
+      "openScore": 1487,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 39
+    },
+    {
+      "date": "2026-11-18",
+      "closedScore": 1526,
+      "closedModel": "Gemini 4 Carbon (High)",
+      "openScore": 1487,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 39
+    },
+    {
+      "date": "2026-11-19",
+      "closedScore": 1527,
+      "closedModel": "Gemini 4 Carbon (High)",
+      "openScore": 1488,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 39
+    },
+    {
+      "date": "2026-11-22",
+      "closedScore": 1527,
+      "closedModel": "Gemini 4 Carbon (High)",
+      "openScore": 1488,
+      "openModel": "Kimi K3 (Max)",
+      "gap": 39
+    }
+  ]
+}

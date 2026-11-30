@@ -2,20 +2,15 @@
 import "../styles/global.css";
 import SiteHeader from "../components/SiteHeader.astro";
 import AttributionFooter from "../components/AttributionFooter.astro";
+import type { SiteMeta } from "../lib/schema";
 
 interface Props {
   title: string;
-  description?: string;
-  lastUpdated?: string | null;
+  description: string;
+  meta: SiteMeta;
 }
 
-const {
-  title,
-  description = "LLM prices, quality and trends — self-hosted data for SGDev.",
-  lastUpdated = null,
-} = Astro.props;
-
-const fullTitle = title === "SGDev LLM Data" ? title : `${title} · SGDev LLM Data`;
+const { title, description, meta } = Astro.props;
 ---
 
 <!doctype html>
@@ -27,20 +22,18 @@ const fullTitle = title === "SGDev LLM Data" ? title : `${title} · SGDev LLM Da
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0b0d10" />
-    <meta property="og:title" content={fullTitle} />
+    <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
-    <title>{fullTitle}</title>
+    <title>{title}</title>
     <script is:inline>
       (function () {
         try {
           var t = localStorage.getItem("sgdev-theme");
-          if (t === "light" || t === "dark") {
-            document.documentElement.setAttribute("data-theme", t);
-          }
+          if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
         } catch (e) {}
       })();
     </script>
@@ -50,6 +43,6 @@ const fullTitle = title === "SGDev LLM Data" ? title : `${title} · SGDev LLM Da
     <main class="site-shell flex-1 py-10 animate-in">
       <slot />
     </main>
-    <AttributionFooter lastUpdated={lastUpdated} />
+    <AttributionFooter meta={meta} />
   </body>
 </html>

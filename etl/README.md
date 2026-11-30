@@ -1,11 +1,17 @@
-# ETL (Milestone 2)
+# ETL
 
-Node/TypeScript pipeline:
+`npm run etl` (needs `AA_API_KEY`):
 
-1. Fetch OpenRouter `GET /api/v1/models` (no key).
-2. Fetch LMArena `lmarena-ai/leaderboard-dataset` (CC BY 4.0) style-control overall.
-3. Match models via normalised names + [`../data/match-overrides.json`](../data/match-overrides.json).
-4. Append dated rows to SQLite (`data/sgdev.sqlite`).
-5. Export static JSON into `public/data/` for the Astro build.
+1. Fetch [Artificial Analysis](https://artificialanalysis.ai) API v2 models: Intelligence Index, cost to run the index per task, list prices, speed.
+2. Fetch the [LMArena leaderboard dataset](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) (CC BY 4.0), text style-control overall: latest board and full history.
+3. Fetch the OpenRouter model list (used only to look up open-weights status via Hugging Face ids).
+4. Group AA effort variants (Low / High / Max …) into one row per model family (`families.mjs`).
+5. Curate the short list: top 15 by intelligence ∪ top 5 open-weights ∪ any family with an effort setting on the cost/intelligence frontier (intelligence ≥ 20).
+6. Build the open-vs-closed LMArena series (`open-gap.mjs`).
+7. Write `public/data/{meta,models,open-gap}.json` and `data/snapshots/<date>.json`.
 
-Until M2 ships, `npm run etl:help` prints this stub.
+Snapshots contain only the curated list, never the full AA or OpenRouter catalog, because the repo is public.
+
+Open-weights status comes from the LMArena licence, falling back to the OpenRouter Hugging Face id. If both are missing, add the model to `data/open-weights-overrides.json` (keyed by family key).
+
+`npm run etl:fixture` runs offline against `etl/fixtures/` and writes to `tmp/fixture-data/`. `npm test` runs the unit and end-to-end tests.

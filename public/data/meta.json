@@ -1,25 +1,29 @@
 {
-  "lastUpdated": "2026-11-26T12:13:52.201Z",
-  "snapshotDate": "2026-11-26",
+  "lastUpdated": "2026-11-30T02:50:15.118Z",
+  "snapshotDate": "2026-11-30",
   "arenaPublishDate": "2026-11-22",
-  "snapshotCount": 1,
-  "matchedCount": 157,
-  "aaCount": 410,
-  "arenaHistoryDates": 200,
-  "providerSpreadModels": 21,
+  "aaIntelligenceIndexVersion": 5,
+  "counts": {
+    "aaVariantsFetched": 769,
+    "familiesScored": 67,
+    "shown": 20
+  },
   "sources": {
-    "prices": {
-      "name": "OpenRouter",
-      "url": "https://openrouter.ai"
+    "intelligence": {
+      "name": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai",
+      "note": "Intelligence Index, cost to run the index, list prices, output speed"
     },
-    "quality": {
+    "arena": {
       "name": "LMArena leaderboard dataset",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
-      "license": "CC BY 4.0"
+      "license": "CC BY 4.0",
+      "note": "Text arena (style control) ratings and licences"
     },
-    "speedAndIntelligence": {
-      "name": "Artificial Analysis",
-      "url": "https://artificialanalysis.ai"
+    "openRouter": {
+      "name": "OpenRouter",
+      "url": "https://openrouter.ai",
+      "note": "Open-weights lookup via Hugging Face ids"
     }
   }
 }

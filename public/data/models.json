@@ -1,0 +1,785 @@
+{
+  "snapshotDate": "2026-11-30",
+  "models": [
+    {
+      "key": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "creator": "Anthropic",
+      "openWeights": false,
+      "releaseDate": "2026-11-09",
+      "effort": "Max",
+      "intelligence": 64.8,
+      "arenaScore": 1502,
+      "costPerTask": 26.5386,
+      "inputPrice": 8,
+      "outputPrice": 40,
+      "tokensPerSecond": 92,
+      "ttftSeconds": 211.8,
+      "onFrontier": true,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 53.9,
+          "costPerTask": 3.0972,
+          "onFrontier": false
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 56.3,
+          "costPerTask": 3.8026,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 61.9,
+          "costPerTask": 9.0784,
+          "onFrontier": false
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 62.2,
+          "costPerTask": 14.8286,
+          "onFrontier": false
+        },
+        {
+          "effort": "Max",
+          "intelligence": 64.8,
+          "costPerTask": 26.5386,
+          "onFrontier": true
+        }
+      ]
+    },
+    {
+      "key": "gpt-6-2-astra",
+      "name": "GPT-6.2 Astra",
+      "creator": "OpenAI",
+      "openWeights": false,
+      "releaseDate": "2026-11-17",
+      "effort": "Max",
+      "intelligence": 62.2,
+      "arenaScore": 1467,
+      "costPerTask": 3.9979,
+      "inputPrice": 8,
+      "outputPrice": 40,
+      "tokensPerSecond": 53,
+      "ttftSeconds": 313.2,
+      "onFrontier": true,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 45.7,
+          "costPerTask": 0.6617,
+          "onFrontier": false
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 57,
+          "costPerTask": 1.6177,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 60.3,
+          "costPerTask": 2.0739,
+          "onFrontier": true
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 61.8,
+          "costPerTask": 2.5211,
+          "onFrontier": true
+        },
+        {
+          "effort": "Max",
+          "intelligence": 62.2,
+          "costPerTask": 3.9979,
+          "onFrontier": true
+        }
+      ]
+    },
+    {
+      "key": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "creator": "Google",
+      "openWeights": false,
+      "releaseDate": "2026-11-18",
+      "effort": "Xhigh",
+      "intelligence": 61.5,
+      "arenaScore": 1512,
+      "costPerTask": 6.4448,
+      "inputPrice": 3,
+      "outputPrice": 15,
+      "tokensPerSecond": 123,
+      "ttftSeconds": 113.2,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 44.1,
+          "costPerTask": 0.8819,
+          "onFrontier": false
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 54.9,
+          "costPerTask": 1.9046,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 59.8,
+          "costPerTask": 3.7427,
+          "onFrontier": false
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 61.5,
+          "costPerTask": 6.4448,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "creator": "Google",
+      "openWeights": false,
+      "releaseDate": "2026-10-28",
+      "effort": "High",
+      "intelligence": 60.1,
+      "arenaScore": 1527,
+      "costPerTask": 7.7555,
+      "inputPrice": 4,
+      "outputPrice": 20,
+      "tokensPerSecond": 77,
+      "ttftSeconds": 130.7,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "Medium",
+          "intelligence": 58.4,
+          "costPerTask": 6.5858,
+          "onFrontier": false
+        },
+        {
+          "effort": "Low",
+          "intelligence": 54.2,
+          "costPerTask": 7.1866,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 60.1,
+          "costPerTask": 7.7555,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "creator": "Anthropic",
+      "openWeights": false,
+      "releaseDate": "2026-09-22",
+      "effort": "Max",
+      "intelligence": 59.1,
+      "arenaScore": 1507,
+      "costPerTask": 10.0364,
+      "inputPrice": 4,
+      "outputPrice": 20,
+      "tokensPerSecond": 97,
+      "ttftSeconds": 609.2,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 34.8,
+          "costPerTask": 0.9755,
+          "onFrontier": false
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 48.3,
+          "costPerTask": 2.4511,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 51.8,
+          "costPerTask": 3.4647,
+          "onFrontier": false
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 57.5,
+          "costPerTask": 6.0472,
+          "onFrontier": false
+        },
+        {
+          "effort": "Max",
+          "intelligence": 59.1,
+          "costPerTask": 10.0364,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "gpt-6-2-sol",
+      "name": "GPT-6.2 Sol",
+      "creator": "OpenAI",
+      "openWeights": false,
+      "releaseDate": "2026-11-17",
+      "effort": "Max",
+      "intelligence": 57.3,
+      "arenaScore": 1464,
+      "costPerTask": 1.0144,
+      "inputPrice": 2,
+      "outputPrice": 10,
+      "tokensPerSecond": 82,
+      "ttftSeconds": 209.6,
+      "onFrontier": true,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 40.6,
+          "costPerTask": 0.1836,
+          "onFrontier": true
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 52.4,
+          "costPerTask": 0.4061,
+          "onFrontier": true
+        },
+        {
+          "effort": "High",
+          "intelligence": 54.8,
+          "costPerTask": 0.5636,
+          "onFrontier": true
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 55.6,
+          "costPerTask": 0.648,
+          "onFrontier": true
+        },
+        {
+          "effort": "Max",
+          "intelligence": 57.3,
+          "costPerTask": 1.0144,
+          "onFrontier": true
+        }
+      ]
+    },
+    {
+      "key": "gpt-6-astra",
+      "name": "GPT-6 Astra",
+      "creator": "OpenAI",
+      "openWeights": false,
+      "releaseDate": "2026-09-03",
+      "effort": "Max",
+      "intelligence": 56.9,
+      "arenaScore": 1475,
+      "costPerTask": 6.2447,
+      "inputPrice": 10,
+      "outputPrice": 50,
+      "tokensPerSecond": 67,
+      "ttftSeconds": 331.4,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 43.5,
+          "costPerTask": 1.4237,
+          "onFrontier": false
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 51.7,
+          "costPerTask": 2.7324,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 54.9,
+          "costPerTask": 3.2386,
+          "onFrontier": false
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 55.4,
+          "costPerTask": 3.6589,
+          "onFrontier": false
+        },
+        {
+          "effort": "Max",
+          "intelligence": 56.9,
+          "costPerTask": 6.2447,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "creator": "Anthropic",
+      "openWeights": false,
+      "releaseDate": "2026-09-28",
+      "effort": "Max",
+      "intelligence": 54.7,
+      "arenaScore": 1473,
+      "costPerTask": 10.0206,
+      "inputPrice": 2,
+      "outputPrice": 10,
+      "tokensPerSecond": 133,
+      "ttftSeconds": 428.7,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 25.6,
+          "costPerTask": 0.5113,
+          "onFrontier": false
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 30.9,
+          "costPerTask": 0.7807,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 41.5,
+          "costPerTask": 1.6361,
+          "onFrontier": false
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 49.9,
+          "costPerTask": 4.092,
+          "onFrontier": false
+        },
+        {
+          "effort": "Max",
+          "intelligence": 54.7,
+          "costPerTask": 10.0206,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "gpt-6-1-sol",
+      "name": "GPT-6.1 Sol",
+      "creator": "OpenAI",
+      "openWeights": false,
+      "releaseDate": "2026-09-29",
+      "effort": "Max",
+      "intelligence": 54.7,
+      "arenaScore": 1482,
+      "costPerTask": 1.2721,
+      "inputPrice": 2,
+      "outputPrice": 10,
+      "tokensPerSecond": 73,
+      "ttftSeconds": 303.8,
+      "onFrontier": true,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 34.8,
+          "costPerTask": 0.1615,
+          "onFrontier": false
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 46.3,
+          "costPerTask": 0.3594,
+          "onFrontier": true
+        },
+        {
+          "effort": "High",
+          "intelligence": 50.3,
+          "costPerTask": 0.591,
+          "onFrontier": false
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 52.4,
+          "costPerTask": 0.764,
+          "onFrontier": false
+        },
+        {
+          "effort": "Max",
+          "intelligence": 54.7,
+          "costPerTask": 1.2721,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "creator": "Google",
+      "openWeights": false,
+      "releaseDate": "2026-11-12",
+      "effort": "Xhigh",
+      "intelligence": 54.1,
+      "arenaScore": 1490,
+      "costPerTask": 3.1602,
+      "inputPrice": 1.5,
+      "outputPrice": 7.5,
+      "tokensPerSecond": 224,
+      "ttftSeconds": 70.7,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 26.9,
+          "costPerTask": 0.3674,
+          "onFrontier": false
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 41.1,
+          "costPerTask": 0.798,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 51,
+          "costPerTask": 1.8733,
+          "onFrontier": false
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 54.1,
+          "costPerTask": 3.1602,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "gpt-6-1-terra",
+      "name": "GPT-6.1 Terra",
+      "creator": "OpenAI",
+      "openWeights": false,
+      "releaseDate": "2026-10-26",
+      "effort": "Max",
+      "intelligence": 51.4,
+      "arenaScore": 1474,
+      "costPerTask": 0.9611,
+      "inputPrice": 1,
+      "outputPrice": 5,
+      "tokensPerSecond": 105,
+      "ttftSeconds": 354,
+      "onFrontier": true,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 29.4,
+          "costPerTask": 0.0713,
+          "onFrontier": true
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 38.1,
+          "costPerTask": 0.1688,
+          "onFrontier": true
+        },
+        {
+          "effort": "Non-reasoning",
+          "intelligence": 30.5,
+          "costPerTask": 0.2259,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 42.5,
+          "costPerTask": 0.2593,
+          "onFrontier": true
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 45.3,
+          "costPerTask": 0.4007,
+          "onFrontier": false
+        },
+        {
+          "effort": "Max",
+          "intelligence": 51.4,
+          "costPerTask": 0.9611,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "creator": "Google",
+      "openWeights": false,
+      "releaseDate": "2026-09-30",
+      "effort": "High",
+      "intelligence": 50.5,
+      "arenaScore": 1520,
+      "costPerTask": 7.0616,
+      "inputPrice": 4,
+      "outputPrice": 20,
+      "tokensPerSecond": 100,
+      "ttftSeconds": 51.4,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "High",
+          "intelligence": 50.5,
+          "costPerTask": 7.0616,
+          "onFrontier": false
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 47.7,
+          "costPerTask": 8.6292,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "claude-fable-5-1",
+      "name": "Claude Fable 5.1",
+      "creator": "Anthropic",
+      "openWeights": false,
+      "releaseDate": "2026-09-01",
+      "effort": "Xhigh",
+      "intelligence": 50,
+      "arenaScore": 1502,
+      "costPerTask": 10.8475,
+      "inputPrice": 10,
+      "outputPrice": 50,
+      "tokensPerSecond": 61,
+      "ttftSeconds": 91.9,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 38.7,
+          "costPerTask": 4.4711,
+          "onFrontier": false
+        },
+        {
+          "effort": "Medium",
+          "intelligence": 43.2,
+          "costPerTask": 5.5643,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 47.2,
+          "costPerTask": 7.54,
+          "onFrontier": false
+        },
+        {
+          "effort": "Xhigh",
+          "intelligence": 50,
+          "costPerTask": 10.8475,
+          "onFrontier": false
+        },
+        {
+          "effort": "Max",
+          "intelligence": 49.3,
+          "costPerTask": 12.994,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "kimi-k3-1-pro",
+      "name": "Kimi K3.1 Pro",
+      "creator": "Kimi",
+      "openWeights": true,
+      "releaseDate": "2026-10-23",
+      "effort": null,
+      "intelligence": 46.6,
+      "arenaScore": 1483,
+      "costPerTask": 3.6812,
+      "inputPrice": 2,
+      "outputPrice": 10,
+      "tokensPerSecond": 32,
+      "ttftSeconds": 65.9,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": null,
+          "intelligence": 46.6,
+          "costPerTask": 3.6812,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "claude-opus-5",
+      "name": "Claude Opus 5",
+      "creator": "Anthropic",
+      "openWeights": false,
+      "releaseDate": "2026-07-24",
+      "effort": "Max",
+      "intelligence": 44.2,
+      "arenaScore": 1490,
+      "costPerTask": 11.8215,
+      "inputPrice": 5,
+      "outputPrice": 25,
+      "tokensPerSecond": 51,
+      "ttftSeconds": 62.2,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "Max",
+          "intelligence": 44.2,
+          "costPerTask": 11.8215,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "muse-ember",
+      "name": "Muse Ember",
+      "creator": "Meta",
+      "openWeights": false,
+      "releaseDate": "2026-11-09",
+      "effort": "Max",
+      "intelligence": 36.1,
+      "arenaScore": null,
+      "costPerTask": 0.1359,
+      "inputPrice": 0.1,
+      "outputPrice": 0.5,
+      "tokensPerSecond": 502,
+      "ttftSeconds": 11.9,
+      "onFrontier": true,
+      "variants": [
+        {
+          "effort": "Xhigh",
+          "intelligence": 34.2,
+          "costPerTask": 0.1162,
+          "onFrontier": true
+        },
+        {
+          "effort": "Max",
+          "intelligence": 36.1,
+          "costPerTask": 0.1359,
+          "onFrontier": true
+        }
+      ]
+    },
+    {
+      "key": "deepseek-v4-1-flash",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "creator": "DeepSeek",
+      "openWeights": true,
+      "releaseDate": "2026-10-17",
+      "effort": "Max",
+      "intelligence": 32.4,
+      "arenaScore": 1474,
+      "costPerTask": 0.6021,
+      "inputPrice": 0.3,
+      "outputPrice": 1.2,
+      "tokensPerSecond": 190,
+      "ttftSeconds": 11.3,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "Non-reasoning",
+          "intelligence": 18.5,
+          "costPerTask": 0.4254,
+          "onFrontier": false
+        },
+        {
+          "effort": "High",
+          "intelligence": 28.7,
+          "costPerTask": 0.4562,
+          "onFrontier": false
+        },
+        {
+          "effort": "Max",
+          "intelligence": 32.4,
+          "costPerTask": 0.6021,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "glm-5-3",
+      "name": "GLM-5.3",
+      "creator": "Z AI",
+      "openWeights": true,
+      "releaseDate": "2026-08-18",
+      "effort": "Max",
+      "intelligence": 31.6,
+      "arenaScore": 1481,
+      "costPerTask": 5.0093,
+      "inputPrice": 1.4,
+      "outputPrice": 4.4,
+      "tokensPerSecond": 86,
+      "ttftSeconds": 24.4,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": "Low",
+          "intelligence": 23.1,
+          "costPerTask": 1.5749,
+          "onFrontier": false
+        },
+        {
+          "effort": "Max",
+          "intelligence": 31.6,
+          "costPerTask": 5.0093,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "ernie-5-5-flash",
+      "name": "ERNIE 5.5 Flash Preview",
+      "creator": "Baidu",
+      "openWeights": true,
+      "releaseDate": "2026-11-23",
+      "effort": null,
+      "intelligence": 31.3,
+      "arenaScore": null,
+      "costPerTask": 1.1432,
+      "inputPrice": 0.28,
+      "outputPrice": 1.13,
+      "tokensPerSecond": 249,
+      "ttftSeconds": 11,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": null,
+          "intelligence": 31.3,
+          "costPerTask": 1.1432,
+          "onFrontier": false
+        }
+      ]
+    },
+    {
+      "key": "inkling-2-small",
+      "name": "Inkling 2 Small",
+      "creator": "Thinking Machines",
+      "openWeights": true,
+      "releaseDate": "2026-11-05",
+      "effort": null,
+      "intelligence": 30.7,
+      "arenaScore": 1412,
+      "costPerTask": 1.1784,
+      "inputPrice": 0.3,
+      "outputPrice": 1,
+      "tokensPerSecond": 103,
+      "ttftSeconds": 20.9,
+      "onFrontier": false,
+      "variants": [
+        {
+          "effort": null,
+          "intelligence": 30.7,
+          "costPerTask": 1.1784,
+          "onFrontier": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,63 +1,40 @@
 ---
+import type { SiteMeta } from "../lib/schema";
+import { fmtDate } from "../lib/data";
+
 interface Props {
-  lastUpdated?: string | null;
+  meta: SiteMeta;
 }
 
-const { lastUpdated = null } = Astro.props;
+const { meta } = Astro.props;
+const sources = [meta.sources.intelligence, meta.sources.arena, meta.sources.openRouter];
 ---
 
 <footer class="mt-16 border-t border-[var(--grid)] bg-[var(--surface)]">
   <div class="site-shell grid gap-6 py-10 md:grid-cols-12">
     <div class="md:col-span-5 space-y-3">
-      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-        SGDev LLM Data
+      <p class="font-mono m-0 text-xs uppercase tracking-[0.14em] text-[var(--muted)]">SGDev LLM Data</p>
+      <p class="m-0 max-w-md text-sm leading-relaxed text-[var(--muted)]">
+        What LLM intelligence costs, refreshed weekly. Built for the
+        <a href="https://www.youtube.com/@DiegoSGDev" rel="noopener noreferrer" target="_blank">SGDev</a>
+        YouTube channel.
       </p>
-      <p class="text-sm leading-relaxed text-[var(--muted)] max-w-md">
-        Personal, self-hosted dashboard for LLM prices, quality and trends —
-        built for the
-        <a href="https://www.youtube.com/@DiegoSGDev" rel="noopener noreferrer" target="_blank"
-          >SGDev</a
-        > YouTube channel.
+      <p class="font-mono m-0 text-xs text-[var(--muted)]">
+        Snapshot {fmtDate(meta.snapshotDate)} · LMArena board {fmtDate(meta.arenaPublishDate)}
       </p>
-      {
-        lastUpdated && (
-          <p class="font-mono text-xs text-[var(--muted)]">
-            Last updated: <time datetime={lastUpdated}>{lastUpdated}</time>
-          </p>
-        )
-      }
     </div>
 
     <div class="md:col-span-7 space-y-3">
-      <p class="font-mono text-xs uppercase tracking-[0.14em] text-[var(--muted)]">
-        Sources &amp; licences
-      </p>
-      <ul class="space-y-2 text-sm text-[var(--muted)]">
-        <li>
-          Prices:
-          <a href="https://openrouter.ai" rel="noopener noreferrer" target="_blank"
-            >OpenRouter</a
-          >
-          (openrouter.ai) — fetched via public models API.
-        </li>
-        <li>
-          Quality scores:
-          <a
-            href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
-            rel="noopener noreferrer"
-            target="_blank">LMArena leaderboard dataset</a
-          >
-          (CC BY 4.0). Style-control overall scores.
-        </li>
-        <li>
-          Speed &amp; Intelligence Index:
-          <a
-            href="https://artificialanalysis.ai"
-            rel="noopener noreferrer"
-            target="_blank">Artificial Analysis</a
-          >
-          (artificialanalysis.ai) — API v2 Intelligence Index v5, output speed &amp; TTFT.
-        </li>
+      <p class="font-mono m-0 text-xs uppercase tracking-[0.14em] text-[var(--muted)]">Sources</p>
+      <ul class="m-0 list-none space-y-2 p-0 text-sm text-[var(--muted)]">
+        {
+          sources.map((s) => (
+            <li>
+              <a href={s.url} rel="noopener noreferrer" target="_blank">{s.name}</a>
+              {s.license && <> ({s.license})</>} — {s.note}.
+            </li>
+          ))
+        }
       </ul>
     </div>
   </div>

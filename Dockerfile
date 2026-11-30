@@ -3,19 +3,16 @@
 # --- deps ---
 FROM node:22-bookworm-slim AS deps
 WORKDIR /app
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends python3 make g++ \
-  && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
 RUN npm ci
 
-# --- build site (uses fixture/public data until ETL fills volumes) ---
+# --- build site from the committed public/data JSON ---
 FROM deps AS build
 WORKDIR /app
 COPY . .
 RUN npm run build
 
-# --- ETL runner (weekly cron via compose) ---
+# --- ETL runner (needs AA_API_KEY) ---
 FROM deps AS etl
 WORKDIR /app
 COPY . .
