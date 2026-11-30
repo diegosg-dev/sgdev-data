@@ -1,18 +1,38 @@
 import * as Plot from "@observablehq/plot";
 import PlotFigure from "../PlotFigure";
 import type { HistoryPoint } from "../../lib/analysis";
-import { Legend, logTicks, usd, usdTick, withEffort } from "./shared";
+import { budgetLabel, Legend, logTicks, usd, usdTick, withEffort } from "./shared";
 import { useThemePalette } from "../useThemePalette";
+
+/** Right panel: the price of a score bar, or the score a budget buys. */
+export type HistoryMode = "reach" | "budget";
 
 interface Props {
   history: HistoryPoint[];
   thresholds: number[];
+  budgets: number[];
+  mode: HistoryMode;
+}
+
+interface Track {
+  date: Date;
+  /** threshold or budget */
+  level: number;
+  value: number;
+  cost: number;
+  name: string;
 }
 
 const fmtDay = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 
-/** Two small multiples sharing the time axis: best score available, and the price of a score bar. */
-export default function FrontierHistoryChart({ history, thresholds }: Props) {
+const lastOf = <T,>(rows: T[], key: (r: T) => unknown) => {
+  const m = new Map<unknown, T>();
+  for (const r of rows) m.set(key(r), r);
+  return [...m.values()];
+};
+
+/** Two small multiples sharing the time axis: best score available, and the price of a score bar (or the score of a budget). */
+export default function FrontierHistoryChart({ history, thresholds, budgets, mode }: Props) {
   const palette = useThemePalette();
 
   const smartest = history.flatMap((h) =>
@@ -25,22 +45,21 @@ export default function FrontierHistoryChart({ history, thresholds }: Props) {
         name: h[side]!.name,
       })),
   );
-  const cheapest = history.flatMap((h) =>
-    thresholds
-      .filter((t) => h.cheapest[t])
-      .map((t) => ({
-        date: new Date(`${h.date}T00:00:00Z`),
-        threshold: t,
-        cost: h.cheapest[t]!.cost,
-        name: withEffort(h.cheapest[t]!.name, h.cheapest[t]!.effort),
-      })),
+
+  const levels = mode === "reach" ? thresholds : budgets;
+  const tracks: Track[] = history.flatMap((h) =>
+    levels.flatMap((level) => {
+      const date = new Date(`${h.date}T00:00:00Z`);
+      if (mode === "reach") {
+        const c = h.cheapest[level];
+        return c ? [{ date, level, value: c.cost, cost: c.cost, name: withEffort(c.name, c.effort) }] : [];
+      }
+      const s = h.smartest[level];
+      return s ? [{ date, level, value: s.intelligence, cost: s.cost, name: withEffort(s.name, s.effort) }] : [];
+    }),
   );
-  const lastOf = <T extends { date: Date }>(rows: T[], key: (r: T) => unknown) => {
-    const m = new Map<unknown, T>();
-    for (const r of rows) m.set(key(r), r);
-    return [...m.values()];
-  };
-  const rampFor = (t: number) => palette.ramp[Math.min(thresholds.indexOf(t), palette.ramp.length - 1)];
+  const levelLabel = (l: number) => (mode === "reach" ? `Intelligence ≥ ${l}` : `Up to ${budgetLabel(l)} a task`);
+  const rampFor = (ramp: string[], l: number) => ramp[Math.min(levels.indexOf(l), ramp.length - 1)];
 
   return (
     <div className="grid gap-8 lg:grid-cols-2">
@@ -113,49 +132,59 @@ export default function FrontierHistoryChart({ history, thresholds }: Props) {
 
       <div className="space-y-3">
         <div className="space-y-1">
-          <h3 className="m-0 text-sm font-semibold text-[var(--text)]">Cheapest way to reach a score</h3>
-          <Legend items={thresholds.map((t) => ({ label: `Intelligence ≥ ${t}`, color: rampFor(t), kind: "line" as const }))} />
+          <h3 className="m-0 text-sm font-semibold text-[var(--text)]">
+            {mode === "reach" ? "Cheapest way to reach a score" : "Smartest setting a budget buys"}
+          </h3>
+          <Legend items={levels.map((l) => ({ label: levelLabel(l), color: rampFor(palette.ramp, l), kind: "line" as const }))} />
         </div>
         <PlotFigure
-          ariaLabel="Step chart of the lowest cost per task to reach Intelligence Index thresholds over time, log scale."
+          ariaLabel={
+            mode === "reach"
+              ? "Step chart of the lowest cost per task to reach Intelligence Index thresholds over time, log scale."
+              : "Step chart of the highest Intelligence Index available within per-task budgets over time."
+          }
           minHeight={300}
-          deps={[history, thresholds]}
+          deps={[history, mode, levels]}
           build={(_w, p) => {
-            const ramp = (t: number) => p.ramp[Math.min(thresholds.indexOf(t), p.ramp.length - 1)];
+            const ramp = (l: number) => rampFor(p.ramp, l);
+            const values = tracks.map((t) => t.value);
             return {
               height: 300,
               marginLeft: 48,
               marginRight: 16,
               marginBottom: 32,
               x: { type: "utc", label: null, ticks: 5 },
-              y: {
-                type: "log",
-                label: "↑ USD per task (log scale)",
-                grid: true,
-                tickFormat: usdTick,
-                ticks: logTicks(Math.min(...cheapest.map((c) => c.cost)), Math.max(...cheapest.map((c) => c.cost))),
-              },
+              y:
+                mode === "reach"
+                  ? {
+                      type: "log",
+                      label: "↑ USD per task (log scale)",
+                      grid: true,
+                      tickFormat: usdTick,
+                      ticks: values.length ? logTicks(Math.min(...values), Math.max(...values)) : undefined,
+                    }
+                  : { label: "↑ Intelligence Index", grid: true, nice: true },
               marks: [
-                Plot.line(cheapest, {
+                Plot.line(tracks, {
                   x: "date",
-                  y: "cost",
-                  z: "threshold",
-                  stroke: (d) => ramp(d.threshold),
+                  y: "value",
+                  z: "level",
+                  stroke: (d: Track) => ramp(d.level),
                   strokeWidth: 2,
                   curve: "step-after",
                 }),
-                Plot.dot(lastOf(cheapest, (r) => r.threshold), {
+                Plot.dot(lastOf(tracks, (r) => r.level), {
                   x: "date",
-                  y: "cost",
+                  y: "value",
                   r: 4,
-                  fill: (d) => ramp(d.threshold),
+                  fill: (d: Track) => ramp(d.level),
                   stroke: p.surface,
                   strokeWidth: 2,
                 }),
-                Plot.text(lastOf(cheapest, (r) => r.threshold), {
+                Plot.text(lastOf(tracks, (r) => r.level), {
                   x: "date",
-                  y: "cost",
-                  text: (d) => usd(d.cost),
+                  y: "value",
+                  text: (d: Track) => (mode === "reach" ? usd(d.value) : `${d.value}`),
                   textAnchor: "end",
                   dx: -8,
                   dy: -9,
@@ -163,11 +192,12 @@ export default function FrontierHistoryChart({ history, thresholds }: Props) {
                   fontSize: 11,
                 }),
                 Plot.tip(
-                  cheapest,
+                  tracks,
                   Plot.pointer({
                     x: "date",
-                    y: "cost",
-                    title: (d) => `${fmtDay(d.date)} · Intelligence ≥ ${d.threshold}\n${d.name}: ${usd(d.cost)} per task`,
+                    y: "value",
+                    title: (d: Track) =>
+                      `${fmtDay(d.date)} · ${levelLabel(d.level)}\n${d.name}\n${mode === "reach" ? "" : `Intelligence ${d.value} · `}${usd(d.cost)} per task`,
                     fill: p.surface,
                     stroke: p.grid,
                   }),

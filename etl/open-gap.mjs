@@ -6,9 +6,10 @@ const DAY = 86_400_000;
  * From arena.ai's full text leaderboard history, build the best-closed vs best-open series.
  * `gap` compares the two leaders inside the same published leaderboard (same rating scale).
  */
-export function buildOpenGap(arenaHistory) {
+export function buildOpenGap(arenaHistory, category = "overall") {
   const byDate = new Map();
   for (const r of arenaHistory) {
+    if ((r.category ?? "overall") !== category) continue;
     if (!r.leaderboard_publish_date || !r.model_name || !Number.isFinite(r.rating)) continue;
     const d = r.leaderboard_publish_date;
     if (!byDate.has(d)) byDate.set(d, { closed: null, open: null });
@@ -48,4 +49,14 @@ export function summarizeOpenGap(series) {
     lagDays: caughtUp ? Math.round((lastT - Date.parse(caughtUp.date)) / DAY) : null,
     lagSince: caughtUp?.date ?? null,
   };
+}
+
+/** Open-vs-closed series + summary for each history board ({ overall, coding, math, hardPrompts }). */
+export function buildOpenGapBoards(arenaHistory, boards = { overall: "overall", coding: "coding", math: "math", hard_prompts: "hardPrompts" }) {
+  const out = {};
+  for (const [category, key] of Object.entries(boards)) {
+    const series = buildOpenGap(arenaHistory, category);
+    if (series.length > 0) out[key] = { summary: summarizeOpenGap(series), series };
+  }
+  return out;
 }

@@ -3,24 +3,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ChartSection from "../components/ChartSection.astro";
 import ModelSelector from "../components/ModelSelector";
 import ModelTable from "../components/ModelTable";
-import OpenGapChart from "../components/charts/OpenGapChart";
-import { CostSection, DollarSection, FrontierSection, HeadlineTiles, HistorySection } from "../components/sections";
-import { fmtDate, loadMeta, loadOpenGap } from "../lib/data";
+import PlansTable from "../components/PlansTable";
+import { BudgetSection, CostSection, FrontierSection, HeadlineTiles, HistorySection, OpenGapSection } from "../components/sections";
+import { fmtDate, loadMeta, loadOpenGap, loadSubscriptions } from "../lib/data";
 import { DEFAULT_TOP_N } from "../lib/analysis";
 
 const meta = loadMeta();
 const openGap = loadOpenGap();
+const subscriptions = loadSubscriptions();
 const gap = openGap.summary;
-const lagMonths = gap?.lagDays != null ? Math.round(gap.lagDays / 30.44) : null;
-
-const gapTitle = gap ? `Open weights trail by ${gap.gap} points, down from ${gap.gapYearAgo} a year ago.` : "Open vs closed.";
-const gapLede = gap
-  ? `Best open-weights vs best closed model on each published arena.ai text leaderboard. The gap is measured within one board, so it is on one rating scale.${gap.lagSince ? ` Closed models first scored today's best open rating on ${fmtDate(gap.lagSince)}, about ${lagMonths} months ago (that comparison spans boards, which can drift).` : ""}`
-  : undefined;
 
 const AA = `<a href="${meta.sources.intelligence.url}" rel="noopener noreferrer" target="_blank">Artificial Analysis</a>`;
 const ARENA = `<a href="${meta.sources.arena.url}" rel="noopener noreferrer" target="_blank">arena.ai</a> leaderboard dataset (CC BY 4.0)`;
 const OR = `<a href="${meta.sources.openRouter.url}" rel="noopener noreferrer" target="_blank">OpenRouter</a>`;
+const CHATBOTS = `<a href="${meta.sources.subscriptions?.url ?? "https://artificialanalysis.ai/agents/chatbots"}" rel="noopener noreferrer" target="_blank">Artificial Analysis chatbot comparison</a>`;
 const tableMeta = {
   sources: meta.sources,
   aaIntelligenceIndexVersion: meta.aaIntelligenceIndexVersion,
@@ -31,7 +27,7 @@ const tableMeta = {
 
 <BaseLayout
   title="SGDev LLM Data — what LLM intelligence costs"
-  description="Price–performance frontier, what $1 buys, and how fast the frontier and the open-vs-closed gap move. Pick the models and effort levels you care about. Artificial Analysis + arena.ai data."
+  description="Price–performance frontier, what a budget buys, how fast the frontier moves, the open-vs-closed gap, and what chatbot subscriptions cost against the API. Pick the models and effort levels you care about. Artificial Analysis + arena.ai data."
   meta={meta}
 >
   <div class="grid gap-10">
@@ -45,7 +41,8 @@ const tableMeta = {
       <p class="m-0 max-w-2xl leading-relaxed text-[var(--muted)]">
         Cost is what Artificial Analysis paid to run one task of its Intelligence Index, reasoning tokens included, not
         the list price per token. Real agent costs and human-preference ratings come from arena.ai. Use the model selector
-        to add or drop models, providers and effort levels; every chart below follows it.
+        to add or drop models, providers and effort levels; the model charts follow it, the last two sections cover the
+        whole market instead.
       </p>
     </header>
 
@@ -65,10 +62,10 @@ const tableMeta = {
 
     <ChartSection
       id="dollar"
-      eyebrow="02 · What $1 buys"
-      source={`Source: ${AA} cost per Intelligence Index task · ${ARENA}: Agent Arena median cost per session.`}
+      eyebrow="02 · What a budget buys"
+      source={`Source: ${AA}: Intelligence Index and cost to run one of its tasks, at every measured effort setting of the selected models.`}
     >
-      <DollarSection client:visible />
+      <BudgetSection client:visible />
     </ChartSection>
 
     <ChartSection
@@ -91,11 +88,18 @@ const tableMeta = {
       id="open-gap"
       eyebrow="05 · Open vs closed"
       note="whole arena.ai leaderboard, not affected by the model selector"
-      title={gapTitle}
-      lede={gapLede}
-      source={`Source: ${ARENA}: text arena, style control, overall rating. ${openGap.series.length} published boards, ${fmtDate(openGap.series[0]?.date)} – ${fmtDate(openGap.series.at(-1)?.date)}. Open = licence is not proprietary.`}
+      source={`Source: ${ARENA}: text arena, style control, overall rating per category (overall, coding, math, hard prompts). Overall category: ${openGap.boards.overall?.series.length ?? 0} published leaderboards, ${fmtDate(openGap.boards.overall?.series[0]?.date)} – ${fmtDate(openGap.boards.overall?.series.at(-1)?.date)}. Open = licence is not proprietary.`}
     >
-      <OpenGapChart client:visible series={openGap.series} />
+      <OpenGapSection client:visible boards={openGap.boards} />
+    </ChartSection>
+
+    <ChartSection
+      id="plans"
+      eyebrow="06 · Subscriptions vs the API"
+      note="every plan on the market, not affected by the model selector"
+      source={`Source: ${CHATBOTS}: monthly price, default model and its Intelligence Index, feature score, fetched ${fmtDate(subscriptions.updated)}. API cost per index task: ${AA}; median agent-session cost: ${ARENA}.`}
+    >
+      <PlansTable client:visible data={subscriptions} />
     </ChartSection>
 
     <ModelTable client:visible meta={tableMeta} />

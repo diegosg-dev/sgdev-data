@@ -26,8 +26,8 @@
       "costPerTask": 26.5386,
       "inputPrice": 8,
       "outputPrice": 40,
-      "tokensPerSecond": 92,
-      "ttftSeconds": 193.8,
+      "tokensPerSecond": 93,
+      "ttftSeconds": 211.8,
       "variants": [
         {
           "effort": "Low",
@@ -51,13 +51,13 @@
           "effort": "Xhigh",
           "intelligence": 62.2,
           "costPerTask": 14.8286,
-          "tokensPerSecond": 85
+          "tokensPerSecond": 82
         },
         {
           "effort": "Max",
           "intelligence": 64.8,
           "costPerTask": 26.5386,
-          "tokensPerSecond": 92
+          "tokensPerSecond": 93
         }
       ]
     },
@@ -87,13 +87,13 @@
       "inputPrice": 8,
       "outputPrice": 40,
       "tokensPerSecond": 53,
-      "ttftSeconds": 321.2,
+      "ttftSeconds": 317.1,
       "variants": [
         {
           "effort": "Low",
           "intelligence": 45.7,
           "costPerTask": 0.6617,
-          "tokensPerSecond": 37
+          "tokensPerSecond": 36
         },
         {
           "effort": "Medium",
@@ -147,13 +147,13 @@
       "inputPrice": 3,
       "outputPrice": 15,
       "tokensPerSecond": 123,
-      "ttftSeconds": 113.2,
+      "ttftSeconds": 111.5,
       "variants": [
         {
           "effort": "Low",
           "intelligence": 44.1,
           "costPerTask": 0.8819,
-          "tokensPerSecond": 117
+          "tokensPerSecond": 120
         },
         {
           "effort": "Medium",
@@ -165,7 +165,7 @@
           "effort": "High",
           "intelligence": 59.8,
           "costPerTask": 3.7427,
-          "tokensPerSecond": 114
+          "tokensPerSecond": 116
         },
         {
           "effort": "Xhigh",
@@ -200,8 +200,8 @@
       "costPerTask": 7.7555,
       "inputPrice": 4,
       "outputPrice": 20,
-      "tokensPerSecond": 77,
-      "ttftSeconds": 122.1,
+      "tokensPerSecond": 76,
+      "ttftSeconds": 129.5,
       "variants": [
         {
           "effort": "Medium",
@@ -213,13 +213,13 @@
           "effort": "Low",
           "intelligence": 54.2,
           "costPerTask": 7.1866,
-          "tokensPerSecond": 67
+          "tokensPerSecond": 69
         },
         {
           "effort": "High",
           "intelligence": 60.1,
           "costPerTask": 7.7555,
-          "tokensPerSecond": 77
+          "tokensPerSecond": 76
         }
       ]
     },
@@ -249,7 +249,7 @@
       "inputPrice": 4,
       "outputPrice": 20,
       "tokensPerSecond": 97,
-      "ttftSeconds": 610.2,
+      "ttftSeconds": 609.7,
       "variants": [
         {
           "effort": "Low",
@@ -261,19 +261,19 @@
           "effort": "Medium",
           "intelligence": 48.3,
           "costPerTask": 2.4511,
-          "tokensPerSecond": 75
+          "tokensPerSecond": 77
         },
         {
           "effort": "High",
           "intelligence": 51.8,
           "costPerTask": 3.4647,
-          "tokensPerSecond": 77
+          "tokensPerSecond": 78
         },
         {
           "effort": "Xhigh",
           "intelligence": 57.5,
           "costPerTask": 6.0472,
-          "tokensPerSecond": 83
+          "tokensPerSecond": 82
         },
         {
           "effort": "Max",
@@ -308,8 +308,8 @@
       "costPerTask": 1.0144,
       "inputPrice": 2,
       "outputPrice": 10,
-      "tokensPerSecond": 82,
-      "ttftSeconds": 209.6,
+      "tokensPerSecond": 86,
+      "ttftSeconds": 211.7,
       "variants": [
         {
           "effort": "Low",
@@ -339,7 +339,7 @@
           "effort": "Max",
           "intelligence": 57.3,
           "costPerTask": 1.0144,
-          "tokensPerSecond": 82
+          "tokensPerSecond": 86
         }
       ]
     },
@@ -368,8 +368,8 @@
       "costPerTask": 6.2447,
       "inputPrice": 10,
       "outputPrice": 50,
-      "tokensPerSecond": 67,
-      "ttftSeconds": 331.4,
+      "tokensPerSecond": 74,
+      "ttftSeconds": 318.2,
       "variants": [
         {
           "effort": "Low",
@@ -381,7 +381,7 @@
           "effort": "Medium",
           "intelligence": 51.7,
           "costPerTask": 2.7324,
-          "tokensPerSecond": 53
+          "tokensPerSecond": 51
         },
         {
           "effort": "High",
@@ -399,7 +399,7 @@
           "effort": "Max",
           "intelligence": 56.9,
           "costPerTask": 6.2447,
-          "tokensPerSecond": 67
+          "tokensPerSecond": 74
         }
       ]
     },
@@ -429,13 +429,13 @@
       "inputPrice": 2,
       "outputPrice": 10,
       "tokensPerSecond": 133,
-      "ttftSeconds": 428.7,
+      "ttftSeconds": 400.9,
       "variants": [
         {
           "effort": "Low",
           "intelligence": 25.6,
           "costPerTask": 0.5113,
-          "tokensPerSecond": 97
+          "tokensPerSecond": 96
         },
         {
           "effort": "Medium",
@@ -488,8 +488,8 @@
       "costPerTask": 1.2721,
       "inputPrice": 2,
       "outputPrice": 10,
-      "tokensPerSecond": 73,
-      "ttftSeconds": 303.8,
+      "tokensPerSecond": 67,
+      "ttftSeconds": 309.1,
       "variants": [
         {
           "effort": "Low",
@@ -519,7 +519,7 @@
           "effort": "Max",
           "intelligence": 54.7,
           "costPerTask": 1.2721,
-          "tokensPerSecond": 73
+          "tokensPerSecond": 67
         }
       ]
     },
@@ -548,8 +548,8 @@
       "costPerTask": 3.1602,
       "inputPrice": 1.5,
       "outputPrice": 7.5,
-      "tokensPerSecond": 224,
-      "ttftSeconds": 70.7,
+      "tokensPerSecond": 226,
+      "ttftSeconds": 63.3,
       "variants": [
         {
           "effort": "Low",
@@ -561,7 +561,7 @@
           "effort": "Medium",
           "intelligence": 41.1,
           "costPerTask": 0.798,
-          "tokensPerSecond": 220
+          "tokensPerSecond": 213
         },
         {
           "effort": "High",
@@ -573,7 +573,7 @@
           "effort": "Xhigh",
           "intelligence": 54.1,
           "costPerTask": 3.1602,
-          "tokensPerSecond": 224
+          "tokensPerSecond": 226
         }
       ]
     },
@@ -603,7 +603,7 @@
       "inputPrice": 1,
       "outputPrice": 5,
       "tokensPerSecond": 102,
-      "ttftSeconds": 342.8,
+      "ttftSeconds": 342.4,
       "variants": [
         {
           "effort": "Low",
@@ -627,7 +627,7 @@
           "effort": "High",
           "intelligence": 42.5,
           "costPerTask": 0.2593,
-          "tokensPerSecond": 77
+          "tokensPerSecond": 78
         },
         {
           "effort": "Xhigh",
@@ -669,7 +669,7 @@
       "inputPrice": 4,
       "outputPrice": 20,
       "tokensPerSecond": 100,
-      "ttftSeconds": 51.6,
+      "ttftSeconds": 49.1,
       "variants": [
         {
           "effort": "High",
@@ -681,7 +681,7 @@
           "effort": "Medium",
           "intelligence": 47.7,
           "costPerTask": 8.6292,
-          "tokensPerSecond": 97
+          "tokensPerSecond": 101
         }
       ]
     },
@@ -710,8 +710,8 @@
       "costPerTask": 10.8475,
       "inputPrice": 10,
       "outputPrice": 50,
-      "tokensPerSecond": 61,
-      "ttftSeconds": 91.9,
+      "tokensPerSecond": 60,
+      "ttftSeconds": 100.8,
       "variants": [
         {
           "effort": "Low",
@@ -735,7 +735,7 @@
           "effort": "Xhigh",
           "intelligence": 50,
           "costPerTask": 10.8475,
-          "tokensPerSecond": 61
+          "tokensPerSecond": 60
         },
         {
           "effort": "Max",
@@ -771,7 +771,7 @@
       "inputPrice": 2,
       "outputPrice": 10,
       "tokensPerSecond": 32,
-      "ttftSeconds": 66.6,
+      "ttftSeconds": 66.4,
       "variants": [
         {
           "effort": null,
@@ -807,7 +807,7 @@
       "inputPrice": 5,
       "outputPrice": 25,
       "tokensPerSecond": 51,
-      "ttftSeconds": 62.2,
+      "ttftSeconds": 66.7,
       "variants": [
         {
           "effort": "Max",
@@ -843,7 +843,7 @@
       "inputPrice": 2,
       "outputPrice": 10,
       "tokensPerSecond": 157,
-      "ttftSeconds": 78.7,
+      "ttftSeconds": 84.7,
       "variants": [
         {
           "effort": "Max",
@@ -879,13 +879,13 @@
       "inputPrice": 4,
       "outputPrice": 20,
       "tokensPerSecond": 83,
-      "ttftSeconds": 69,
+      "ttftSeconds": 72.7,
       "variants": [
         {
           "effort": "High",
           "intelligence": 40.5,
           "costPerTask": 4.5605,
-          "tokensPerSecond": 83
+          "tokensPerSecond": 82
         },
         {
           "effort": "Max",
@@ -920,14 +920,56 @@
       "costPerTask": 3.2681,
       "inputPrice": 1.5,
       "outputPrice": 4.5,
-      "tokensPerSecond": 88,
-      "ttftSeconds": 25.6,
+      "tokensPerSecond": 89,
+      "ttftSeconds": 25.2,
       "variants": [
         {
           "effort": null,
           "intelligence": 42.8,
           "costPerTask": 3.2681,
-          "tokensPerSecond": 88
+          "tokensPerSecond": 89
+        }
+      ]
+    },
+    {
+      "key": "step-5",
+      "name": "Step 5",
+      "creator": "StepFun",
+      "openWeights": false,
+      "releaseDate": "2026-09-18",
+      "effort": null,
+      "intelligence": 40.4,
+      "arenaScore": 1449,
+      "arenaCoding": 1504,
+      "arenaMath": 1475,
+      "arenaHardPrompts": 1478,
+      "agent": {
+        "score": -0.052,
+        "ciLower": -0.066,
+        "ciUpper": -0.037,
+        "rank": 50,
+        "sessions": 17259,
+        "effort": null,
+        "costPerTask": 0.5878,
+        "outputTokensPerTask": 41959
+      },
+      "costPerTask": 2.5331,
+      "inputPrice": 1,
+      "outputPrice": 2.7,
+      "tokensPerSecond": 93,
+      "ttftSeconds": 24.2,
+      "variants": [
+        {
+          "effort": null,
+          "intelligence": 40.4,
+          "costPerTask": 2.5331,
+          "tokensPerSecond": 93
+        },
+        {
+          "effort": null,
+          "intelligence": 28.5,
+          "costPerTask": 3.9376,
+          "tokensPerSecond": 110
         }
       ]
     },
@@ -956,14 +998,14 @@
       "costPerTask": 2.3858,
       "inputPrice": 1.25,
       "outputPrice": 4.25,
-      "tokensPerSecond": 142,
-      "ttftSeconds": 46.7,
+      "tokensPerSecond": 156,
+      "ttftSeconds": 46.5,
       "variants": [
         {
           "effort": "Max",
           "intelligence": 36.6,
           "costPerTask": 2.3858,
-          "tokensPerSecond": 142
+          "tokensPerSecond": 156
         }
       ]
     },
@@ -993,7 +1035,7 @@
       "inputPrice": 0.1,
       "outputPrice": 0.5,
       "tokensPerSecond": 238,
-      "ttftSeconds": 327.1,
+      "ttftSeconds": 293.3,
       "variants": [
         {
           "effort": "Low",
@@ -1005,19 +1047,19 @@
           "effort": "Medium",
           "intelligence": 24.6,
           "costPerTask": 0.0918,
-          "tokensPerSecond": 159
+          "tokensPerSecond": 161
         },
         {
           "effort": "High",
           "intelligence": 30,
           "costPerTask": 0.1586,
-          "tokensPerSecond": 169
+          "tokensPerSecond": 172
         },
         {
           "effort": "Xhigh",
           "intelligence": 34.6,
           "costPerTask": 0.2484,
-          "tokensPerSecond": 181
+          "tokensPerSecond": 180
         },
         {
           "effort": "Max",
@@ -1053,13 +1095,13 @@
       "inputPrice": 0.1,
       "outputPrice": 0.5,
       "tokensPerSecond": 502,
-      "ttftSeconds": 11.9,
+      "ttftSeconds": 12.1,
       "variants": [
         {
           "effort": "Xhigh",
           "intelligence": 34.2,
           "costPerTask": 0.1162,
-          "tokensPerSecond": 436
+          "tokensPerSecond": 463
         },
         {
           "effort": "Max",
@@ -1095,19 +1137,19 @@
       "inputPrice": 2,
       "outputPrice": 6,
       "tokensPerSecond": 85,
-      "ttftSeconds": 35.8,
+      "ttftSeconds": 50.5,
       "variants": [
         {
           "effort": "Low",
           "intelligence": 31.1,
           "costPerTask": 2.9222,
-          "tokensPerSecond": 69
+          "tokensPerSecond": 71
         },
         {
           "effort": "High",
           "intelligence": 35.2,
           "costPerTask": 6.1836,
-          "tokensPerSecond": 75
+          "tokensPerSecond": 80
         },
         {
           "effort": "Xhigh",
@@ -1170,7 +1212,7 @@
       "inputPrice": 2,
       "outputPrice": 6,
       "tokensPerSecond": 41,
-      "ttftSeconds": 51.3,
+      "ttftSeconds": 51.8,
       "variants": [
         {
           "effort": "0902",
@@ -1205,26 +1247,26 @@
       "costPerTask": 0.6021,
       "inputPrice": 0.3,
       "outputPrice": 1.2,
-      "tokensPerSecond": 190,
-      "ttftSeconds": 11.3,
+      "tokensPerSecond": 188,
+      "ttftSeconds": 11.4,
       "variants": [
         {
           "effort": "Non-reasoning",
           "intelligence": 18.5,
           "costPerTask": 0.4254,
-          "tokensPerSecond": 186
+          "tokensPerSecond": 187
         },
         {
           "effort": "High",
           "intelligence": 28.7,
           "costPerTask": 0.4562,
-          "tokensPerSecond": 189
+          "tokensPerSecond": 184
         },
         {
           "effort": "Max",
           "intelligence": 32.4,
           "costPerTask": 0.6021,
-          "tokensPerSecond": 190
+          "tokensPerSecond": 188
         }
       ]
     },
@@ -1254,7 +1296,7 @@
       "inputPrice": 2,
       "outputPrice": 12,
       "tokensPerSecond": 117,
-      "ttftSeconds": 154.6,
+      "ttftSeconds": 141.8,
       "variants": [
         {
           "effort": "Max",
@@ -1290,7 +1332,7 @@
       "inputPrice": 1.4,
       "outputPrice": 4.4,
       "tokensPerSecond": 86,
-      "ttftSeconds": 24.4,
+      "ttftSeconds": 24.5,
       "variants": [
         {
           "effort": "Low",
@@ -1358,14 +1400,14 @@
       "costPerTask": 4.68,
       "inputPrice": 2,
       "outputPrice": 6,
-      "tokensPerSecond": 76,
-      "ttftSeconds": 28.8,
+      "tokensPerSecond": 82,
+      "ttftSeconds": 28.5,
       "variants": [
         {
           "effort": "Xhigh",
           "intelligence": 31,
           "costPerTask": 4.68,
-          "tokensPerSecond": 76
+          "tokensPerSecond": 82
         }
       ]
     },
@@ -1394,7 +1436,7 @@
       "costPerTask": 3.0217,
       "inputPrice": 0.75,
       "outputPrice": 3.75,
-      "tokensPerSecond": 110,
+      "tokensPerSecond": 109,
       "ttftSeconds": 28.2,
       "variants": [
         {
@@ -1407,7 +1449,7 @@
           "effort": "High",
           "intelligence": 30.7,
           "costPerTask": 3.0217,
-          "tokensPerSecond": 110
+          "tokensPerSecond": 109
         }
       ]
     },
@@ -1473,7 +1515,7 @@
       "inputPrice": 0.435,
       "outputPrice": 0.87,
       "tokensPerSecond": 44,
-      "ttftSeconds": 48.2,
+      "ttftSeconds": 48.1,
       "variants": [
         {
           "effort": null,
@@ -1535,50 +1577,14 @@
       "costPerTask": 0.492,
       "inputPrice": 0.15,
       "outputPrice": 0.6,
-      "tokensPerSecond": 137,
-      "ttftSeconds": 15.7,
+      "tokensPerSecond": 135,
+      "ttftSeconds": 15.8,
       "variants": [
         {
           "effort": null,
           "intelligence": 29.1,
           "costPerTask": 0.492,
-          "tokensPerSecond": 137
-        }
-      ]
-    },
-    {
-      "key": "step-5",
-      "name": "Step 5 Preview",
-      "creator": "StepFun",
-      "openWeights": false,
-      "releaseDate": "2026-09-18",
-      "effort": null,
-      "intelligence": 28.5,
-      "arenaScore": 1449,
-      "arenaCoding": 1504,
-      "arenaMath": 1475,
-      "arenaHardPrompts": 1478,
-      "agent": {
-        "score": -0.052,
-        "ciLower": -0.066,
-        "ciUpper": -0.037,
-        "rank": 50,
-        "sessions": 17259,
-        "effort": null,
-        "costPerTask": 0.5878,
-        "outputTokensPerTask": 41959
-      },
-      "costPerTask": 3.9376,
-      "inputPrice": 1,
-      "outputPrice": 2.7,
-      "tokensPerSecond": 110,
-      "ttftSeconds": 21.6,
-      "variants": [
-        {
-          "effort": null,
-          "intelligence": 28.5,
-          "costPerTask": 3.9376,
-          "tokensPerSecond": 110
+          "tokensPerSecond": 135
         }
       ]
     },
@@ -1643,20 +1649,20 @@
       "costPerTask": 0.152,
       "inputPrice": 0.1,
       "outputPrice": 0.5,
-      "tokensPerSecond": 169,
-      "ttftSeconds": 84.6,
+      "tokensPerSecond": 168,
+      "ttftSeconds": 84.2,
       "variants": [
         {
           "effort": "Low",
           "intelligence": 9.7,
           "costPerTask": 0.0051,
-          "tokensPerSecond": 151
+          "tokensPerSecond": 150
         },
         {
           "effort": "Medium",
           "intelligence": 18.5,
           "costPerTask": 0.0422,
-          "tokensPerSecond": 144
+          "tokensPerSecond": 143
         },
         {
           "effort": "Non-reasoning",
@@ -1668,19 +1674,19 @@
           "effort": "High",
           "intelligence": 21.5,
           "costPerTask": 0.0729,
-          "tokensPerSecond": 155
+          "tokensPerSecond": 152
         },
         {
           "effort": "Xhigh",
           "intelligence": 23.5,
           "costPerTask": 0.1041,
-          "tokensPerSecond": 157
+          "tokensPerSecond": 155
         },
         {
           "effort": "Max",
           "intelligence": 27.9,
           "costPerTask": 0.152,
-          "tokensPerSecond": 169
+          "tokensPerSecond": 168
         }
       ]
     },
@@ -1710,7 +1716,7 @@
       "inputPrice": 0.15,
       "outputPrice": 0.5,
       "tokensPerSecond": 64,
-      "ttftSeconds": 32.8,
+      "ttftSeconds": 32.7,
       "variants": [
         {
           "effort": "Max",
@@ -1745,14 +1751,14 @@
       "costPerTask": 0.1285,
       "inputPrice": 0.14,
       "outputPrice": 0.28,
-      "tokensPerSecond": 41,
-      "ttftSeconds": 51.1,
+      "tokensPerSecond": 40,
+      "ttftSeconds": 52,
       "variants": [
         {
           "effort": null,
           "intelligence": 26.8,
           "costPerTask": 0.1285,
-          "tokensPerSecond": 41
+          "tokensPerSecond": 40
         }
       ]
     },
@@ -1781,26 +1787,26 @@
       "costPerTask": 2.0617,
       "inputPrice": 0.7,
       "outputPrice": 2.1,
-      "tokensPerSecond": 95,
-      "ttftSeconds": 22.5,
+      "tokensPerSecond": 91,
+      "ttftSeconds": 23.6,
       "variants": [
         {
           "effort": "Medium",
           "intelligence": 23.1,
           "costPerTask": 1.4121,
-          "tokensPerSecond": 96
+          "tokensPerSecond": 94
         },
         {
           "effort": "High",
           "intelligence": 26.1,
           "costPerTask": 2.0617,
-          "tokensPerSecond": 95
+          "tokensPerSecond": 91
         },
         {
           "effort": null,
           "intelligence": 25.2,
           "costPerTask": 4.2089,
-          "tokensPerSecond": 98
+          "tokensPerSecond": 96
         }
       ]
     },
@@ -1820,14 +1826,14 @@
       "costPerTask": 1.7657,
       "inputPrice": 1.25,
       "outputPrice": 4.25,
-      "tokensPerSecond": 241,
+      "tokensPerSecond": 242,
       "ttftSeconds": 8.9,
       "variants": [
         {
           "effort": "Xhigh",
           "intelligence": 24.9,
           "costPerTask": 1.7657,
-          "tokensPerSecond": 241
+          "tokensPerSecond": 242
         }
       ]
     },
@@ -1847,14 +1853,14 @@
       "costPerTask": 0.4515,
       "inputPrice": 0.1,
       "outputPrice": 0.3,
-      "tokensPerSecond": 184,
-      "ttftSeconds": 12.8,
+      "tokensPerSecond": 179,
+      "ttftSeconds": 12.9,
       "variants": [
         {
           "effort": null,
           "intelligence": 24.1,
           "costPerTask": 0.4515,
-          "tokensPerSecond": 184
+          "tokensPerSecond": 179
         }
       ]
     },
@@ -1875,7 +1881,7 @@
       "inputPrice": 0.2,
       "outputPrice": 1.2,
       "tokensPerSecond": 121,
-      "ttftSeconds": 110.2,
+      "ttftSeconds": 113.9,
       "variants": [
         {
           "effort": "Max",
@@ -1929,7 +1935,7 @@
       "inputPrice": 1.32,
       "outputPrice": 3.96,
       "tokensPerSecond": 82,
-      "ttftSeconds": 26,
+      "ttftSeconds": 25.9,
       "variants": [
         {
           "effort": "High",
@@ -1941,7 +1947,7 @@
           "effort": "Non-reasoning",
           "intelligence": 12.6,
           "costPerTask": 0.977,
-          "tokensPerSecond": 84
+          "tokensPerSecond": 87
         },
         {
           "effort": "Max",
@@ -1976,8 +1982,8 @@
       "costPerTask": 3.5323,
       "inputPrice": 0.5,
       "outputPrice": 3,
-      "tokensPerSecond": 64,
-      "ttftSeconds": 34.2,
+      "tokensPerSecond": 67,
+      "ttftSeconds": 33.2,
       "variants": [
         {
           "effort": "Low",
@@ -1995,13 +2001,13 @@
           "effort": "Xhigh",
           "intelligence": 20.1,
           "costPerTask": 3.5323,
-          "tokensPerSecond": 64
+          "tokensPerSecond": 67
         },
         {
           "effort": "Non-reasoning",
           "intelligence": 10,
           "costPerTask": 4.6287,
-          "tokensPerSecond": 69
+          "tokensPerSecond": 70
         }
       ]
     },
@@ -2030,14 +2036,14 @@
       "costPerTask": 0.5865,
       "inputPrice": 0.15,
       "outputPrice": 0.5,
-      "tokensPerSecond": 129,
-      "ttftSeconds": 17.8,
+      "tokensPerSecond": 127,
+      "ttftSeconds": 18.1,
       "variants": [
         {
           "effort": null,
           "intelligence": 20.1,
           "costPerTask": 0.5865,
-          "tokensPerSecond": 129
+          "tokensPerSecond": 127
         }
       ]
     },
@@ -2066,14 +2072,14 @@
       "costPerTask": 1.291,
       "inputPrice": 0.3,
       "outputPrice": 1.2,
-      "tokensPerSecond": 119,
-      "ttftSeconds": 18.7,
+      "tokensPerSecond": 115,
+      "ttftSeconds": 19.1,
       "variants": [
         {
           "effort": null,
           "intelligence": 19,
           "costPerTask": 1.291,
-          "tokensPerSecond": 119
+          "tokensPerSecond": 115
         }
       ]
     },
@@ -2093,14 +2099,14 @@
       "costPerTask": 0.2844,
       "inputPrice": 0.4,
       "outputPrice": 1.2,
-      "tokensPerSecond": 413,
-      "ttftSeconds": 5.3,
+      "tokensPerSecond": 412,
+      "ttftSeconds": 5.4,
       "variants": [
         {
           "effort": null,
           "intelligence": 17.7,
           "costPerTask": 0.2844,
-          "tokensPerSecond": 413
+          "tokensPerSecond": 412
         }
       ]
     },
@@ -2129,14 +2135,14 @@
       "costPerTask": 2.3688,
       "inputPrice": 3,
       "outputPrice": 15,
-      "tokensPerSecond": 47,
-      "ttftSeconds": 46.2,
+      "tokensPerSecond": 45,
+      "ttftSeconds": 47.3,
       "variants": [
         {
           "effort": "Low",
           "intelligence": 17.4,
           "costPerTask": 2.3688,
-          "tokensPerSecond": 47
+          "tokensPerSecond": 45
         }
       ]
     },
@@ -2156,14 +2162,14 @@
       "costPerTask": 1.3347,
       "inputPrice": 0.3,
       "outputPrice": 1.2,
-      "tokensPerSecond": 125,
-      "ttftSeconds": 18,
+      "tokensPerSecond": 132,
+      "ttftSeconds": 17.1,
       "variants": [
         {
           "effort": null,
           "intelligence": 14.2,
           "costPerTask": 1.3347,
-          "tokensPerSecond": 125
+          "tokensPerSecond": 132
         }
       ]
     },
@@ -2210,14 +2216,14 @@
       "costPerTask": 0.5453,
       "inputPrice": 0.15,
       "outputPrice": 0.5,
-      "tokensPerSecond": 418,
-      "ttftSeconds": 5.4,
+      "tokensPerSecond": 410,
+      "ttftSeconds": 5.5,
       "variants": [
         {
           "effort": null,
           "intelligence": 13.6,
           "costPerTask": 0.5453,
-          "tokensPerSecond": 418
+          "tokensPerSecond": 410
         }
       ]
     },
@@ -2253,7 +2259,7 @@
           "effort": "High",
           "intelligence": 9.6,
           "costPerTask": 0.0614,
-          "tokensPerSecond": 187
+          "tokensPerSecond": 188
         },
         {
           "effort": null,
@@ -2289,13 +2295,13 @@
       "inputPrice": 1,
       "outputPrice": 4.05,
       "tokensPerSecond": 171,
-      "ttftSeconds": 14.2,
+      "ttftSeconds": 14.4,
       "variants": [
         {
           "effort": "High",
           "intelligence": 11,
           "costPerTask": 0.617,
-          "tokensPerSecond": 160
+          "tokensPerSecond": 150
         },
         {
           "effort": "Xhigh",
@@ -2321,14 +2327,14 @@
       "costPerTask": 2.5044,
       "inputPrice": 0.55,
       "outputPrice": 2.3,
-      "tokensPerSecond": 290,
+      "tokensPerSecond": 288,
       "ttftSeconds": 9,
       "variants": [
         {
           "effort": "Reasoning",
           "intelligence": 11.8,
           "costPerTask": 2.5044,
-          "tokensPerSecond": 290
+          "tokensPerSecond": 288
         }
       ]
     },
@@ -2348,14 +2354,14 @@
       "costPerTask": 0.6929,
       "inputPrice": 0.3,
       "outputPrice": 2.5,
-      "tokensPerSecond": 419,
-      "ttftSeconds": 6.6,
+      "tokensPerSecond": 410,
+      "ttftSeconds": 6.8,
       "variants": [
         {
           "effort": null,
           "intelligence": 11.7,
           "costPerTask": 0.6929,
-          "tokensPerSecond": 419
+          "tokensPerSecond": 410
         }
       ]
     },
@@ -2376,7 +2382,7 @@
       "inputPrice": 1,
       "outputPrice": 5,
       "tokensPerSecond": 87,
-      "ttftSeconds": 14.8,
+      "ttftSeconds": 13.2,
       "variants": [
         {
           "effort": "Reasoning",
@@ -2402,14 +2408,14 @@
       "costPerTask": 0.1494,
       "inputPrice": 0.3,
       "outputPrice": 1.2,
-      "tokensPerSecond": 98,
-      "ttftSeconds": 21.2,
+      "tokensPerSecond": 96,
+      "ttftSeconds": 21.5,
       "variants": [
         {
           "effort": "High",
           "intelligence": 6.3,
           "costPerTask": 0.1494,
-          "tokensPerSecond": 98
+          "tokensPerSecond": 96
         }
       ]
     },
@@ -2430,7 +2436,7 @@
       "inputPrice": 0.25,
       "outputPrice": 1.5,
       "tokensPerSecond": 323,
-      "ttftSeconds": 5.1,
+      "ttftSeconds": 5.2,
       "variants": [
         {
           "effort": null,
@@ -2456,14 +2462,14 @@
       "costPerTask": 0.1732,
       "inputPrice": 0.08,
       "outputPrice": 0.2,
-      "tokensPerSecond": 427,
+      "tokensPerSecond": 429,
       "ttftSeconds": 4.9,
       "variants": [
         {
           "effort": null,
           "intelligence": 6,
           "costPerTask": 0.1732,
-          "tokensPerSecond": 427
+          "tokensPerSecond": 429
         }
       ]
     },
@@ -2483,14 +2489,14 @@
       "costPerTask": 0.2377,
       "inputPrice": 0.06,
       "outputPrice": 0.2,
-      "tokensPerSecond": 355,
-      "ttftSeconds": 6.2,
+      "tokensPerSecond": 364,
+      "ttftSeconds": 6,
       "variants": [
         {
           "effort": null,
           "intelligence": 5.5,
           "costPerTask": 0.2377,
-          "tokensPerSecond": 355
+          "tokensPerSecond": 364
         }
       ]
     },
@@ -2519,14 +2525,14 @@
       "costPerTask": 1.0391,
       "inputPrice": 1.5,
       "outputPrice": 7.5,
-      "tokensPerSecond": 173,
-      "ttftSeconds": 14,
+      "tokensPerSecond": 176,
+      "ttftSeconds": 13.9,
       "variants": [
         {
           "effort": null,
           "intelligence": 4.6,
           "costPerTask": 1.0391,
-          "tokensPerSecond": 173
+          "tokensPerSecond": 176
         }
       ]
     },
@@ -2547,7 +2553,7 @@
       "inputPrice": 0.15,
       "outputPrice": 0.6,
       "tokensPerSecond": 179,
-      "ttftSeconds": 12,
+      "ttftSeconds": 11.9,
       "variants": [
         {
           "effort": "Reasoning",
@@ -2573,14 +2579,14 @@
       "costPerTask": 0.1927,
       "inputPrice": 0.095,
       "outputPrice": 0.32,
-      "tokensPerSecond": 119,
-      "ttftSeconds": 17.6,
+      "tokensPerSecond": 113,
+      "ttftSeconds": 18.6,
       "variants": [
         {
           "effort": "Reasoning",
           "intelligence": 4,
           "costPerTask": 0.1927,
-          "tokensPerSecond": 119
+          "tokensPerSecond": 113
         }
       ]
     },
@@ -2600,14 +2606,14 @@
       "costPerTask": 0.3453,
       "inputPrice": 0.15,
       "outputPrice": 0.6,
-      "tokensPerSecond": 252,
+      "tokensPerSecond": 253,
       "ttftSeconds": 8.7,
       "variants": [
         {
           "effort": "High",
           "intelligence": 3.8,
           "costPerTask": 0.3453,
-          "tokensPerSecond": 252
+          "tokensPerSecond": 253
         }
       ]
     },
@@ -2627,16 +2633,270 @@
       "costPerTask": 0.1237,
       "inputPrice": 0.1,
       "outputPrice": 0.5,
-      "tokensPerSecond": 431,
-      "ttftSeconds": 4.9,
+      "tokensPerSecond": 430,
+      "ttftSeconds": 5,
       "variants": [
         {
           "effort": null,
           "intelligence": 1.7,
           "costPerTask": 0.1237,
-          "tokensPerSecond": 431
+          "tokensPerSecond": 430
         }
       ]
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT Pro",
+      "provider": "OpenAI",
+      "tier": "premium",
+      "priceMonthly": 200,
+      "modelName": "GPT-6 Astra (max)",
+      "intelligence": 56.9
+    },
+    {
+      "id": "chatgpt-plus",
+      "name": "ChatGPT Plus",
+      "provider": "OpenAI",
+      "tier": "standard",
+      "priceMonthly": 20,
+      "modelName": "GPT-6 Sol (max)",
+      "intelligence": 44.1
+    },
+    {
+      "id": "chatgpt-free",
+      "name": "ChatGPT Free",
+      "provider": "OpenAI",
+      "tier": "free",
+      "priceMonthly": 0,
+      "modelName": "GPT-5.6 Luna (max)",
+      "intelligence": 23.8
+    },
+    {
+      "id": "claude-pro",
+      "name": "Claude Pro",
+      "provider": "Anthropic",
+      "tier": "standard",
+      "priceMonthly": 20,
+      "modelName": "Claude Opus 5.5 (max)",
+      "intelligence": 59.1
+    },
+    {
+      "id": "claude-free",
+      "name": "Claude Free",
+      "provider": "Anthropic",
+      "tier": "free",
+      "priceMonthly": 0,
+      "modelName": "Claude Sonnet 5.5 (max)",
+      "intelligence": 54.7
+    },
+    {
+      "id": "gemini-advanced",
+      "name": "Google AI Pro",
+      "provider": "Google",
+      "tier": "standard",
+      "priceMonthly": 19.99,
+      "modelName": "Gemini 4 Neon (xhigh)",
+      "intelligence": 61.5
+    },
+    {
+      "id": "gemini-free",
+      "name": "Gemini Free",
+      "provider": "Google",
+      "tier": "free",
+      "priceMonthly": 0,
+      "modelName": "Gemini 4 Hydrogen (xhigh)",
+      "intelligence": 54.1
+    },
+    {
+      "id": "gemini-plus",
+      "name": "Google AI Plus",
+      "provider": "Google",
+      "tier": "standard",
+      "priceMonthly": 4.99,
+      "modelName": "Gemini 4 Hydrogen (xhigh)",
+      "intelligence": 54.1
+    },
+    {
+      "id": "perplexity-pro",
+      "name": "Perplexity Pro",
+      "provider": "Perplexity",
+      "tier": "standard",
+      "priceMonthly": 20,
+      "modelName": "Gemini 4 Neon (xhigh)",
+      "intelligence": 61.5
+    },
+    {
+      "id": "perplexity-free",
+      "name": "Perplexity Free",
+      "provider": "Perplexity",
+      "tier": "free",
+      "priceMonthly": 0,
+      "modelName": "Sonar 2",
+      "intelligence": null
+    },
+    {
+      "id": "meta-ai",
+      "name": "Meta AI",
+      "provider": "Meta",
+      "tier": "free",
+      "priceMonthly": 0,
+      "modelName": "Muse Spark 1.1 (xhigh)",
+      "intelligence": null
+    },
+    {
+      "id": "muse-power",
+      "name": "Muse Power",
+      "provider": "Meta",
+      "tier": "standard",
+      "priceMonthly": 20,
+      "modelName": "Muse Spark 1.3 (max)",
+      "intelligence": 36.6
+    },
+    {
+      "id": "grok-heavy",
+      "name": "Grok Ultra",
+      "provider": "SpaceXAI",
+      "tier": "premium",
+      "priceMonthly": 200,
+      "modelName": "Grok 4.7 Heavy",
+      "intelligence": null
+    },
+    {
+      "id": "grok-plus",
+      "name": "Grok Super",
+      "provider": "SpaceXAI",
+      "tier": "premium",
+      "priceMonthly": 100,
+      "modelName": "Grok 4.7 (xhigh)",
+      "intelligence": 35.4
+    },
+    {
+      "id": "grok",
+      "name": "Grok Premium",
+      "provider": "SpaceXAI",
+      "tier": "standard",
+      "priceMonthly": 30,
+      "modelName": "Grok 4.7 (xhigh)",
+      "intelligence": 35.4
+    },
+    {
+      "id": "x-plus",
+      "name": "Grok Plus",
+      "provider": "SpaceXAI",
+      "tier": "standard",
+      "priceMonthly": 8,
+      "modelName": "Grok 4.7 (xhigh)",
+      "intelligence": 35.4
+    },
+    {
+      "id": "grok-free",
+      "name": "Grok Free",
+      "provider": "SpaceXAI",
+      "tier": "free",
+      "priceMonthly": 0,
+      "modelName": "Grok 4.6 (high)",
+      "intelligence": null
+    },
+    {
+      "id": "mistral-free",
+      "name": "Mistral Vibe Free",
+      "provider": "Mistral",
+      "tier": "free",
+      "priceMonthly": 0,
+      "modelName": "Mistral Medium 3.5",
+      "intelligence": 4.6
+    },
+    {
+      "id": "chatgpt-go",
+      "name": "ChatGPT Go",
+      "provider": "OpenAI",
+      "tier": "standard",
+      "priceMonthly": 8,
+      "modelName": "GPT-5.6 Luna (max)",
+      "intelligence": 23.8
+    },
+    {
+      "id": "copilot-free",
+      "name": "Microsoft Copilot",
+      "provider": "Microsoft",
+      "tier": "free",
+      "priceMonthly": 0,
+      "modelName": "GPT-5 (high)",
+      "intelligence": null
+    },
+    {
+      "id": "microsoft-365-premium",
+      "name": "Microsoft 365 Premium",
+      "provider": "Microsoft",
+      "tier": "standard",
+      "priceMonthly": 19.99,
+      "modelName": "GPT-5 (high)",
+      "intelligence": null
+    },
+    {
+      "id": "mistral",
+      "name": "Mistral Vibe Pro",
+      "provider": "Mistral",
+      "tier": "standard",
+      "priceMonthly": 14.99,
+      "modelName": "Mistral Medium 3.5",
+      "intelligence": 4.6
+    },
+    {
+      "id": "perplexity-max",
+      "name": "Perplexity Max",
+      "provider": "Perplexity",
+      "tier": "premium",
+      "priceMonthly": 200,
+      "modelName": "Claude Fable 5.2 (max)",
+      "intelligence": 64.8
+    },
+    {
+      "id": "gemini-ultra",
+      "name": "Google AI Ultra",
+      "provider": "Google",
+      "tier": "premium",
+      "priceMonthly": 199.99,
+      "modelName": "Gemini 4 Neon (xhigh)",
+      "intelligence": 61.5
+    },
+    {
+      "id": "claude-max",
+      "name": "Claude Max",
+      "provider": "Anthropic",
+      "tier": "premium",
+      "priceMonthly": 100,
+      "modelName": "Claude Fable 5.2 (max)",
+      "intelligence": 64.8
+    },
+    {
+      "id": "claude-ultra",
+      "name": "Claude Ultra",
+      "provider": "Anthropic",
+      "tier": "premium",
+      "priceMonthly": 200,
+      "modelName": "Claude Fable 5.2 (max)",
+      "intelligence": 64.8
+    },
+    {
+      "id": "deepseek-free",
+      "name": "DeepSeek",
+      "provider": "DeepSeek",
+      "tier": "free",
+      "priceMonthly": 0,
+      "modelName": "DeepSeek V4.1 Flash 1017 (max)",
+      "intelligence": 32.4
+    },
+    {
+      "id": "qwen-free",
+      "name": "Qwen Chat",
+      "provider": "Alibaba",
+      "tier": "free",
+      "priceMonthly": 0,
+      "modelName": "Qwen4 Max",
+      "intelligence": 42.8
     }
   ]
 }

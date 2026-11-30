@@ -1,5 +1,6 @@
 import { parquetMetadata, parquetReadObjects } from "hyparquet";
 import { compressors } from "hyparquet-compressors";
+import { isOpenWeights } from "./normalize.mjs";
 
 // arena.ai (formerly LMArena) leaderboard dataset, CC BY 4.0.
 const BASE = "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/parquet";
@@ -30,11 +31,10 @@ async function readParquet(url, columns) {
  * The full text history is ~1.2M rows; materialising it at once needs ~300 MB of heap,
  * too much for the 512 MB container.
  */
-async function readParquetFiltered(url, columns, keep, { slice = 200_000 } = {}) {
+async function forEachParquetRow(url, columns, onRow, { slice = 200_000 } = {}) {
   const file = await fetchBuffer(url);
   const metadata = parquetMetadata(file);
   const total = Number(metadata.num_rows);
-  const out = [];
   for (let rowStart = 0; rowStart < total; rowStart += slice) {
     const rows = await parquetReadObjects({
       file,
@@ -44,13 +44,13 @@ async function readParquetFiltered(url, columns, keep, { slice = 200_000 } = {})
       rowStart,
       rowEnd: Math.min(rowStart + slice, total),
     });
-    for (const r of rows) if (keep(r)) out.push(r);
+    for (const r of rows) onRow(r);
   }
-  return out;
 }
 
 function textRow(r) {
   return {
+    category: r.category ? String(r.category) : "overall",
     model_name: String(r.model_name).trim(),
     organization: str(r.organization),
     license: str(r.license),
@@ -82,10 +82,25 @@ export async function fetchLmArenaLatest() {
     .sort((a, b) => b.rating - a.rating);
 }
 
-/** Every published text (style control) overall board — for the open-vs-closed history. */
+/** Boards kept for the open-vs-closed history (dataset category → our key). */
+export const HISTORY_BOARDS = { overall: "overall", coding: "coding", math: "math", hard_prompts: "hardPrompts" };
+
+/**
+ * Every published text (style control) board for the history categories, reduced on the fly
+ * to the best open and best closed model per (board date, category): that is all the
+ * open-vs-closed series needs, and it keeps memory flat while streaming ~1.2M rows.
+ */
 export async function fetchLmArenaHistory() {
-  const keep = (r) => r.category === "overall" && validText(r);
-  return (await readParquetFiltered(ARENA_TEXT_FULL_URL, TEXT_COLUMNS, keep)).map(textRow);
+  const leaders = new Map();
+  await forEachParquetRow(ARENA_TEXT_FULL_URL, TEXT_COLUMNS, (r) => {
+    if (!HISTORY_BOARDS[r.category] || !validText(r)) return;
+    const row = textRow(r);
+    const side = isOpenWeights({ license: row.license }) ? "open" : "closed";
+    const id = `${row.leaderboard_publish_date}|${row.category}|${side}`;
+    const prev = leaders.get(id);
+    if (!prev || row.rating > prev.rating) leaders.set(id, row);
+  });
+  return [...leaders.values()];
 }
 
 /** Latest Agent Arena board: aggregate score from real agent sessions + measured cost per task. */

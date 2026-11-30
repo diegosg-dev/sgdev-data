@@ -6,7 +6,8 @@ import path from "node:path";
 import { canonicalizeModelKey, isOpenWeights } from "../normalize.mjs";
 import { enrichFamilies, familyKey, groupFamilies, splitVariantName } from "../families.mjs";
 import { buildOpenGap, summarizeOpenGap } from "../open-gap.mjs";
-import { runEtl } from "../run.mjs";
+import { normalizePlan, parseChatbotsHtml, planLabel } from "../fetch-aa-chatbots.mjs";
+import { joinPlans, runEtl } from "../run.mjs";
 
 const aa = (name, slug, intelligence, costPerTask, creator = "Lab") => ({
   id: slug,
@@ -147,7 +148,7 @@ test("fixture ETL writes only the published files and no raw catalog fields", as
   const snapshotDir = path.join(tmp, "snapshots");
   const { meta } = await runEtl({ fixture: true, outDir, snapshotDir, snapshotDate: "2026-01-01" });
 
-  assert.deepEqual(fs.readdirSync(outDir).sort(), ["meta.json", "models.json", "open-gap.json"]);
+  assert.deepEqual(fs.readdirSync(outDir).sort(), ["meta.json", "models.json", "open-gap.json", "subscriptions.json"]);
   assert.deepEqual(fs.readdirSync(snapshotDir), ["2026-01-01.json"]);
 
   const models = JSON.parse(fs.readFileSync(path.join(outDir, "models.json"), "utf8")).models;
@@ -163,7 +164,83 @@ test("fixture ETL writes only the published files and no raw catalog fields", as
   assert.ok(models.some((m) => m.agent && m.agent.score != null), "expected Agent Arena data");
   assert.ok(models.some((m) => m.arenaCoding != null), "expected arena.ai coding ratings");
   const gap = JSON.parse(fs.readFileSync(path.join(outDir, "open-gap.json"), "utf8"));
-  assert.ok(gap.series.length >= 3);
+  assert.ok(gap.boards.overall.series.length >= 3);
+  assert.ok(gap.boards.overall.summary, "expected an overall board summary");
   assert.equal(meta.sources.arena.license, "CC BY 4.0");
+
+  const subs = JSON.parse(fs.readFileSync(path.join(outDir, "subscriptions.json"), "utf8"));
+  assert.ok(subs.updated, "subscriptions carry a fetch date");
+  assert.ok(Array.isArray(subs.plans) && subs.plans.length >= 5, "expected the fixture plans");
+  assert.equal(subs.plans.length, meta.counts.subscriptionPlans);
+  for (const p of subs.plans) {
+    assert.ok(["free", "standard", "premium"].includes(p.tier));
+    assert.ok(p.priceMonthly >= 0);
+    assert.ok(!("slug" in p) && !("supportsWebSearch" in p), "raw plan fields leaked");
+    assert.ok(p.api === null || (p.api.key && typeof p.api.costPerTask === "number" || p.api.costPerTask === null));
+  }
+  assert.equal(meta.subscriptionsUpdated, subs.updated);
+});
+
+test("normalizePlan shapes an AA chatbot row, planLabel fills in the app brand", () => {
+  const p = normalizePlan({
+    id: "x-plus",
+    name: "Plus",
+    slug: "x",
+    creatorName: "X Corp",
+    tier: "standard",
+    priceMonthly: 20,
+    priceMonthlyNotes: "billed yearly",
+    modelName: "X Model (max)",
+    model: { release: { slug: "x-model" } },
+    intelligenceIndex: 54.321,
+    featuresScore: 4.47,
+    supportsWebSearch: true,
+    supportsMemory: true,
+  });
+  assert.equal(p.name, "X Plus");
+  assert.equal(p.provider, "X Corp");
+  assert.equal(p.tier, "standard");
+  assert.equal(p.priceMonthly, 20);
+  assert.equal(p.priceNotes, "billed yearly");
+  assert.equal(p.modelName, "X Model (max)");
+  assert.equal(p.modelSlug, "x-model");
+  assert.equal(p.modelEffort, "max");
+  assert.equal(p.intelligence, 54.3);
+  assert.equal(p.features.webSearch, true);
+  assert.equal(p.features.mcp, false);
+  assert.equal(planLabel("Ultra", "grok"), "Grok Ultra");
+  assert.equal(planLabel("Claude Pro", "claude"), "Claude Pro");
+});
+
+test("parseChatbotsHtml finds the plan list in flight data, rejects a changed page", () => {
+  const rows = ["a", "b", "c", "d", "e"].map((id, i) => ({ id, name: `Plan ${id}`, creatorName: "Lab", priceMonthly: i * 10 }));
+  // Next.js flight data: the payload is one JSON string embedded in a JS string literal.
+  const payload = JSON.stringify({ chatbots: rows }).replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  const html = `<script>self.__next_f.push([1,"${payload}"])</script>`;
+  assert.equal(parseChatbotsHtml(html).length, rows.length);
+  assert.throws(() => parseChatbotsHtml("<html>nothing here</html>"), /plan list not found/);
+});
+
+test("joinPlans matches plans to API models by slug and effort", () => {
+  const plan = { modelSlug: "gpt-6-sol", modelEffort: "max", priceMonthly: 20 };
+  const models = [
+    {
+      key: "gpt-6-sol",
+      name: "GPT-6 Sol",
+      openWeights: false,
+      variants: [{ effort: "Max", costPerTask: 2.5 }, { effort: "High", costPerTask: 1 }],
+      agent: { costPerTask: 1.4, effort: "Max" },
+    },
+  ];
+  const [joined] = joinPlans([plan], models);
+  assert.equal(joined.api.key, "gpt-6-sol");
+  assert.equal(joined.api.effort, "Max");
+  assert.equal(joined.api.costPerTask, 2.5);
+  assert.equal(joined.api.agentCostPerTask, 1.4);
+
+  const [miss] = joinPlans([{ modelSlug: "nope", modelEffort: null }], models);
+  assert.equal(miss.api, null);
+  const [offEffort] = joinPlans([{ modelSlug: "gpt-6-sol", modelEffort: "low" }], models);
+  assert.equal(offEffort.api.costPerTask, null, "effort miss falls back to null cost, not another setting");
 });
 

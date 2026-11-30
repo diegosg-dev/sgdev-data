@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 import {
   applySelection,
   bestValue,
+  budgetLadder,
+  bestWithin,
+  rankedWithin,
   defaultSelection,
   effortBucket,
   EFFORT_BUCKETS,
@@ -85,4 +88,38 @@ test("frontierHistory counts only models released by each week", () => {
   assert.equal(h[0].open, null);
   assert.equal(h.at(-1).cheapest[50].name, "MID");
   assert.equal(h.at(-1).open.name, "OPEN");
+});
+
+test("frontierHistory tracks the smartest setting each budget buys over time", () => {
+  const views = applySelection(MODELS, ALL);
+  const h = frontierHistory(views, { endDate: "2026-01-22", minModels: 1, thresholds: [40, 50], budgets: [1] });
+  assert.equal(h[0].smartest[1].name, "BIG"); // only "big": its Low setting fits $1
+  assert.equal(h[0].smartest[1].intelligence, 40);
+  assert.equal(h.at(-1).smartest[1].name, "MID"); // "mid" buys more score for $1
+  assert.equal(h.at(-1).smartest[1].intelligence, 50);
+});
+
+test("bestWithin finds the smartest setting a budget buys, overall or per model", () => {
+  const views = applySelection(MODELS, ALL);
+  assert.equal(bestWithin(views, 1).view.model.key, "mid"); // 50 for $0.5
+  assert.equal(bestWithin(views, 10).variant.effort, "Max"); // "big" at 60 for $10
+  assert.equal(bestWithin(views, 0.05).view.model.key, "tiny");
+  assert.equal(bestWithin(views, 0.001), null);
+
+  const ranked = rankedWithin(views, 5);
+  assert.deepEqual(ranked.map((r) => r.view.model.key), ["big", "mid", "open", "tiny"]); // smartest first
+  assert.equal(ranked[0].variant.effort, "High"); // "big" drops Max: it costs $10
+});
+
+test("budgetLadder splits the smartest buy by licence, unknown counts as neither", () => {
+  const ladder = budgetLadder(applySelection(MODELS, ALL), [0.05, 1, 10]);
+  assert.deepEqual(ladder.map((r) => r.budget), [0.05, 1, 10]);
+  assert.equal(ladder[0].all.view.model.key, "tiny");
+  assert.equal(ladder[0].closed, null); // no closed model under 5¢
+  assert.equal(ladder[0].open, null);
+  assert.equal(ladder[1].all.view.model.key, "mid");
+  assert.equal(ladder[1].closed.view.model.key, "mid");
+  assert.equal(ladder[1].open, null); // "open" costs $2, over the $1 budget
+  assert.equal(ladder[2].all.variant.intelligence, 60);
+  assert.equal(ladder[2].open.view.model.key, "open");
 });

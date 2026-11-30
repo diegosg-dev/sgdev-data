@@ -1,0 +1,148 @@
+[
+  {
+    "id": "chatgpt-plus",
+    "name": "ChatGPT Plus",
+    "slug": "chatgpt",
+    "creatorName": "OpenAI",
+    "tier": "standard",
+    "priceMonthly": 20,
+    "modelName": "GPT-6 Sol (max)",
+    "model": {
+      "release": {
+        "slug": "gpt-6-sol"
+      }
+    },
+    "modelNotes": "This is the Chat model; ChatGPT Work, the agent for longer tasks, adds GPT-6.1 Sol and limited GPT-6 Astra.",
+    "intelligenceIndex": 44.1049959799214,
+    "featuresScore": 4.47,
+    "externalUrl": "https://chatgpt.com/",
+    "supportsWebSearch": true,
+    "supportsDeepResearch": true,
+    "supportsCodeInterpreter": true,
+    "supportsImageGeneration": true,
+    "supportsVideoGeneration": false,
+    "supportsVoiceConversation": true,
+    "supportsMemory": true,
+    "supportsMcp": true
+  },
+  {
+    "id": "chatgpt-free",
+    "name": "ChatGPT Free",
+    "slug": "chatgpt",
+    "creatorName": "OpenAI",
+    "tier": "free",
+    "priceMonthly": 0,
+    "priceMonthlyNotes": "This plan may include advertisements.",
+    "modelName": "GPT-5.6 Luna (max)",
+    "model": {
+      "release": {
+        "slug": "gpt-5-6-luna"
+      }
+    },
+    "modelNotes": "This is the Chat model; ChatGPT Work, the agent for longer tasks, adds limited GPT-6 Luna and GPT-5.6 Terra in the desktop app.",
+    "intelligenceIndex": 23.7902433286348,
+    "featuresScore": 3.47,
+    "externalUrl": "https://chatgpt.com/",
+    "supportsWebSearch": true,
+    "supportsDeepResearch": true,
+    "supportsCodeInterpreter": true,
+    "supportsImageGeneration": true,
+    "supportsVideoGeneration": false,
+    "supportsVoiceConversation": true,
+    "supportsMemory": true,
+    "supportsMcp": false
+  },
+  {
+    "id": "claude-pro",
+    "name": "Claude Pro",
+    "slug": "claude",
+    "creatorName": "Anthropic",
+    "tier": "standard",
+    "priceMonthly": 20,
+    "modelName": "Claude Opus 5.5 (max)",
+    "model": {
+      "release": {
+        "slug": "claude-opus-5-5"
+      }
+    },
+    "intelligenceIndex": 59.1249717392035,
+    "featuresScore": 4.13,
+    "externalUrl": "https://claude.ai/new",
+    "supportsWebSearch": true,
+    "supportsDeepResearch": true,
+    "supportsCodeInterpreter": true,
+    "supportsImageGeneration": false,
+    "supportsVideoGeneration": false,
+    "supportsVoiceConversation": true,
+    "supportsMemory": true,
+    "supportsMcp": true
+  },
+  {
+    "id": "perplexity-free",
+    "name": "Perplexity Free",
+    "slug": "perplexity",
+    "creatorName": "Perplexity",
+    "tier": "free",
+    "priceMonthly": 0,
+    "modelName": "Sonar 2",
+    "modelNotes": "The model cited serves as a reference; however, Perplexity’s free plan dynamically selects the model for each request.",
+    "intelligenceIndex": null,
+    "featuresScore": 2.3,
+    "externalUrl": "https://www.perplexity.ai/",
+    "supportsWebSearch": true,
+    "supportsDeepResearch": true,
+    "supportsCodeInterpreter": false,
+    "supportsImageGeneration": false,
+    "supportsVideoGeneration": false,
+    "supportsVoiceConversation": true,
+    "supportsMemory": false,
+    "supportsMcp": false
+  },
+  {
+    "id": "grok-heavy",
+    "name": "Ultra",
+    "slug": "grok",
+    "creatorName": "SpaceXAI",
+    "tier": "premium",
+    "priceMonthly": 200,
+    "priceMonthlyNotes": "Includes X Premium benefits once you connect your X account.",
+    "modelName": "Grok 4.7 Heavy",
+    "intelligenceIndex": null,
+    "featuresScore": 5,
+    "externalUrl": "https://grok.com/",
+    "supportsWebSearch": true,
+    "supportsDeepResearch": true,
+    "supportsCodeInterpreter": true,
+    "supportsImageGeneration": true,
+    "supportsVideoGeneration": true,
+    "supportsVoiceConversation": true,
+    "supportsMemory": true,
+    "supportsMcp": true
+  },
+  {
+    "id": "claude-max",
+    "name": "Claude Max",
+    "slug": "claude",
+    "creatorName": "Anthropic",
+    "tier": "premium",
+    "priceMonthly": 100,
+    "priceMonthlyNotes": "The former Max 20x plan is now Claude Ultra at $200.",
+    "modelName": "Claude Fable 5.2 (max)",
+    "model": {
+      "release": {
+        "slug": "claude-fable-5-2"
+      }
+    },
+    "intelligenceIndex": 64.7656159586463,
+    "featuresScore": 4.13,
+    "externalUrl": "https://claude.ai/new",
+    "supportsWebSearch": true,
+    "supportsDeepResearch": true,
+    "supportsCodeInterpreter": true,
+    "supportsImageGeneration": false,
+    "supportsVideoGeneration": false,
+    "supportsVoiceConversation": true,
+    "supportsMemory": true,
+    "supportsMcp": true
+  }
+]

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { ThemePalette } from "../useThemePalette";
 
 export const usd = (n: number | null | undefined): string => {
@@ -56,8 +57,38 @@ export function Legend({ items }: { items: LegendItem[] }) {
   );
 }
 
-/** Segmented control for a two/three-way view toggle. */
-export function Toggle<T extends string>({
+/** "5¢", "25¢", "$1", "$2.5": per-task budget labels. */
+export const budgetLabel = (n: number) => (n < 1 ? `${Math.round(n * 100)}¢` : `$${n}`);
+
+/**
+ * The settings strip every chart section uses, in the same place: under the takeaway, above
+ * the legend. Settings change how a chart shows the data, never which models are in it
+ * (that is the page-wide model selector).
+ */
+export function ChartControls({ children }: { children: ReactNode }) {
+  return (
+    <div
+      role="group"
+      aria-label="Chart settings"
+      className="flex flex-wrap items-center gap-x-6 gap-y-2.5 border-y border-[var(--grid)] py-2.5"
+    >
+      {children}
+    </div>
+  );
+}
+
+/** One labelled setting inside ChartControls. */
+export function Setting({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--muted)]">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+/** Segmented control for a view setting. */
+export function Toggle<T extends string | number>({
   value,
   options,
   onChange,
@@ -69,19 +100,19 @@ export function Toggle<T extends string>({
   label: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex border border-[var(--grid)] font-mono text-[11px]">
+    <div role="radiogroup" aria-label={label} className="inline-flex flex-wrap border border-[var(--grid)] font-mono text-[11px]">
       {options.map((o) => (
         <button
-          key={o.value}
+          key={String(o.value)}
           type="button"
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={
-            "px-2.5 py-1 uppercase tracking-[0.06em] transition-colors " +
+            "min-h-[26px] px-2.5 py-1 uppercase tracking-[0.06em] transition-colors " +
             (value === o.value
               ? "bg-[var(--grid)] text-[var(--text)]"
-              : "text-[var(--muted)] hover:text-[var(--text)]")
+              : "text-[var(--muted)] hover:bg-[color-mix(in_srgb,var(--grid)_45%,transparent)] hover:text-[var(--text)]")
           }
         >
           {o.label}

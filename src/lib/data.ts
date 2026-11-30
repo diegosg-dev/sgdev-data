@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { OpenGapData, SiteMeta } from "./schema";
+import type { OpenGapData, SiteMeta, SubscriptionsData } from "./schema";
 
 const DATA_DIR = path.resolve(process.cwd(), "public", "data");
 
@@ -10,6 +10,7 @@ function readJson<T>(filename: string): T {
 
 export const loadMeta = () => readJson<SiteMeta>("meta.json");
 export const loadOpenGap = () => readJson<OpenGapData>("open-gap.json");
+export const loadSubscriptions = () => readJson<SubscriptionsData>("subscriptions.json");
 
 export const usd = (n: number | null | undefined) => {
   if (n == null) return "—";

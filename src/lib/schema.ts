@@ -13,8 +13,10 @@ export interface SiteMeta {
   arenaPublishDate: string | null;
   agentPublishDate: string | null;
   aaIntelligenceIndexVersion: number | null;
-  counts: { aaVariantsFetched: number; familiesScored: number };
-  sources: { intelligence: Source; arena: Source; openRouter: Source };
+  counts: { aaVariantsFetched: number; familiesScored: number; subscriptionPlans?: number };
+  /** When the subscription plan table was last fetched successfully */
+  subscriptionsUpdated?: string | null;
+  sources: { intelligence: Source; arena: Source; subscriptions?: Source; openRouter: Source };
 }
 
 export interface Variant {
@@ -81,14 +83,57 @@ export interface OpenGapPoint {
   gap: number;
 }
 
+export interface OpenGapSummary {
+  date: string;
+  gap: number;
+  gapYearAgo: number;
+  yearAgoDate: string;
+  lagDays: number | null;
+  lagSince: string | null;
+}
+
+export const OPEN_GAP_BOARDS = ["overall", "coding", "math", "hardPrompts"] as const;
+export type OpenGapBoard = (typeof OPEN_GAP_BOARDS)[number];
+
 export interface OpenGapData {
-  summary: {
-    date: string;
-    gap: number;
-    gapYearAgo: number;
-    yearAgoDate: string;
-    lagDays: number | null;
-    lagSince: string | null;
+  /** Overall board summary (headline) */
+  summary: OpenGapSummary | null;
+  boards: Partial<Record<OpenGapBoard, { summary: OpenGapSummary | null; series: OpenGapPoint[] }>>;
+}
+
+export type PlanTier = "free" | "standard" | "premium";
+
+/** A consumer chatbot plan (Artificial Analysis chatbot comparison), joined to API data. */
+export interface Plan {
+  id: string;
+  name: string;
+  provider: string;
+  tier: PlanTier;
+  priceMonthly: number;
+  priceNotes: string | null;
+  modelName: string | null;
+  modelSlug: string | null;
+  modelEffort: string | null;
+  modelNotes: string | null;
+  /** Intelligence Index of the plan's default model */
+  intelligence: number | null;
+  /** AA feature score, 0–5 */
+  featuresScore: number | null;
+  features: Record<"webSearch" | "deepResearch" | "codeInterpreter" | "imageGeneration" | "videoGeneration" | "voice" | "memory" | "mcp", boolean>;
+  url: string | null;
+  /** Same model on the API, if Artificial Analysis measures it */
+  api: {
+    key: string;
+    name: string;
+    openWeights: boolean | null;
+    effort: string | null;
+    costPerTask: number | null;
+    agentCostPerTask: number | null;
+    agentEffort: string | null;
   } | null;
-  series: OpenGapPoint[];
+}
+
+export interface SubscriptionsData {
+  updated: string | null;
+  plans: Plan[];
 }

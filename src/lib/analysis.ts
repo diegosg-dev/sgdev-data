@@ -12,6 +12,15 @@ export type Weights = (typeof WEIGHTS)[number];
 
 export const DEFAULT_TOP_N = 50;
 export const COST_THRESHOLDS = [40, 50, 60];
+/** Per-task budgets for "what does $X buy" (USD). */
+export const BUDGETS = [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10, 25];
+export const DEFAULT_BUDGET = 1;
+/** Budgets tracked over time in the history chart. */
+export const HISTORY_BUDGETS = [0.25, 1, 5];
+
+/** Blended list price per 1M tokens, 3 input : 1 output (the usual chat mix). */
+export const blendedPrice = (m: Pick<Model, "inputPrice" | "outputPrice">): number | null =>
+  m.inputPrice != null && m.outputPrice != null ? (3 * m.inputPrice + m.outputPrice) / 4 : null;
 
 /** Normalise an AA effort label ("Max, Based on GLM-5.3", "0902", null…) into a filter bucket. */
 export function effortBucket(effort: string | null | undefined): EffortBucket {
@@ -70,6 +79,8 @@ export interface Point {
   cost: number;
   tokensPerSecond: number | null;
   release: string | null;
+  /** Model's blended list price per 1M tokens (same for every effort setting) */
+  listPrice: number | null;
 }
 
 export const pointId = (key: string, effort: string | null) => `${key}|${effort ?? ""}`;
@@ -87,6 +98,7 @@ export function toPoints(views: View[]): Point[] {
       cost: v.costPerTask,
       tokensPerSecond: v.tokensPerSecond ?? null,
       release: model.releaseDate,
+      listPrice: blendedPrice(model),
     })),
   );
 }
@@ -134,11 +146,63 @@ export function bestValue(views: View[], share = 0.9): ValuePick | null {
   };
 }
 
+export interface BudgetPick {
+  view: View;
+  variant: Variant;
+}
+
+const smarter = (a: Variant, b: Variant) =>
+  a.intelligence > b.intelligence || (a.intelligence === b.intelligence && a.costPerTask < b.costPerTask);
+
+/** Smartest allowed effort setting of any view that costs at most `budget` per task. */
+export function bestWithin(views: View[], budget: number): BudgetPick | null {
+  let pick: BudgetPick | null = null;
+  for (const view of views) {
+    for (const variant of view.variants) {
+      if (variant.costPerTask <= budget && (!pick || smarter(variant, pick.variant))) pick = { view, variant };
+    }
+  }
+  return pick;
+}
+
+/** Each model's smartest allowed setting within the budget, smartest model first. */
+export function rankedWithin(views: View[], budget: number): BudgetPick[] {
+  const out: BudgetPick[] = [];
+  for (const view of views) {
+    const pick = bestWithin([view], budget);
+    if (pick) out.push(pick);
+  }
+  return out.sort((a, b) => b.variant.intelligence - a.variant.intelligence || a.variant.costPerTask - b.variant.costPerTask);
+}
+
+export interface LadderRow {
+  budget: number;
+  all: BudgetPick | null;
+  closed: BudgetPick | null;
+  open: BudgetPick | null;
+}
+
+/** The smartest setting each budget buys: overall, closed only and open weights only. */
+export function budgetLadder(views: View[], budgets: number[] = BUDGETS): LadderRow[] {
+  const closed = views.filter((v) => v.model.openWeights === false);
+  const open = views.filter((v) => v.model.openWeights === true);
+  return budgets.map((budget) => ({
+    budget,
+    all: bestWithin(views, budget),
+    closed: bestWithin(closed, budget),
+    open: bestWithin(open, budget),
+  }));
+}
+
+type Pick_ = { name: string; effort: string | null };
 export interface HistoryPoint {
   date: string;
   closed: { intelligence: number; name: string } | null;
   open: { intelligence: number; name: string } | null;
-  cheapest: Record<number, { cost: number; name: string; effort: string | null } | null>;
+  /** Cheapest setting reaching each Intelligence threshold */
+  cheapest: Record<number, ({ cost: number } & Pick_) | null>;
+  /** Smartest setting within each per-task budget */
+  smartest: Record<number, ({ intelligence: number; cost: number } & Pick_) | null>;
 }
 
 const DAY = 86_400_000;
@@ -150,7 +214,12 @@ const isoDay = (t: number) => new Date(t).toISOString().slice(0, 10);
  */
 export function frontierHistory(
   views: View[],
-  { thresholds = COST_THRESHOLDS, endDate, minModels = 12 }: { thresholds?: number[]; endDate?: string; minModels?: number } = {},
+  {
+    thresholds = COST_THRESHOLDS,
+    budgets = HISTORY_BUDGETS,
+    endDate,
+    minModels = 12,
+  }: { thresholds?: number[]; budgets?: number[]; endDate?: string; minModels?: number } = {},
 ): HistoryPoint[] {
   const dated = views.filter((v) => v.model.releaseDate);
   if (dated.length === 0) return [];
@@ -179,7 +248,14 @@ export function frontierHistory(
       }
       cheapest[th] = pick;
     }
-    out.push({ date: isoDay(day), closed: best(false), open: best(true), cheapest });
+    const smartest: HistoryPoint["smartest"] = {};
+    for (const b of budgets) {
+      const pick = bestWithin(avail, b);
+      smartest[b] = pick
+        ? { intelligence: pick.variant.intelligence, cost: pick.variant.costPerTask, name: pick.view.model.name, effort: pick.variant.effort }
+        : null;
+    }
+    out.push({ date: isoDay(day), closed: best(false), open: best(true), cheapest, smartest });
     if (day >= end) break;
   }
   return out;
